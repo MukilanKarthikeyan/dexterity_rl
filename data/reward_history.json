@@ -1,0 +1,1145 @@
+{
+ "generated": "2026-12-09T15:55:20-08:00",
+ "tasks": {
+  "chopsticks": {
+   "title": "Chopstick teacher (PPO on simulator state)",
+   "per": "per control step (25 Hz) unless it ends the episode",
+   "terms": {
+    "reach": "Reach",
+    "touch": "Touch",
+    "normals": "Opposing normals",
+    "pinch": "Pinch",
+    "lift": "Lift while pinched",
+    "airborne": "Airborne carry",
+    "target": "At target height",
+    "crush": "Over-squeeze",
+    "hand": "Hand touches object",
+    "tip_table": "Tips on table",
+    "shaft_table": "Shaft on table",
+    "pitch": "Stick pitch",
+    "shove": "Shoving the object",
+    "seated": "Sticks seated in grip",
+    "prior": "Human video prior",
+    "smooth": "Smooth actions",
+    "drop_cs": "Chopstick dropped",
+    "drop_obj": "Object dropped",
+    "slip": "Object slipping out",
+    "success": "Success bonus"
+   },
+   "versions": [
+    {
+     "id": "v1",
+     "run": "teacher_v1_pinch_hack",
+     "started": "2026-12-08 11:43",
+     "init": "random",
+     "terms": {
+      "reach": {
+       "formula": "+1.0·(1 − tanh(15·d))",
+       "why": "get the tips to the object"
+      },
+      "touch": {
+       "formula": "+0.5 per stick touching",
+       "why": "reward contact"
+      },
+      "pinch": {
+       "formula": "+1.5 when both sticks touch (any direction)",
+       "why": "two-stick contact"
+      },
+      "lift": {
+       "formula": "+6·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "the only lift term; the table may still carry the weight"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.002·F(stick–table), any point on the stick",
+       "why": "don't stab the table"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−15, episode ends (object was lifted 2 cm, now unpinched below 1 cm)",
+       "why": ""
+      },
+      "success": {
+       "formula": "+50 after 1 s pinched at ≥ 6 cm (table support allowed)",
+       "why": ""
+      }
+     },
+     "changes": [
+      "First reward: reach, touch, any two-stick pinch, lift while pinched, success at 6 cm held 1 s."
+     ],
+     "training": [
+      "PPO, 52 envs, all episodes start from the home grip."
+     ],
+     "verdict": "Loophole: pinched the object sideways against the table and collected the pinch and lift terms without lifting it.",
+     "status": {
+      "drop_cs": "same",
+      "lift": "same",
+      "seated": "same",
+      "prior": "same",
+      "drop_obj": "same",
+      "crush": "same",
+      "smooth": "same",
+      "reach": "same",
+      "pinch": "same",
+      "hand": "same",
+      "success": "same",
+      "tip_table": "same",
+      "touch": "same"
+     },
+     "log": {
+      "iters": 596,
+      "steps": 2975232,
+      "minutes": 27.4,
+      "train_max_lift_cm_end": 0.14
+     },
+     "outcome": []
+    },
+    {
+     "id": "v2",
+     "run": "teacher_v2_flat_sticks",
+     "started": "2026-12-08 12:57",
+     "init": "v1 final",
+     "terms": {
+      "reach": {
+       "formula": "+0.5·(1 − tanh(15·d))",
+       "why": "halved: approaching was worth too much next to lifting"
+      },
+      "touch": {
+       "formula": "+0.15 per stick touching",
+       "why": "cut from 0.5 so poking pays little"
+      },
+      "pinch": {
+       "formula": "+1.0, only if contact normals oppose (cos θ < −0.3)",
+       "why": "a sideways two-stick press no longer counts"
+      },
+      "lift": {
+       "formula": "+2·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "cut from 6: lifting with table help is worth little"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.05·min(F(stick–table), 10 N)",
+       "why": "stronger, capped"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−15, episode ends (object was airborne above 1 cm, now unpinched below 5 mm)",
+       "why": "drop now defined from a real carry"
+      },
+      "success": {
+       "formula": "+50 after 1 s airborne at ≥ 6 cm",
+       "why": "table support no longer counts"
+      },
+      "normals": {
+       "formula": "+0.5·max(0, −cos θ) when both touch",
+       "why": "shape toward the two sticks pushing from opposite sides"
+      },
+      "airborne": {
+       "formula": "+2 + 8·clip(h, 0, 6 cm)/6 cm when pinched, table force 0 and h > 3 mm",
+       "why": "the main term: object carried by the sticks alone"
+      },
+      "shove": {
+       "formula": "−0.5·min(|v_obj|, 1 m/s) when not pinched",
+       "why": "stop pushing and rolling the object around"
+      }
+     },
+     "changes": [
+      "A pinch must have opposing contact normals; new shaping term toward opposition.",
+      "New dominant 'airborne' term: pays only when the table no longer supports the object.",
+      "Touch, reach and table-supported lift cut; shoving penalty added; success must be airborne."
+     ],
+     "training": [
+      "Reverse curriculum: 35% of episodes start from a recorded pinch state (data/pinch_states.pkl).",
+      "Wrist rotation limits ±0.8 → ±0.5 rad."
+     ],
+     "verdict": "Loophole: rolled the wrist and laid both sticks flat on the table to scoop the object.",
+     "status": {
+      "airborne": "added",
+      "drop_obj": "changed",
+      "crush": "same",
+      "normals": "added",
+      "pinch": "changed",
+      "hand": "same",
+      "success": "changed",
+      "tip_table": "changed",
+      "drop_cs": "same",
+      "lift": "changed",
+      "seated": "same",
+      "prior": "same",
+      "smooth": "same",
+      "reach": "changed",
+      "shove": "added",
+      "touch": "changed"
+     },
+     "log": {
+      "iters": 972,
+      "steps": 4852224,
+      "minutes": 44.1,
+      "train_max_lift_cm_end": 0.4
+     },
+     "outcome": [
+      {
+       "eval": "render_v2",
+       "episodes": 8,
+       "success": 0.0,
+       "drop_object": 0.0,
+       "drop_chopstick": 0.0,
+       "per_object": {
+        "cylinder": 0.0,
+        "cube": 0.0,
+        "sphere": 0.0,
+        "pill": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "v3",
+     "run": "teacher_v3_lowlift",
+     "started": "2026-12-08 13:42",
+     "init": "random",
+     "terms": {
+      "reach": {
+       "formula": "+0.5·(1 − tanh(15·d))",
+       "why": "halved: approaching was worth too much next to lifting"
+      },
+      "touch": {
+       "formula": "+0.15 per stick touching",
+       "why": "cut from 0.5 so poking pays little"
+      },
+      "pinch": {
+       "formula": "+1.0, only if contact normals oppose (cos θ < −0.3)",
+       "why": "a sideways two-stick press no longer counts"
+      },
+      "lift": {
+       "formula": "+2·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "cut from 6: lifting with table help is worth little"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.05·min(F(tip–table), 10 N), contacts within 3 cm of a tip",
+       "why": "tips may touch the table when picking things up"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−15, episode ends (object was airborne above 1 cm, now unpinched below 5 mm)",
+       "why": "drop now defined from a real carry"
+      },
+      "success": {
+       "formula": "+50 after 1 s airborne at ≥ 6 cm",
+       "why": "table support no longer counts"
+      },
+      "normals": {
+       "formula": "+0.5·max(0, −cos θ) when both touch",
+       "why": "shape toward the two sticks pushing from opposite sides"
+      },
+      "airborne": {
+       "formula": "+2 + 8·clip(h, 0, 6 cm)/6 cm when pinched, table force 0 and h > 3 mm",
+       "why": "the main term: object carried by the sticks alone"
+      },
+      "shove": {
+       "formula": "−0.5·min(|v_obj|, 1 m/s) when not pinched",
+       "why": "stop pushing and rolling the object around"
+      },
+      "shaft_table": {
+       "formula": "−0.5 if any shaft touches the table − 0.2·min(F, 10 N)",
+       "why": "the v2 loophole: laying both sticks flat to scoop"
+      },
+      "pitch": {
+       "formula": "−2·Σ max(0, 25° − pitch) (rad), per stick",
+       "why": "keep sticks tipped down ≥ 25° like a human grip"
+      }
+     },
+     "changes": [
+      "Stick–table contact split: tips allowed, shafts penalised.",
+      "New stick-pitch penalty: both sticks ≥ 25° below horizontal."
+     ],
+     "training": [
+      "Pinch-start pool re-harvested with sticks pitched ≥ 15° (data/pinch_states_pitch15.pkl), 30% of episodes."
+     ],
+     "verdict": "Pinched and carried objects at about 2 cm for the whole episode: holding low earned more than finishing at 6 cm. 0% success.",
+     "status": {
+      "shaft_table": "added",
+      "airborne": "same",
+      "drop_obj": "same",
+      "crush": "same",
+      "normals": "same",
+      "pitch": "added",
+      "pinch": "same",
+      "hand": "same",
+      "success": "same",
+      "tip_table": "changed",
+      "drop_cs": "same",
+      "lift": "same",
+      "seated": "same",
+      "prior": "same",
+      "smooth": "same",
+      "reach": "same",
+      "shove": "same",
+      "touch": "same"
+     },
+     "log": {
+      "iters": 3955,
+      "steps": 19743360,
+      "minutes": 180.0,
+      "train_max_lift_cm_end": 1.64
+     },
+     "outcome": [
+      {
+       "eval": "render_v3_final",
+       "episodes": 40,
+       "success": 0.0,
+       "drop_object": 0.1,
+       "drop_chopstick": 0.0,
+       "per_object": {
+        "cylinder": 0.0,
+        "cube": 0.0,
+        "sphere": 0.0,
+        "pill": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "v4",
+     "run": "teacher_v4",
+     "started": "2026-12-08 23:53",
+     "init": "v3 final",
+     "terms": {
+      "reach": {
+       "formula": "+0.5·(1 − tanh(15·d))",
+       "why": "halved: approaching was worth too much next to lifting"
+      },
+      "touch": {
+       "formula": "+0.15 per stick touching",
+       "why": "cut from 0.5 so poking pays little"
+      },
+      "pinch": {
+       "formula": "+1.0, only if contact normals oppose (cos θ < −0.3)",
+       "why": "a sideways two-stick press no longer counts"
+      },
+      "lift": {
+       "formula": "+2·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "cut from 6: lifting with table help is worth little"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.05·min(F(tip–table), 10 N), contacts within 3 cm of a tip",
+       "why": "tips may touch the table when picking things up"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−15, episode ends (object was airborne above 1 cm, now unpinched below 5 mm)",
+       "why": "drop now defined from a real carry"
+      },
+      "success": {
+       "formula": "+50 + 16·(steps left in the episode) after 1 s at the target",
+       "why": "v3 loophole: carrying at 2 cm for 8 s earned more than finishing; now ending early pays out the forgone steps"
+      },
+      "normals": {
+       "formula": "+0.5·max(0, −cos θ) when both touch",
+       "why": "shape toward the two sticks pushing from opposite sides"
+      },
+      "airborne": {
+       "formula": "+2 + 8·clip(h, 0, 8 cm)/6 cm when airborne",
+       "why": "keeps paying up to 8 cm, so going past 6 cm is never worse"
+      },
+      "shove": {
+       "formula": "−0.5·min(|v_obj|, 1 m/s) when not pinched",
+       "why": "stop pushing and rolling the object around"
+      },
+      "shaft_table": {
+       "formula": "−0.5 if any shaft touches the table − 0.2·min(F, 10 N)",
+       "why": "the v2 loophole: laying both sticks flat to scoop"
+      },
+      "pitch": {
+       "formula": "−2·Σ max(0, 25° − pitch) (rad), per stick",
+       "why": "keep sticks tipped down ≥ 25° like a human grip"
+      },
+      "target": {
+       "formula": "+3 per step airborne at ≥ the curriculum target (3 → 4 → 5 → 6 cm)",
+       "why": "a reachable intermediate goal"
+      }
+     },
+     "changes": [
+      "Success bonus pays for the steps it forgoes (+16 per remaining step), so finishing early beats loitering.",
+      "+3 per step at the current curriculum target; airborne term keeps paying up to 8 cm."
+     ],
+     "training": [
+      "Lift curriculum: success height 3 → 4 → 5 → 6 cm, advancing when training success > 40%.",
+      "Pills sampled at 2× weight.",
+      "Episodes end when the object is launched (speed > 3 m/s, or > 0.4 m away)."
+     ],
+     "verdict": "Climbed to the 5 cm stage; 18% success at 6 cm, pills 52%.",
+     "status": {
+      "shaft_table": "same",
+      "airborne": "changed",
+      "drop_obj": "same",
+      "crush": "same",
+      "normals": "same",
+      "pitch": "same",
+      "pinch": "same",
+      "hand": "same",
+      "success": "changed",
+      "tip_table": "same",
+      "drop_cs": "same",
+      "lift": "same",
+      "seated": "same",
+      "prior": "same",
+      "smooth": "same",
+      "reach": "same",
+      "shove": "same",
+      "target": "added",
+      "touch": "same"
+     },
+     "log": {
+      "iters": 9440,
+      "steps": 47124480,
+      "minutes": 480.0,
+      "train_max_lift_cm_end": 4.41
+     },
+     "outcome": [
+      {
+       "eval": "eval_teacher_v4",
+       "episodes": 100,
+       "success": 0.18,
+       "drop_object": 0.11,
+       "drop_chopstick": 0.0,
+       "per_object": {
+        "cylinder": 0.04,
+        "cube": 0.04,
+        "sphere": 0.12,
+        "pill": 0.52
+       }
+      }
+     ]
+    },
+    {
+     "id": "v5",
+     "run": "teacher_v5",
+     "started": "2026-12-09 08:40",
+     "init": "v4 final",
+     "terms": {
+      "reach": {
+       "formula": "+0.5·(1 − tanh(15·d))",
+       "why": "halved: approaching was worth too much next to lifting"
+      },
+      "touch": {
+       "formula": "+0.15 per stick touching",
+       "why": "cut from 0.5 so poking pays little"
+      },
+      "pinch": {
+       "formula": "+1.0, only if contact normals oppose (cos θ < −0.3)",
+       "why": "a sideways two-stick press no longer counts"
+      },
+      "lift": {
+       "formula": "+2·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "cut from 6: lifting with table help is worth little"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.05·min(F(tip–table), 10 N), contacts within 3 cm of a tip",
+       "why": "tips may touch the table when picking things up"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−15, episode ends (object was airborne above 1 cm, now unpinched below 5 mm)",
+       "why": "drop now defined from a real carry"
+      },
+      "success": {
+       "formula": "+50 + 16·(steps left in the episode) after 1 s at the target",
+       "why": "v3 loophole: carrying at 2 cm for 8 s earned more than finishing; now ending early pays out the forgone steps"
+      },
+      "normals": {
+       "formula": "+0.5·max(0, −cos θ) when both touch",
+       "why": "shape toward the two sticks pushing from opposite sides"
+      },
+      "airborne": {
+       "formula": "+2 + 8·clip(h, 0, 8 cm)/6 cm when airborne",
+       "why": "keeps paying up to 8 cm, so going past 6 cm is never worse"
+      },
+      "shove": {
+       "formula": "−0.5·min(|v_obj|, 1 m/s) when not pinched",
+       "why": "stop pushing and rolling the object around"
+      },
+      "shaft_table": {
+       "formula": "−0.5 if any shaft touches the table − 0.2·min(F, 10 N)",
+       "why": "the v2 loophole: laying both sticks flat to scoop"
+      },
+      "pitch": {
+       "formula": "−2·Σ max(0, 25° − pitch) (rad), per stick",
+       "why": "keep sticks tipped down ≥ 25° like a human grip"
+      },
+      "target": {
+       "formula": "+3 per step airborne at ≥ the curriculum target (3 → 4 → 5 → 6 cm)",
+       "why": "a reachable intermediate goal"
+      }
+     },
+     "changes": [
+      "No reward change: continued v4 from its 5 cm stage."
+     ],
+     "training": [
+      "Lift curriculum starts at 5 cm; reached 6 cm, then widened the object spawn radius 2 → 6 cm."
+     ],
+     "verdict": "36% at its best-training checkpoint (171 min), 43% at the end, but the final one dropped objects in 21% of episodes.",
+     "status": {
+      "shaft_table": "same",
+      "normals": "same",
+      "hand": "same",
+      "success": "same",
+      "drop_cs": "same",
+      "lift": "same",
+      "target": "same",
+      "touch": "same",
+      "airborne": "same",
+      "drop_obj": "same",
+      "crush": "same",
+      "pitch": "same",
+      "pinch": "same",
+      "tip_table": "same",
+      "seated": "same",
+      "prior": "same",
+      "smooth": "same",
+      "reach": "same",
+      "shove": "same"
+     },
+     "log": {
+      "iters": 3936,
+      "steps": 19648512,
+      "minutes": 240.0,
+      "train_max_lift_cm_end": 9.31
+     },
+     "outcome": [
+      {
+       "eval": "eval_teacher_v5",
+       "episodes": 100,
+       "success": 0.36,
+       "drop_object": 0.08,
+       "drop_chopstick": 0.0,
+       "per_object": {
+        "cylinder": 0.2,
+        "cube": 0.28,
+        "sphere": 0.4,
+        "pill": 0.56
+       }
+      },
+      {
+       "eval": "eval_teacher_v5_last",
+       "episodes": 100,
+       "success": 0.43,
+       "drop_object": 0.21,
+       "drop_chopstick": 0.0,
+       "per_object": {
+        "cylinder": 0.24,
+        "cube": 0.24,
+        "sphere": 0.48,
+        "pill": 0.76
+       }
+      }
+     ]
+    },
+    {
+     "id": "v6",
+     "run": "teacher_v6",
+     "started": "2026-12-09 14:19",
+     "init": "v5 at 171 min (fewer drops)",
+     "terms": {
+      "reach": {
+       "formula": "+0.5·(1 − tanh(15·d))",
+       "why": "halved: approaching was worth too much next to lifting"
+      },
+      "touch": {
+       "formula": "+0.15 per stick touching",
+       "why": "cut from 0.5 so poking pays little"
+      },
+      "pinch": {
+       "formula": "+1.0, only if contact normals oppose (cos θ < −0.3)",
+       "why": "a sideways two-stick press no longer counts"
+      },
+      "lift": {
+       "formula": "+2·clip(h, 0, 6 cm)/6 cm while pinched",
+       "why": "cut from 6: lifting with table help is worth little"
+      },
+      "crush": {
+       "formula": "−0.3·max(0, F − 4 N)",
+       "why": "don't crush"
+      },
+      "hand": {
+       "formula": "−0.5 if the hand touches the object",
+       "why": "use the sticks, not the fingers"
+      },
+      "tip_table": {
+       "formula": "−0.05·min(F(tip–table), 10 N), contacts within 3 cm of a tip",
+       "why": "tips may touch the table when picking things up"
+      },
+      "seated": {
+       "formula": "−3·max(0, slip − 8 mm)",
+       "why": "keep the sticks seated in the grip"
+      },
+      "prior": {
+       "formula": "−0.003·Mahalanobis²(finger pose, video prior)",
+       "why": "stay near human chopstick poses"
+      },
+      "smooth": {
+       "formula": "−0.02·‖aₜ − aₜ₋₁‖²",
+       "why": "smooth actions"
+      },
+      "drop_cs": {
+       "formula": "−20, episode ends (a stick slips > 3 cm)",
+       "why": ""
+      },
+      "drop_obj": {
+       "formula": "−60, episode ends (object was airborne above 1 cm, now unpinched below 5 mm)",
+       "why": "×4: the v5 final checkpoint dropped objects in 21% of episodes (cubes 44%)"
+      },
+      "success": {
+       "formula": "+50 + 16·(steps left in the episode) after 1 s at the target",
+       "why": "v3 loophole: carrying at 2 cm for 8 s earned more than finishing; now ending early pays out the forgone steps"
+      },
+      "normals": {
+       "formula": "+0.5·max(0, −cos θ) when both touch",
+       "why": "shape toward the two sticks pushing from opposite sides"
+      },
+      "airborne": {
+       "formula": "+2 + 8·clip(h, 0, 8 cm)/6 cm when airborne",
+       "why": "keeps paying up to 8 cm, so going past 6 cm is never worse"
+      },
+      "shove": {
+       "formula": "−0.5·min(|v_obj|, 1 m/s) when not pinched",
+       "why": "stop pushing and rolling the object around"
+      },
+      "shaft_table": {
+       "formula": "−0.5 if any shaft touches the table − 0.2·min(F, 10 N)",
+       "why": "the v2 loophole: laying both sticks flat to scoop"
+      },
+      "pitch": {
+       "formula": "−2·Σ max(0, 25° − pitch) (rad), per stick",
+       "why": "keep sticks tipped down ≥ 25° like a human grip"
+      },
+      "target": {
+       "formula": "+3 per step airborne at ≥ the curriculum target (3 → 4 → 5 → 6 cm)",
+       "why": "a reachable intermediate goal"
+      },
+      "slip": {
+       "formula": "−2 per step the object was carried last step and is now loose in the air (h > 5 mm)",
+       "why": "penalise the slip itself, not only the landing"
+      }
+     },
+     "changes": [
+      "Object-drop penalty 15 → 60.",
+      "New per-step penalty while a carried object is slipping out."
+     ],
+     "training": [
+      "Starts at the 6 cm stage with a 6 cm spawn radius."
+     ],
+     "verdict": "Running.",
+     "status": {
+      "shaft_table": "same",
+      "normals": "same",
+      "hand": "same",
+      "success": "same",
+      "drop_cs": "same",
+      "lift": "same",
+      "target": "same",
+      "touch": "same",
+      "airborne": "same",
+      "drop_obj": "changed",
+      "crush": "same",
+      "pitch": "same",
+      "pinch": "same",
+      "tip_table": "same",
+      "seated": "same",
+      "prior": "same",
+      "smooth": "same",
+      "reach": "same",
+      "shove": "same",
+      "slip": "added"
+     },
+     "log": {
+      "iters": 1640,
+      "steps": 8186880,
+      "minutes": 96.5,
+      "train_max_lift_cm_end": 12.01
+     },
+     "outcome": []
+    }
+   ]
+  },
+  "flicking": {
+   "title": "Flick skill (carrom and paper football)",
+   "per": "per control step (100 Hz); the launch is scored once, at separation",
+   "terms": {
+    "find": "Find the object",
+    "push": "Push (carrom foul)",
+    "pound": "Pounding the surface",
+    "smooth": "Smooth actions",
+    "vel": "Velocity match",
+    "aim": "Aim match",
+    "dir": "Direction",
+    "speed": "Speed",
+    "double": "Double hit",
+    "hop": "Striker hops",
+    "timeout": "No launch"
+   },
+   "versions": [
+    {
+     "id": "v0",
+     "run": "flick_v0_noprec",
+     "started": "2026-12-09 09:38",
+     "init": "random",
+     "terms": {
+      "find": {
+       "formula": "+0.02·(1 − tanh(30·d)) until first touch",
+       "why": "small: just find the object"
+      },
+      "push": {
+       "formula": "−0.3 per step in contact beyond 30 ms",
+       "why": "the speed must come from a flick, not a push"
+      },
+      "pound": {
+       "formula": "−0.05·min(F(hand–surface), 10 N)",
+       "why": "don't pound the board"
+      },
+      "smooth": {
+       "formula": "−0.002·‖aₜ − aₜ₋₁‖²",
+       "why": ""
+      },
+      "vel": {
+       "formula": "+10·exp(−(‖v − v_cmd‖/σ)²), σ = 0.1 + 0.1·|v_cmd| m/s",
+       "why": "match the commanded launch velocity"
+      },
+      "dir": {
+       "formula": "+2·max(0, cos(v, v_cmd))",
+       "why": "partial credit for direction"
+      },
+      "speed": {
+       "formula": "+2·min(|v|/|v_cmd|, 1)",
+       "why": "partial credit for speed"
+      },
+      "double": {
+       "formula": "−2 if the object was struck more than once",
+       "why": ""
+      },
+      "hop": {
+       "formula": "−2·min(|v_z|, 1) (carrom only)",
+       "why": "the striker must slide, not hop off the board"
+      },
+      "timeout": {
+       "formula": "−1 if nothing was launched in 0.6 s",
+       "why": ""
+      }
+     },
+     "changes": [
+      "First reward: velocity tracking at clean separation, with flick-not-push rules."
+     ],
+     "training": [
+      "PPO, 48 envs, carrom and football 50/50, 100 Hz control, wrist limited to slow aiming moves."
+     ],
+     "verdict": "Launched about 99% of the time, but with a tolerance of about 10° the aim stayed at about 8° and nothing was pocketed. Stopped after 4 min.",
+     "status": {
+      "timeout": "same",
+      "double": "same",
+      "find": "same",
+      "hop": "same",
+      "push": "same",
+      "smooth": "same",
+      "vel": "same",
+      "pound": "same",
+      "dir": "same",
+      "speed": "same"
+     },
+     "log": {
+      "iters": 163,
+      "steps": 500736,
+      "minutes": 3.9
+     },
+     "outcome": [
+      {
+       "eval": "hist/f_v0_last",
+       "carrom": {
+        "success": 0.069,
+        "episodes": 29
+       },
+       "football": {
+        "success": 0.0,
+        "episodes": 30
+       }
+      }
+     ]
+    },
+    {
+     "id": "v1",
+     "run": "flick_v1",
+     "started": "2026-12-09 09:44",
+     "init": "v0",
+     "terms": {
+      "find": {
+       "formula": "+0.02·(1 − tanh(30·d)) until first touch",
+       "why": "small: just find the object"
+      },
+      "push": {
+       "formula": "−0.3 per step in contact beyond 30 ms",
+       "why": "the speed must come from a flick, not a push"
+      },
+      "pound": {
+       "formula": "−0.05·min(F(hand–surface), 10 N)",
+       "why": "don't pound the board"
+      },
+      "smooth": {
+       "formula": "−0.002·‖aₜ − aₜ₋₁‖²",
+       "why": ""
+      },
+      "vel": {
+       "formula": "+10·exp(−(‖v − v_cmd‖/(σ·p))²), p shrinks ×0.7 when hit rate > 50%",
+       "why": "pocketing needs about 1° of aim; σ allowed about 10°"
+      },
+      "dir": {
+       "formula": "+2·max(0, cos(v, v_cmd))",
+       "why": "partial credit for direction"
+      },
+      "speed": {
+       "formula": "+2·min(|v|/|v_cmd|, 1)",
+       "why": "partial credit for speed"
+      },
+      "double": {
+       "formula": "−2 if the object was struck more than once",
+       "why": ""
+      },
+      "hop": {
+       "formula": "−2·min(|v_z|, 1) (carrom only)",
+       "why": "the striker must slide, not hop off the board"
+      },
+      "timeout": {
+       "formula": "−1 if nothing was launched in 0.6 s",
+       "why": ""
+      },
+      "aim": {
+       "formula": "+4·exp(−(angle error/(8°·p))²)",
+       "why": "a direct aim term"
+      }
+     },
+     "changes": [
+      "Precision curriculum: σ scaled by p, ×0.7 each time the hit rate passes 50%.",
+      "New aim term with its own tolerance."
+     ],
+     "training": [
+      "One p shared by both games."
+     ],
+     "verdict": "Carrom aim reached about 2°, but p never tightened because football stayed below a 50% hit rate.",
+     "status": {
+      "timeout": "same",
+      "find": "same",
+      "hop": "same",
+      "vel": "changed",
+      "pound": "same",
+      "dir": "same",
+      "speed": "same",
+      "double": "same",
+      "push": "same",
+      "smooth": "same",
+      "aim": "added"
+     },
+     "log": {
+      "iters": 1965,
+      "steps": 6036480,
+      "minutes": 48.8
+     },
+     "outcome": [
+      {
+       "eval": "hist/f_v1_47min",
+       "carrom": {
+        "success": 0.069,
+        "episodes": 29
+       },
+       "football": {
+        "success": 0.4,
+        "episodes": 30
+       }
+      }
+     ]
+    },
+    {
+     "id": "v2",
+     "run": "flick_v2",
+     "started": "2026-12-09 10:33",
+     "init": "v1 final",
+     "terms": {
+      "find": {
+       "formula": "+0.02·(1 − tanh(30·d)) until first touch",
+       "why": "small: just find the object"
+      },
+      "push": {
+       "formula": "−0.3 per step in contact beyond 30 ms",
+       "why": "the speed must come from a flick, not a push"
+      },
+      "pound": {
+       "formula": "−0.05·min(F(hand–surface), 10 N)",
+       "why": "don't pound the board"
+      },
+      "smooth": {
+       "formula": "−0.002·‖aₜ − aₜ₋₁‖²",
+       "why": ""
+      },
+      "vel": {
+       "formula": "+10·exp(−(‖v − v_cmd‖/(σ·p_game))²), separate p per game, down to 0.15",
+       "why": "v1's shared p never tightened: football's hit rate stayed below 50%"
+      },
+      "dir": {
+       "formula": "+2·max(0, cos(v, v_cmd))",
+       "why": "partial credit for direction"
+      },
+      "speed": {
+       "formula": "+2·min(|v|/|v_cmd|, 1)",
+       "why": "partial credit for speed"
+      },
+      "double": {
+       "formula": "−2 if the object was struck more than once",
+       "why": ""
+      },
+      "hop": {
+       "formula": "−2·min(|v_z|, 1) (carrom only)",
+       "why": "the striker must slide, not hop off the board"
+      },
+      "timeout": {
+       "formula": "−1 if nothing was launched in 0.6 s",
+       "why": ""
+      },
+      "aim": {
+       "formula": "+4·exp(−(angle error/(8°·p_game))²)",
+       "why": "tightens per game too"
+      }
+     },
+     "changes": [
+      "Separate precision curriculum per game."
+     ],
+     "training": [
+      "60% football episodes.",
+      "Football planner switched to the lowest launch angle that clears the bar (25–30° at 3.25–3.5 m/s)."
+     ],
+     "verdict": "Carrom tolerance tightened to ×0.15 and median aim to 0.4°; football tolerance ×0.49.",
+     "status": {
+      "timeout": "same",
+      "find": "same",
+      "hop": "same",
+      "vel": "changed",
+      "pound": "same",
+      "dir": "same",
+      "speed": "same",
+      "double": "same",
+      "push": "same",
+      "smooth": "same",
+      "aim": "changed"
+     },
+     "log": {
+      "iters": 11351,
+      "steps": 34870272,
+      "minutes": 300.0
+     },
+     "outcome": [
+      {
+       "eval": "flick_v2_games",
+       "carrom": {
+        "success": 0.256,
+        "episodes": 39
+       },
+       "football": {
+        "success": 0.55,
+        "episodes": 40
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "typing": {
+   "title": "Two-hand typing (PPO on simulator state)",
+   "per": "per control step (50 Hz) unless it ends the episode",
+   "terms": {
+    "reach": "Reach the target key",
+    "correct": "Correct key press",
+    "wrong": "Wrong key press",
+    "held": "Holding a wrong key",
+    "time": "Time",
+    "finish": "Prompt finished",
+    "stall": "Stalled",
+    "smooth": "Smooth actions"
+   },
+   "versions": [
+    {
+     "id": "t1",
+     "run": "typing_v1",
+     "started": "2026-12-09 15:51",
+     "init": "random",
+     "terms": {
+      "reach": {
+       "formula": "+0.3·(1 − tanh(d / 2 cm))",
+       "why": "d: nearest fingertip of the hand touch-typing assigns the key (thumbs for space) to the key top"
+      },
+      "correct": {
+       "formula": "+5 + 3·max(0, 1 − t / 1 s)",
+       "why": "t: time since the previous correct character, so quicker presses pay more"
+      },
+      "wrong": {
+       "formula": "−2 per press of any other key",
+       "why": "extra keystrokes cost, as in a typing test's accuracy"
+      },
+      "held": {
+       "formula": "−0.05 per wrong key held down, per step",
+       "why": "fingers resting on keys hard enough to press them"
+      },
+      "time": {
+       "formula": "−0.02 per step",
+       "why": "typing speed"
+      },
+      "finish": {
+       "formula": "+10, ends the episode",
+       "why": "the whole prompt typed"
+      },
+      "stall": {
+       "formula": "ends the episode after 1.5 s without a correct character",
+       "why": "keeps episodes short while the policy is still random"
+      },
+      "smooth": {
+       "formula": "−0.01·‖Δa‖²",
+       "why": ""
+      }
+     },
+     "changes": [
+      "First typing reward: reach shaping per hand, a payment per correct key that grows with speed, wrong-key and held-key penalties."
+     ],
+     "training": [
+      "PPO on simulator state, 48 envs, 50 Hz control, two hands on 6-DoF wrists, 52 actions.",
+      "Prompts: random common words and random 2–5 letter strings (30%) separated by spaces; prompt length 1 → 6 tokens, advancing when 60% of prompts are completed."
+     ],
+     "verdict": "Running.",
+     "status": {
+      "correct": "same",
+      "stall": "same",
+      "finish": "same",
+      "smooth": "same",
+      "reach": "same",
+      "wrong": "same",
+      "held": "same",
+      "time": "same"
+     },
+     "log": {
+      "iters": 142,
+      "steps": 436224,
+      "minutes": 3.3
+     },
+     "outcome": []
+    }
+   ]
+  }
+ }
+}

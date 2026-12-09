@@ -198,8 +198,46 @@ progress = dict(teacher=dict(points=tp, loss=teacher_loss, runs={k: dict(start=r
                 student=dict(points=sp, loss=student_loss),
                 flick=dict(points=fp, loss=flick_loss, ideal={k: v["success"] for k, v in ideal.items()}, runs={k: dict(start=FOFF[k], end=FOFF[k] + frows[k][-1]["time_min"]) for k in FOFF}))
 
+# ---------- reward iterations (all tasks) and two-hand typing ----------
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reward_history as _RH
+_RH.build(); rewards = json.load(open(R("data/reward_history.json")))
+
+
+def typing_data(run="typing_v1"):
+    rows = read_csv(R("runs", run, "train_log.csv"))
+    if not rows: return None
+    K = ["complete", "frac", "accuracy", "wpm", "cpm", "wrong", "tokens", "value_loss", "policy_loss", "ret", "std"]
+    curve = smooth(rows, K, n=300, win=15)
+    rend = []
+    for p in sorted(glob.glob(R("runs", run, "renders", "*", "summary.json"))):
+        e = json.load(open(p)); d = os.path.dirname(p); tag = os.path.basename(d)
+        m_ = None
+        if e.get("iter") is not None:
+            best = min(rows, key=lambda r: abs(r["iter"] - e["iter"])); m_ = best["time_min"]
+        vids = []
+        for i, res in enumerate(e["results"]):
+            src = os.path.join(d, f"p{i}_{res['prompt'].replace(' ', '_')}.webm")
+            vids.append(dict(prompt=res["prompt"], typed=res.get("typed", ""), correct=res["correct"], wrong=res["wrong"], wpm=res.get("wpm"), src=src))
+        rend.append(dict(tag=tag, iter=e.get("iter"), minutes=m_, tokens=e.get("tokens"), complete=e["complete"], accuracy=e["accuracy"],
+                         correct_chars=e["correct_chars"], total_chars=e["total_chars"], vids=vids))
+    rend.sort(key=lambda x: (x["iter"] is None, x["iter"] or 0))
+    for k, rr in enumerate(rend):              # copy videos for the newest render (all prompts) and one prompt of every earlier render
+        for j, v in enumerate(rr["vids"]):
+            if k == len(rend) - 1 or j == len(rr["vids"]) - 1:
+                nm = copy_video(v["src"], f"ty_{rr['tag']}_p{j}.webm"); v["src"] = ("media/" + nm) if nm else None
+            else: v["src"] = None
+    sheet = None
+    if rend:
+        sp = R("runs", run, "renders", rend[-1]["tag"], "sheet.jpg")
+        if os.path.exists(sp): shutil.copy(sp, os.path.join(OUT, "media", "ty_sheet.jpg")); sheet = "media/ty_sheet.jpg"
+    return dict(run=run, minutes=rows[-1]["time_min"], steps=rows[-1]["steps"], curve=curve, renders=rend, sheet=sheet)
+
+
+typing_info = typing_data()
+
 videos.sort(key=lambda v: (0 if "v5" in v["label"] and "success" in v["label"] else 1 if "v5" in v["label"] else 2 if v["label"].startswith("Teacher") else 3))
 registry = json.load(open(R("checkpoints/MANIFEST.json")))["checkpoints"]
-data = dict(runs=runs, registry=registry, progress=progress, distill=distill, evals=evals, checkpoints=checkpoints, grip=grip, prior=prior, videos=videos, history=history)
+data = dict(runs=runs, registry=registry, progress=progress, rewards=rewards, typing=typing_info, distill=distill, evals=evals, checkpoints=checkpoints, grip=grip, prior=prior, videos=videos, history=history)
 json.dump(data, open(os.path.join(OUT, "data.json"), "w"), separators=(",", ":"), allow_nan=False, default=lambda o: None)
 print("wrote", os.path.join(OUT, "data.json"), os.path.getsize(os.path.join(OUT, "data.json")) // 1024, "KB;", len(videos), "videos")
