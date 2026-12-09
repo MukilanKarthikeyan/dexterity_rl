@@ -1,0 +1,30 @@
+{
+ "task": "chopsticks",
+ "tag": "student-v4-cams",
+ "file": "checkpoints/chopsticks/student-v4-cams.pt",
+ "source": "runs/student_v4/student_best.pt",
+ "sha256": "df113319d238a0ea7dd6c56f9fdf300c7cc101395054f9709825e40dcb755980",
+ "bytes": 4139181,
+ "registered": "2026-12-09T09:47:24-08:00",
+ "steps": null,
+ "iter": 53,
+ "obs_dim": 84,
+ "act_dim": 26,
+ "curriculum": {},
+ "inputs": "4 RGB cameras 96px + proprioception (84)",
+ "params": 1032538,
+ "eval": {
+  "file": "runs/eval_student_v4/eval.json",
+  "episodes": 100,
+  "success": 0.09,
+  "drop_chopstick": 0.02,
+  "drop_object": 0.09,
+  "per_object": {
+   "cylinder": 0.0,
+   "cube": 0.08,
+   "sphere": 0.08,
+   "pill": 0.2
+  }
+ },
+ "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)"
+}

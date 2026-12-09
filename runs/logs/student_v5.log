@@ -1,0 +1,157 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'round': 0, 'time_min': 0.8161854147911072, 'beta': 1.0, 'buffer_seqs': 248, 'bc_loss': 0.09723493186136087, 'student_episodes': 0, 'student_success': nan, 'student_drop_chopstick': nan, 'student_drop_object': nan, 'student_max_lift_cm': nan}
+{'round': 1, 'time_min': 1.6218344529469808, 'beta': 0.8333333333333334, 'buffer_seqs': 501, 'bc_loss': 0.07274902135133743, 'student_episodes': 15, 'student_success': 0.0, 'student_drop_chopstick': 0.4666666666666667, 'student_drop_object': 0.13333333333333333, 'student_max_lift_cm': 1.14147115313829}
+{'round': 2, 'time_min': 2.426269002755483, 'beta': 0.6666666666666667, 'buffer_seqs': 753, 'bc_loss': 0.06656832015762726, 'student_episodes': 9, 'student_success': 0.0, 'student_drop_chopstick': 0.3333333333333333, 'student_drop_object': 0.0, 'student_max_lift_cm': 0.04480283547328787}
+{'round': 3, 'time_min': 3.2337936878204347, 'beta': 0.5, 'buffer_seqs': 1007, 'bc_loss': 0.0632900571078062, 'student_episodes': 14, 'student_success': 0.14285714285714285, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.5, 'student_max_lift_cm': 5.528683805027073}
+{'round': 4, 'time_min': 4.042692041397094, 'beta': 0.33333333333333337, 'buffer_seqs': 1264, 'bc_loss': 0.07591135433564583, 'student_episodes': 25, 'student_success': 0.08, 'student_drop_chopstick': 0.04, 'student_drop_object': 0.0, 'student_max_lift_cm': 1.8839406176718514}
+{'round': 5, 'time_min': 4.871925930182139, 'beta': 0.16666666666666663, 'buffer_seqs': 1518, 'bc_loss': 0.09618693329393864, 'student_episodes': 36, 'student_success': 0.08333333333333333, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.2222222222222222, 'student_max_lift_cm': 2.28721104923406}
+{'round': 6, 'time_min': 5.824561063448588, 'beta': 0.0, 'buffer_seqs': 1770, 'bc_loss': 0.09998739662269751, 'student_episodes': 40, 'student_success': 0.025, 'student_drop_chopstick': 0.075, 'student_drop_object': 0.075, 'student_max_lift_cm': 0.7235360630342857}
+{'round': 7, 'time_min': 6.768161447842916, 'beta': 0.0, 'buffer_seqs': 2024, 'bc_loss': 0.1008102909475565, 'student_episodes': 43, 'student_success': 0.0, 'student_drop_chopstick': 0.023255813953488372, 'student_drop_object': 0.046511627906976744, 'student_max_lift_cm': 0.09295363323349437}
+{'round': 8, 'time_min': 7.740124607086182, 'beta': 0.0, 'buffer_seqs': 2277, 'bc_loss': 0.09712353634337584, 'student_episodes': 41, 'student_success': 0.024390243902439025, 'student_drop_chopstick': 0.04878048780487805, 'student_drop_object': 0.0, 'student_max_lift_cm': 0.46278324414259286}
+{'round': 9, 'time_min': 8.772329477469127, 'beta': 0.0, 'buffer_seqs': 2530, 'bc_loss': 0.0924928035835425, 'student_episodes': 38, 'student_success': 0.0, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.0, 'student_max_lift_cm': 0.0}
+{'round': 10, 'time_min': 9.785719625155131, 'beta': 0.0, 'buffer_seqs': 2780, 'bc_loss': 0.0894535306841135, 'student_episodes': 42, 'student_success': 0.023809523809523808, 'student_drop_chopstick': 0.07142857142857142, 'student_drop_object': 0.07142857142857142, 'student_max_lift_cm': 0.6303814223722821}
+{'round': 11, 'time_min': 10.651577814420063, 'beta': 0.0, 'buffer_seqs': 3033, 'bc_loss': 0.08918927123149235, 'student_episodes': 42, 'student_success': 0.0, 'student_drop_chopstick': 0.047619047619047616, 'student_drop_object': 0.11904761904761904, 'student_max_lift_cm': 0.3744906585863587}
+{'round': 12, 'time_min': 11.469966415564219, 'beta': 0.0, 'buffer_seqs': 3287, 'bc_loss': 0.08289982167383035, 'student_episodes': 41, 'student_success': 0.024390243902439025, 'student_drop_chopstick': 0.04878048780487805, 'student_drop_object': 0.07317073170731707, 'student_max_lift_cm': 0.7481821520370256}
+{'round': 13, 'time_min': 12.27946228981018, 'beta': 0.0, 'buffer_seqs': 3545, 'bc_loss': 0.08062071152031422, 'student_episodes': 49, 'student_success': 0.061224489795918366, 'student_drop_chopstick': 0.22448979591836735, 'student_drop_object': 0.02040816326530612, 'student_max_lift_cm': 1.5430109329186048}
+{'round': 14, 'time_min': 13.093428067366283, 'beta': 0.0, 'buffer_seqs': 3804, 'bc_loss': 0.07352013734479745, 'student_episodes': 51, 'student_success': 0.0392156862745098, 'student_drop_chopstick': 0.1568627450980392, 'student_drop_object': 0.19607843137254902, 'student_max_lift_cm': 1.3096298589321136}
+{'round': 15, 'time_min': 13.900237174828847, 'beta': 0.0, 'buffer_seqs': 4056, 'bc_loss': 0.07410769638915857, 'student_episodes': 50, 'student_success': 0.08, 'student_drop_chopstick': 0.04, 'student_drop_object': 0.08, 'student_max_lift_cm': 1.656512527107495}
+{'round': 16, 'time_min': 14.793658169110616, 'beta': 0.0, 'buffer_seqs': 4311, 'bc_loss': 0.07351801132162412, 'student_episodes': 48, 'student_success': 0.10416666666666667, 'student_drop_chopstick': 0.10416666666666667, 'student_drop_object': 0.10416666666666667, 'student_max_lift_cm': 3.44177719442199}
+{'round': 17, 'time_min': 15.674289731184642, 'beta': 0.0, 'buffer_seqs': 4567, 'bc_loss': 0.06978111200034619, 'student_episodes': 49, 'student_success': 0.061224489795918366, 'student_drop_chopstick': 0.061224489795918366, 'student_drop_object': 0.14285714285714285, 'student_max_lift_cm': 2.147979614684125}
+{'round': 18, 'time_min': 16.487234695752463, 'beta': 0.0, 'buffer_seqs': 4830, 'bc_loss': 0.06604911625385285, 'student_episodes': 60, 'student_success': 0.03333333333333333, 'student_drop_chopstick': 0.15, 'student_drop_object': 0.3333333333333333, 'student_max_lift_cm': 2.2779974417147617}
+{'round': 19, 'time_min': 17.29866656064987, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.07022268439332645, 'student_episodes': 54, 'student_success': 0.2222222222222222, 'student_drop_chopstick': 0.1111111111111111, 'student_drop_object': 0.07407407407407407, 'student_max_lift_cm': 5.047613748674528}
+{'round': 20, 'time_min': 18.111830457051596, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.06331212614973386, 'student_episodes': 45, 'student_success': 0.1111111111111111, 'student_drop_chopstick': 0.2, 'student_drop_object': 0.13333333333333333, 'student_max_lift_cm': 2.7949333854846383}
+{'round': 21, 'time_min': 18.927627603212994, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.0635590199381113, 'student_episodes': 41, 'student_success': 0.024390243902439025, 'student_drop_chopstick': 0.024390243902439025, 'student_drop_object': 0.14634146341463414, 'student_max_lift_cm': 1.1667377984872975}
+{'round': 22, 'time_min': 19.73632916609446, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.06001439141730468, 'student_episodes': 48, 'student_success': 0.0625, 'student_drop_chopstick': 0.10416666666666667, 'student_drop_object': 0.14583333333333334, 'student_max_lift_cm': 2.265289431571235}
+{'round': 23, 'time_min': 20.54963932434718, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.06126130352417628, 'student_episodes': 45, 'student_success': 0.06666666666666667, 'student_drop_chopstick': 0.044444444444444446, 'student_drop_object': 0.24444444444444444, 'student_max_lift_cm': 2.072533620648693}
+{'round': 24, 'time_min': 21.363091178735097, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.06058156451831261, 'student_episodes': 51, 'student_success': 0.13725490196078433, 'student_drop_chopstick': 0.09803921568627451, 'student_drop_object': 0.13725490196078433, 'student_max_lift_cm': 3.3713680999240436}
+{'round': 25, 'time_min': 22.168837960561117, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.05697926506400108, 'student_episodes': 43, 'student_success': 0.16279069767441862, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.16279069767441862, 'student_max_lift_cm': 4.952412198305291}
+{'round': 26, 'time_min': 22.976789581775666, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.05615987583994866, 'student_episodes': 47, 'student_success': 0.06382978723404255, 'student_drop_chopstick': 0.06382978723404255, 'student_drop_object': 0.1702127659574468, 'student_max_lift_cm': 2.263574236739329}
+{'round': 27, 'time_min': 23.78602239290873, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.05501382688681285, 'student_episodes': 47, 'student_success': 0.0851063829787234, 'student_drop_chopstick': 0.0425531914893617, 'student_drop_object': 0.1276595744680851, 'student_max_lift_cm': 2.4687365299438}
+{'round': 28, 'time_min': 24.59743363459905, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.0498514544715484, 'student_episodes': 52, 'student_success': 0.11538461538461539, 'student_drop_chopstick': 0.057692307692307696, 'student_drop_object': 0.25, 'student_max_lift_cm': 3.3147348176583145}
+{'round': 29, 'time_min': 25.40422556002935, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.04915025102595488, 'student_episodes': 48, 'student_success': 0.16666666666666666, 'student_drop_chopstick': 0.041666666666666664, 'student_drop_object': 0.1875, 'student_max_lift_cm': 4.129525538349223}
+{'round': 30, 'time_min': 26.21021651426951, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.04745788962890705, 'student_episodes': 46, 'student_success': 0.13043478260869565, 'student_drop_chopstick': 0.021739130434782608, 'student_drop_object': 0.2826086956521739, 'student_max_lift_cm': 3.765194130550399}
+{'round': 31, 'time_min': 27.014025890827178, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.04434213987241189, 'student_episodes': 47, 'student_success': 0.06382978723404255, 'student_drop_chopstick': 0.10638297872340426, 'student_drop_object': 0.10638297872340426, 'student_max_lift_cm': 2.4795190287630127}
+{'round': 32, 'time_min': 27.818806942303976, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.042672854252159595, 'student_episodes': 40, 'student_success': 0.1, 'student_drop_chopstick': 0.025, 'student_drop_object': 0.25, 'student_max_lift_cm': 3.344479196284759}
+{'round': 33, 'time_min': 28.625369354089102, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.040458158378799756, 'student_episodes': 52, 'student_success': 0.11538461538461539, 'student_drop_chopstick': 0.019230769230769232, 'student_drop_object': 0.09615384615384616, 'student_max_lift_cm': 3.261822029037105}
+{'round': 34, 'time_min': 29.430882064501443, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.04047548739860455, 'student_episodes': 50, 'student_success': 0.22, 'student_drop_chopstick': 0.02, 'student_drop_object': 0.24, 'student_max_lift_cm': 6.031216438505776}
+{'round': 35, 'time_min': 30.236677066485086, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03712677619109551, 'student_episodes': 50, 'student_success': 0.1, 'student_drop_chopstick': 0.06, 'student_drop_object': 0.14, 'student_max_lift_cm': 3.479684179327059}
+{'round': 36, 'time_min': 31.044482759634654, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03703430982927481, 'student_episodes': 50, 'student_success': 0.1, 'student_drop_chopstick': 0.02, 'student_drop_object': 0.38, 'student_max_lift_cm': 3.4736170877447945}
+{'round': 37, 'time_min': 31.847049458821616, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03656173624098301, 'student_episodes': 44, 'student_success': 0.20454545454545456, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.11363636363636363, 'student_max_lift_cm': 6.219688745083536}
+{'round': 38, 'time_min': 32.654563848177595, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03696823816746473, 'student_episodes': 37, 'student_success': 0.08108108108108109, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.08108108108108109, 'student_max_lift_cm': 3.0205421666070165}
+{'round': 39, 'time_min': 33.463573797543845, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03501364370187124, 'student_episodes': 52, 'student_success': 0.19230769230769232, 'student_drop_chopstick': 0.019230769230769232, 'student_drop_object': 0.1346153846153846, 'student_max_lift_cm': 4.429150470371869}
+{'round': 40, 'time_min': 34.270263914267225, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03305931713432073, 'student_episodes': 42, 'student_success': 0.09523809523809523, 'student_drop_chopstick': 0.047619047619047616, 'student_drop_object': 0.047619047619047616, 'student_max_lift_cm': 2.507764078556856}
+{'round': 41, 'time_min': 35.0799898147583, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.033706580263872944, 'student_episodes': 43, 'student_success': 0.18604651162790697, 'student_drop_chopstick': 0.046511627906976744, 'student_drop_object': 0.20930232558139536, 'student_max_lift_cm': 4.7356072797430375}
+{'round': 42, 'time_min': 35.893083067735034, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.030827574009696643, 'student_episodes': 43, 'student_success': 0.046511627906976744, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.20930232558139536, 'student_max_lift_cm': 2.758447362841927}
+{'round': 43, 'time_min': 36.70241893529892, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.030013082114358745, 'student_episodes': 47, 'student_success': 0.19148936170212766, 'student_drop_chopstick': 0.02127659574468085, 'student_drop_object': 0.06382978723404255, 'student_max_lift_cm': 4.5064609784242435}
+{'round': 44, 'time_min': 37.50994232098262, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.027730914801359176, 'student_episodes': 47, 'student_success': 0.1702127659574468, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.1702127659574468, 'student_max_lift_cm': 5.213962953110827}
+{'round': 45, 'time_min': 38.314554421106976, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02925813792894284, 'student_episodes': 48, 'student_success': 0.22916666666666666, 'student_drop_chopstick': 0.020833333333333332, 'student_drop_object': 0.16666666666666666, 'student_max_lift_cm': 6.023930183671947}
+{'round': 46, 'time_min': 39.118903040885925, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.03001189256707827, 'student_episodes': 42, 'student_success': 0.07142857142857142, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.09523809523809523, 'student_max_lift_cm': 3.15600017827129}
+{'round': 47, 'time_min': 39.9243697365125, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.028060380245248477, 'student_episodes': 45, 'student_success': 0.1111111111111111, 'student_drop_chopstick': 0.08888888888888889, 'student_drop_object': 0.08888888888888889, 'student_max_lift_cm': 3.197724860700643}
+{'round': 48, 'time_min': 40.734874387582146, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02640838373452425, 'student_episodes': 41, 'student_success': 0.14634146341463414, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.07317073170731707, 'student_max_lift_cm': 3.8643342568890278}
+{'round': 49, 'time_min': 41.545106001695, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.027586608144144216, 'student_episodes': 45, 'student_success': 0.06666666666666667, 'student_drop_chopstick': 0.044444444444444446, 'student_drop_object': 0.15555555555555556, 'student_max_lift_cm': 3.6082218455741604}
+{'round': 50, 'time_min': 42.358219909667966, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.026968069641540447, 'student_episodes': 49, 'student_success': 0.16326530612244897, 'student_drop_chopstick': 0.02040816326530612, 'student_drop_object': 0.04081632653061224, 'student_max_lift_cm': 3.2819866091613097}
+{'round': 51, 'time_min': 43.16292545795441, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02687002864976724, 'student_episodes': 43, 'student_success': 0.16279069767441862, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.06976744186046512, 'student_max_lift_cm': 4.623836655004331}
+{'round': 52, 'time_min': 43.971100310484566, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02704769982645909, 'student_episodes': 47, 'student_success': 0.2127659574468085, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.0851063829787234, 'student_max_lift_cm': 5.351915576366185}
+{'round': 53, 'time_min': 44.77639866669973, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.026100082515428464, 'student_episodes': 43, 'student_success': 0.11627906976744186, 'student_drop_chopstick': 0.023255813953488372, 'student_drop_object': 0.06976744186046512, 'student_max_lift_cm': 3.306544213209306}
+{'round': 54, 'time_min': 45.58377500375112, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.025243616091708342, 'student_episodes': 44, 'student_success': 0.1590909090909091, 'student_drop_chopstick': 0.09090909090909091, 'student_drop_object': 0.045454545454545456, 'student_max_lift_cm': 5.286797847599005}
+{'round': 55, 'time_min': 46.392105384667715, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.025147286771486203, 'student_episodes': 55, 'student_success': 0.21818181818181817, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.14545454545454545, 'student_max_lift_cm': 6.520821664380485}
+{'round': 56, 'time_min': 47.20000268618266, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.024884892056385676, 'student_episodes': 46, 'student_success': 0.17391304347826086, 'student_drop_chopstick': 0.021739130434782608, 'student_drop_object': 0.043478260869565216, 'student_max_lift_cm': 3.910479473754522}
+{'round': 57, 'time_min': 48.01060553789139, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02532064945747455, 'student_episodes': 47, 'student_success': 0.2553191489361702, 'student_drop_chopstick': 0.02127659574468085, 'student_drop_object': 0.06382978723404255, 'student_max_lift_cm': 5.485502335067697}
+{'round': 58, 'time_min': 48.82098036209742, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.02589096680904428, 'student_episodes': 43, 'student_success': 0.20930232558139536, 'student_drop_chopstick': 0.06976744186046512, 'student_drop_object': 0.06976744186046512, 'student_max_lift_cm': 4.980281973864682}
+{'round': 59, 'time_min': 49.62709392706553, 'beta': 0.0, 'buffer_seqs': 5000, 'bc_loss': 0.025344346649944782, 'student_episodes': 44, 'student_success': 0.22727272727272727, 'student_drop_chopstick': 0.0, 'student_drop_object': 0.045454545454545456, 'student_max_lift_cm': 5.940410714031976}
+[capped] rc=0 peak=21136MiB oom_kill=0

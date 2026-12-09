@@ -1,0 +1,33 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v5",
+ "file": "checkpoints/chopsticks/teacher-v5.pt",
+ "source": "runs/teacher_v5/teacher_best.pt",
+ "sha256": "ccbdcdefc3c967ad5305e0ef33afeb03fb541cf07154eadfb89ccfafaf56ab98",
+ "bytes": 1921833,
+ "registered": "2026-12-09T12:43:37-08:00",
+ "steps": 14446848,
+ "iter": 2893,
+ "obs_dim": 142,
+ "act_dim": 26,
+ "curriculum": {
+  "lift_target": 0.06,
+  "spawn_r": 0.06
+ },
+ "inputs": "privileged state (142)",
+ "params": 478389,
+ "eval": {
+  "file": "runs/eval_teacher_v5/eval.json",
+  "episodes": 100,
+  "success": 0.36,
+  "drop_chopstick": 0.0,
+  "drop_object": 0.08,
+  "per_object": {
+   "cylinder": 0.2,
+   "cube": 0.28,
+   "sphere": 0.4,
+   "pill": 0.56
+  }
+ },
+ "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min"
+}

@@ -1,0 +1,30 @@
+{
+ "task": "flicking",
+ "tag": "flick-v1-47min",
+ "file": "checkpoints/flicking/flick-v1-47min.pt",
+ "source": "runs/flick_v1_47min.pt",
+ "sha256": "184c76d300c8bdadf393b4d2f84888e89d59e5c6ddfc486e9439c781c2caca75",
+ "bytes": 1794485,
+ "registered": "2026-12-09T10:32:07-08:00",
+ "steps": 5806080,
+ "iter": 1889,
+ "obs_dim": 111,
+ "act_dim": 26,
+ "curriculum": {
+  "prec": 1.0
+ },
+ "inputs": "privileged state + velocity command (109)",
+ "params": 446645,
+ "eval": {
+  "file": "runs/flick_games_47min/games.json",
+  "carrom": {
+   "success": 0.103,
+   "episodes": 39
+  },
+  "football": {
+   "success": 0.0,
+   "episodes": 40
+  }
+ },
+ "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled"
+}

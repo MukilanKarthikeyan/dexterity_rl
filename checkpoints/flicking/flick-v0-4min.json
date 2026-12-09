@@ -1,0 +1,18 @@
+{
+ "task": "flicking",
+ "tag": "flick-v0-4min",
+ "file": "checkpoints/flicking/flick-v0-4min.pt",
+ "source": "runs/flick_v1_init.pt",
+ "sha256": "2823716cc804dd4249563f134419b314e49eb32dbd1f1093de4da0efc55bf0bc",
+ "bytes": 1794485,
+ "registered": "2026-12-09T09:47:26-08:00",
+ "steps": 497664,
+ "iter": 161,
+ "obs_dim": 111,
+ "act_dim": 26,
+ "curriculum": {},
+ "inputs": "privileged state + velocity command (109)",
+ "params": 446645,
+ "eval": null,
+ "notes": "first 4 min, before the precision curriculum; start point of flick-v1"
+}

@@ -1,0 +1,33 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v5-final",
+ "file": "checkpoints/chopsticks/teacher-v5-final.pt",
+ "source": "runs/teacher_v5/teacher_last.pt",
+ "sha256": "e3dff52bb0fbd9b6fe91a9125a9405259606cff70de7f9ee8edf667de1f9883f",
+ "bytes": 1921833,
+ "registered": "2026-12-09T12:46:45-08:00",
+ "steps": 19648512,
+ "iter": 3935,
+ "obs_dim": 142,
+ "act_dim": 26,
+ "curriculum": {
+  "lift_target": 0.06,
+  "spawn_r": 0.06
+ },
+ "inputs": "privileged state (142)",
+ "params": 478389,
+ "eval": {
+  "file": "runs/eval_teacher_v5_last/eval.json",
+  "episodes": 100,
+  "success": 0.43,
+  "drop_chopstick": 0.0,
+  "drop_object": 0.21,
+  "per_object": {
+   "cylinder": 0.24,
+   "cube": 0.24,
+   "sphere": 0.48,
+   "pill": 0.76
+  }
+ },
+ "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)"
+}

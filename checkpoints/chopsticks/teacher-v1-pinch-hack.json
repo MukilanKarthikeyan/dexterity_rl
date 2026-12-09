@@ -1,0 +1,20 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v1-pinch-hack",
+ "file": "checkpoints/chopsticks/teacher-v1-pinch-hack.pt",
+ "source": "runs/teacher_v1_pinch_hack/teacher_last.pt",
+ "sha256": "0dc3ffad00fc8bdd173435756b5c40a84053a38c54da046d958988ba04094284",
+ "bytes": 1909545,
+ "registered": "2026-12-09T09:47:18-08:00",
+ "steps": 2975232,
+ "iter": 595,
+ "obs_dim": 139,
+ "act_dim": 26,
+ "curriculum": {
+  "spawn_r": 0.02
+ },
+ "inputs": "privileged state (142)",
+ "params": 475317,
+ "eval": null,
+ "notes": "superseded: pinched sideways for reward, never lifted"
+}

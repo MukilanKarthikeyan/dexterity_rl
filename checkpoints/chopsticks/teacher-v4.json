@@ -1,0 +1,33 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v4",
+ "file": "checkpoints/chopsticks/teacher-v4.pt",
+ "source": "runs/teacher_v4/teacher_last.pt",
+ "sha256": "b15f0e159402555e2672d56c25dc4ae06aa6c039e3b02d995b1c46f6c913beda",
+ "bytes": 1921833,
+ "registered": "2026-12-09T09:47:23-08:00",
+ "steps": 47124480,
+ "iter": 9439,
+ "obs_dim": 142,
+ "act_dim": 26,
+ "curriculum": {
+  "lift_target": 0.05,
+  "spawn_r": 0.02
+ },
+ "inputs": "privileged state (142)",
+ "params": 478389,
+ "eval": {
+  "file": "runs/eval_teacher_v4/eval.json",
+  "episodes": 100,
+  "success": 0.18,
+  "drop_chopstick": 0.0,
+  "drop_object": 0.11,
+  "per_object": {
+   "cylinder": 0.04,
+   "cube": 0.04,
+   "sphere": 0.12,
+   "pill": 0.52
+  }
+ },
+ "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm"
+}

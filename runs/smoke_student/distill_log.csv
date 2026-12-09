@@ -1,0 +1,4 @@
+round,time_min,beta,buffer_seqs,bc_loss,student_episodes,student_success,student_drop_chopstick,student_drop_object,student_max_lift_cm
+0,0.03870736360549927,1.0,4,0.011143580777570605,0,nan,nan,nan,nan
+1,0.06677816311518352,0.5,8,0.003788433107547462,0,nan,nan,nan,nan
+2,0.09139298597971598,0.0,12,0.0025437252363190053,0,nan,nan,nan,nan
