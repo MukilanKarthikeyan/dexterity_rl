@@ -1,0 +1,26 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cylinder  success 0.17  drop_cs 0.00  drop_obj 0.08  lift 6.1cm  pinch 0.86N  peak 1.68N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cube      success 0.25  drop_cs 0.00  drop_obj 0.04  lift 6.6cm  pinch 0.74N  peak 1.82N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+sphere    success 0.42  drop_cs 0.00  drop_obj 0.17  lift 10.1cm  pinch 0.47N  peak 1.19N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+pill      success 0.58  drop_cs 0.00  drop_obj 0.04  lift 12.7cm  pinch 0.29N  peak 0.89N
+overall success 0.3541666666666667 drop_cs 0.0 drop_obj 0.08333333333333333
+[capped] rc=0 peak=822MiB oom_kill=0

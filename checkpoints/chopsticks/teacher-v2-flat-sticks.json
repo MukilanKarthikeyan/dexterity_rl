@@ -1,0 +1,20 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v2-flat-sticks",
+ "file": "checkpoints/chopsticks/teacher-v2-flat-sticks.pt",
+ "source": "runs/teacher_v2_flat_sticks/teacher_last.pt",
+ "sha256": "f9e7c016c3cce6bb6bc32d68ccc97ba0d546275960269116fc11c7151b265e51",
+ "bytes": 1909545,
+ "registered": "2026-12-09T09:47:19-08:00",
+ "steps": 4852224,
+ "iter": 971,
+ "obs_dim": 139,
+ "act_dim": 26,
+ "curriculum": {
+  "spawn_r": 0.02
+ },
+ "inputs": "privileged state (142)",
+ "params": 475317,
+ "eval": null,
+ "notes": "superseded: laid both sticks flat on the table"
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chopstick Hand Results</title>
+<meta name="claude:search" content="A research results page for training a simulated five-finger robot hand to pick up small objects with a pair of chopsticks using reinforcement learning. It shows lift-height and success curves, per-object evaluation, contact-force traces, rollout videos, labelled architecture diagrams with parameter counts for both networks, the reward design, the human video prior and the checkpoints. Laid out like a lab report with line charts, dot strips and tables in stone, black and lacquer red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab report read by the people who will continue the training
+   IDEA a lacquered chopstick set's card: stone ground, black ink, one lacquer-red stick of colour marking what was lifted
+   PICTURE lift height climbing over 67M steps against the curriculum's target staircase, beside a success video
+   COLOUR stone #e7e4df ground, black ink, lacquer red #c8371e for the lead series, bamboo #a8814a support; night #171513
+   TYPE Schibsted Grotesk 700 titles, 400 text
+   LAYOUT finding + figures across the top, chart (left, wide) and video (right); below 600px title, chart, video, figures */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#f6f4f1,#211e1b);--ink:light-dark(#141210,#efebe6);--mute:light-dark(#5d574f,#a39b91);--rule:light-dark(#c9c3ba,#3a352f);--red:light-dark(#c8371e,#ff6a4d);--bam:light-dark(#a8814a,#d2a96a);--grey:light-dark(#8a8378,#7d756b);--band:light-dark(#dcd7cf,#25211d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px;max-width:30ch}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--red)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.lede{font-size:17px;color:var(--mute);margin-top:12px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:12px 10px;min-height:44px}
+.nav a:hover,.nav a:focus-visible{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:stretch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
+.fg{padding:12px 14px 4px 0}
+.fg b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.fg.k b{color:var(--red)}
+.fg span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.sm{min-height:220px}
+svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 6px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px}
+.alt .box{background:var(--bg)}
+video{display:block;width:100%;aspect-ratio:1/1;background:#000;border-radius:4px}
+.herov{display:flex;flex-direction:column}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(300px,78vw);scroll-snap-align:start;margin:0}
+.gal figcaption{font-size:14px;margin-top:6px}
+.galbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code,p code,li code{font-size:13.5px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+img{max-width:100%;display:block;border-radius:4px}
+.strip{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:10px;margin:4px 0}
+.strip .lab{font-size:15px}
+.pend{color:var(--mute);font-style:italic}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
+.chip{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--band);white-space:nowrap}
+.chip.r{background:var(--red);color:#fff}
+.ad{display:block;width:100%;min-width:560px;height:auto;color:var(--ink)}
+.ad rect.n{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.ad rect.n.io{fill:var(--band);stroke:var(--rule)}
+.ad rect.n.tr{stroke-dasharray:5 4}
+.ad rect.grp{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
+.ad text{stroke:none;font-size:13px;fill:var(--ink)}
+.ad .s{font-size:12px;fill:var(--mute)}
+.ad .p{font-weight:700;font-variant-numeric:tabular-nums}
+.ad .r{fill:var(--red);font-weight:500}
+.ad path.e{fill:none;stroke:var(--mute);stroke-width:1.3}
+.math td.f{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--mute)}
+.math tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.herov{max-width:420px}}
+@media(max-width:600px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.strip{grid-template-columns:5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.fig.md{height:250px}.fig.md svg{height:250px}
+.vio{height:240px}.vio svg{width:100%;height:240px;display:block}
+.pv{margin:28px 0 10px;padding-top:18px;border-top:2px solid var(--ink)}
+.pv:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;margin-right:6px;flex:none}
+.gal.sm figure{flex:0 0 min(240px,70vw)}
+.gal figcaption .n2{display:flex;align-items:flex-start}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+<h1 id="headline">A simulated robot hand lifts objects 6 cm with chopsticks in 43% of attempts: pills 76%, cubes and cylinders 24%</h1>
+<p class="lede">Wuji hand (20 joints) on a 6-DoF wrist in MuJoCo, holding two pointed 23 cm chopsticks. The policy was trained with PPO on privileged state, with a hand-pose prior taken only from online videos of people using chopsticks. Success = object lifted 6 cm off the table and held for 1 s with neither chopstick dropped.</p>
+<div class="figs" id="figs"></div>
+<div class="top">
+ <div class="box"><h3>Lift height climbs past the curriculum's targets</h3>
+  <div class="key"><span style="color:var(--red)"><i></i>mean max lift per episode, cm</span><span style="color:var(--ink)"><i style="height:2px"></i>success height in training</span><span style="color:var(--grey)"><i></i>6 cm evaluation bar</span></div>
+  <div class="fig" id="hero"><svg></svg></div>
+  <div class="cap">Training episodes, smoothed. v3 (left) used a fixed 6 cm target and stalled at 2 cm; v4 continued from it with a 3→4→5 cm target curriculum, and v5 continued from v4 and reached the 6 cm stage.</div></div>
+ <div class="herov box"><h3 id="heroh">Evaluation rollout</h3><video id="herovid" controls muted loop playsinline autoplay preload="metadata"></video><div class="cap">Top: orbit view with live tip forces and lift. Bottom: the four cameras the deployable student sees (wrist, front, side, top).</div></div>
+</div>
+</div></header>
+<nav class="nav" aria-label="Sections"><a href="#results">Results</a><a href="#progress">Progress</a><a href="#training">Training curves</a><a href="#videos">Videos</a><a href="#forces">Contact forces</a><a href="#student">Camera student</a><a href="#arch">Architecture</a><a href="#reward">Reward</a><a href="#prior">Video prior</a><a href="#model">Physics model</a><a href="#history">What failed</a><a href="#checkpoints">Checkpoints</a></nav>
+
+<section class="band" id="results"><div class="wrap">
+<h2>Every shape now clears the bar some of the time; pills succeed three times in four</h2>
+<p>Deterministic evaluation of the final teacher (v5), 25 episodes per object, objects placed within 2 cm of the chopstick tips (the range trained on). Each dot is one episode's highest carry; the line is the 6 cm success bar.</p>
+<div class="grid2">
+ <div><div id="strips"></div><div class="key" style="margin-top:8px"><span style="color:var(--red)">● success</span><span style="color:var(--ink)">● held, not high enough</span><span style="color:var(--bam)">● object dropped</span></div></div>
+ <div class="scroll"><table id="evtab"></table><p class="cap" id="evnote"></p></div>
+</div>
+</div></section>
+
+
+<section class="band alt" id="progress"><div class="wrap">
+<h2>Progress at each milestone: accuracy, spread and loss for every type of training</h2>
+<p>Checkpoints were evaluated after training with one fixed protocol: deterministic actions, and for chopsticks objects placed within 2 cm of the tips. Each numbered marker is one evaluated checkpoint; whiskers are 95% Wilson intervals on the success rate. Violins show the spread over that checkpoint's episodes, and each number has a rollout video below.</p>
+<div class="pv"><h3>Chopstick teacher (PPO on simulator state)</h3>
+ <div class="grid2">
+  <div class="box"><h3>Success at 6 cm, by training time</h3><div class="key"><span style="color:var(--red)"><i></i>evaluated success</span><span style="color:var(--mute)">shaded: runs v1–v5</span></div><div class="fig md" id="pgT"><svg></svg></div></div>
+  <div class="box"><h3>Value loss (log scale) and mean training lift</h3><p class="cap" style="margin:0 0 4px">PPO's value loss does not fall overall: returns grow as the policy improves (a success pays up to about 3,000), so the critic's error grows with them. It drops within each run once the critic catches up, and jumps when the reward or curriculum changes.</p><div class="key"><span style="color:var(--red)"><i></i>value loss</span><span style="color:var(--ink)"><i></i>mean max lift in training, 0–12 cm bottom to top</span></div><div class="fig md" id="plT"><svg></svg></div></div>
+ </div>
+ <div class="box" style="margin-top:20px"><h3>Highest carry per episode at each milestone, cm</h3><div class="key"><span style="color:var(--red)">● success</span><span style="color:var(--ink)">● failed</span><span style="color:var(--grey)">dashed: 6 cm bar; capped at 25 cm</span></div><div class="vio" id="pvT"><svg></svg></div></div>
+ <div class="gal sm" id="pgalT" tabindex="0" aria-label="Teacher milestone videos" style="margin-top:16px"></div>
+</div>
+<div class="pv"><h3>Camera student (DAgger from the teacher)</h3>
+ <div class="grid2">
+  <div class="box"><h3>Success at 6 cm, by distillation round</h3><div class="key"><span style="color:var(--red)"><i></i>v4 student</span><span style="color:var(--bam)"><i></i>v5 student</span><span style="color:var(--mute)">thin: success during distillation</span></div><div class="fig md" id="pgS"><svg></svg></div></div>
+  <div class="box"><h3>Imitation loss (MSE to teacher actions)</h3><p class="cap" style="margin:0 0 4px">Rises in the first rounds as the student starts driving and visits states the teacher never showed it, then falls steadily.</p><div class="key"><span style="color:var(--red)"><i></i>from v4 teacher</span><span style="color:var(--bam)"><i></i>from v5 teacher (running)</span></div><div class="fig md" id="plS"><svg></svg></div></div>
+ </div>
+ <div class="box" style="margin-top:20px"><h3>Highest carry per episode at each milestone, cm</h3><div class="vio" id="pvS"><svg></svg></div></div>
+ <div class="gal sm" id="pgalS" tabindex="0" aria-label="Student milestone videos" style="margin-top:16px"></div>
+</div>
+<div class="pv"><h3>Flick (PPO, velocity-commanded): carrom pocketing and paper-football field goals</h3>
+ <div class="grid2">
+  <div class="box"><h3>Game success, by training time</h3><div class="key"><span style="color:var(--red)"><i></i>carrom: coin pocketed</span><span style="color:var(--bam)"><i></i>football: field goal</span><span style="color:var(--mute)">dashed: planner with perfect flicks</span></div><div class="fig md" id="pgF"><svg></svg></div></div>
+  <div class="box"><h3>Launch-direction error in training, degrees (log scale)</h3><p class="cap" style="margin:0 0 4px">Median error between the commanded and achieved launch direction, smoothed over training episodes.</p><div class="key"><span style="color:var(--red)"><i></i>carrom</span><span style="color:var(--bam)"><i></i>football</span><span style="color:var(--grey)"><i></i>value loss (÷10)</span></div><div class="fig md" id="plF"><svg></svg></div></div>
+ </div>
+ <div class="box" style="margin-top:20px"><h3>Launch-direction error per game shot at each milestone, degrees (log scale)</h3><div class="key"><span style="color:var(--red)">left: carrom</span><span style="color:var(--bam)">right: football</span><span style="color:var(--mute)">dots: individual shots; bar: median</span></div><div class="vio" id="pvF"><svg></svg></div></div>
+ <div class="gal sm" id="pgalF" tabindex="0" aria-label="Flick milestone videos" style="margin-top:16px"></div>
+</div>
+<p class="cap" id="pgnote"></p>
+</div></section>
+
+<section class="band" id="training"><div class="wrap">
+<h2>Training curves, 87M simulation steps over about 15 hours</h2>
+<p>PPO with 52 parallel environments on 13 CPU workers (about 1,600 steps/s), policy on the GPU. Curves are smoothed over 25 iterations of 5k steps; the v3→v4 and v4→v5 boundaries are marked. The success rate is measured against the target height in force at the time, so it resets downward each time the target rises.</p>
+<div class="grid2" id="small"></div>
+</div></section>
+
+<section class="band alt" id="videos"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Rollouts</h2><div class="galbar"><button id="gp" aria-label="Previous video">←</button><button id="gn" aria-label="Next video">→</button></div></div>
+<p>Evaluation episodes, 8 s at 12 fps. Text on each frame gives time, upper and lower chopstick contact force and lift height.</p>
+<div class="gal" id="gal" tabindex="0"></div>
+</div></section>
+
+<section class="band" id="forces"><div class="wrap">
+<h2>Contact forces during a successful lift: about 0.3–1 N per tip, table force drops to zero</h2>
+<p>Forces are summed from MuJoCo's elliptic-cone contact solver each control step. A pinch only counts when both tips press on the object from opposing sides (force-weighted normals with cosine below −0.3), so a single stick dragging the object does not score.</p>
+<div class="key" id="trsel" role="group" aria-label="Pick object"></div>
+<div class="grid2">
+ <div class="box"><h3>Tip forces on the object, N</h3><div class="key"><span style="color:var(--red)"><i></i>upper stick</span><span style="color:var(--bam)"><i></i>lower stick</span><span style="color:var(--grey)"><i></i>table on object</span></div><div class="fig sm" id="trf"><svg></svg></div></div>
+ <div class="box"><h3>Lift height, cm</h3><div class="key"><span style="color:var(--ink)"><i></i>object height above rest</span></div><div class="fig sm" id="trl"><svg></svg></div></div>
+</div>
+<p class="cap" id="trnote"></p>
+</div></section>
+
+<section class="band alt" id="student"><div class="wrap">
+<h2 id="sth">Camera-only student</h2>
+<p>The deployable policy sees only four 96×96 RGB cameras and proprioception (wrist and finger joint positions, velocities, targets and its last action: 84 numbers). A shared CNN encodes each camera, a learned camera embedding tags it, and a GRU carries memory across steps. It is trained by DAgger: the student drives, the privileged teacher labels each visited state, and the student regresses the teacher's actions. Images are augmented with per-sequence colour and brightness jitter and small pixel shifts. The current student was distilled from the v5 teacher's 171-minute checkpoint; the earlier one, from v4, is kept for comparison.</p>
+<div class="grid2">
+ <div class="box"><h3>Imitation loss and student success by round</h3><div class="key"><span style="color:var(--red)"><i></i>BC loss (MSE to teacher action)</span><span style="color:var(--bam)"><i></i>student success, 6 cm</span></div><div class="fig sm" id="dist"><svg></svg></div></div>
+ <div><img src="media/cams.jpg" alt="Four camera views: wrist, front, side and top, showing the chopsticks and a small red object" loading="lazy"><p class="cap">The four student cameras, 96 px each in training (shown larger here).</p><div id="stres"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="arch"><div class="wrap">
+<h2>Architecture: a 0.48M-parameter state policy teaches a 1.03M-parameter camera policy</h2>
+<p>Both networks are small and trained from scratch: no pretrained encoders. Each box is one layer, with its output size underneath and its trainable parameter count on the right. Weights plus biases are counted; the input normalisers' running statistics are not trained and are excluded.</p>
+<div class="grid2">
+ <figure class="box" style="margin:0"><h3>Student: four cameras + proprioception → GRU → 26 actions</h3><div class="scroll"><svg class="ad" id="adS" role="img" aria-label="Student network: one shared CNN encodes each of four 96 by 96 camera images to 128 features, a camera tag is added, the four are concatenated with a 128 feature proprioception encoding into 640 values, then a 256 unit linear layer, a 256 unit GRU and a two layer head output 26 actions. 1,032,538 parameters."></svg></div>
+ <figcaption class="cap">The dashed red group is one CNN whose weights are shared by all four cameras: it runs four times per step but its 389,824 weights are counted once. The GRU's loop carries its hidden state from one control step (40 ms) to the next.</figcaption></figure>
+ <figure class="box" style="margin:0"><h3>Teacher: privileged state → separate policy and value MLPs</h3><div class="scroll"><svg class="ad" id="adT" role="img" aria-label="Teacher network: 142 normalised state values feed two separate three hidden layer MLPs of 512, 256 and 128 ELU units. The policy outputs 26 action means plus 26 learned log standard deviations; the value network outputs one number used only in training. 478,389 parameters."></svg></div>
+ <figcaption class="cap">Dashed boxes are used only during PPO training. At run time only the policy's mean is used, 240,794 weights; the value network and the noise level exist to train it.</figcaption></figure>
+</div>
+<h3 style="margin-top:28px">Parameter arithmetic</h3>
+<p>A linear layer from <i>i</i> to <i>o</i> units has <i>i·o</i> weights + <i>o</i> biases. A k×k convolution from <i>c</i><sub>in</sub> to <i>c</i><sub>out</sub> channels has <i>c</i><sub>in</sub>·<i>c</i><sub>out</sub>·k² + <i>c</i><sub>out</sub>. A GRU with input <i>x</i> and hidden <i>h</i> has three gates (reset, update, candidate), each with an input matrix, a recurrent matrix and two bias vectors: 3·(<i>x·h</i> + <i>h·h</i> + 2<i>h</i>). Convolution sizes: 96 → 48 → 24 → 12 → 6 pixels, so the flattened map is 6·6·64 = 2,304.</p>
+<div class="grid2"><div class="scroll"><table class="math" id="mS"></table></div><div class="scroll"><table class="math" id="mT"></table></div></div>
+</div></section>
+
+<section class="band alt" id="reward"><div class="wrap">
+<h2>Reward: pay for an opposing pinch, then much more for carrying the object in the air</h2>
+<p>Per control step (25 Hz, 200-step episodes). h is the object height above rest; a pinch is two opposing tip contacts above 0.05 N; airborne means pinched with zero table force and h above 3 mm.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Value</th><th>Why</th></tr></thead><tbody id="rw"></tbody></table></div>
+</div></section>
+
+<section class="band" id="prior"><div class="wrap">
+<h2>The only human prior: 1,032 hand poses read from public chopstick videos</h2>
+<div class="grid3">
+ <div><img src="media/video_prior.jpg" alt="Video frame of a hand holding metal chopsticks with detected landmarks marked" loading="lazy"><p class="cap">MediaPipe hand landmarks on a CC0 Wikimedia Commons clip (<a href="https://commons.wikimedia.org/wiki/File:20261204_161130_use_chopsticks_to_cook_sukuyaki.webm">source</a>). Three clips were used.</p></div>
+ <div><p>Each detected right hand's 3D world landmarks are retargeted onto the Wuji hand: a Kabsch fit aligns the palm, per-finger scale corrects for length, and damped least squares matches fingertip and joint key-vectors. Frames with a detection score below 0.6 or a weighted keypoint fit error above 3.5 cm are discarded.</p><p>The 20-joint poses form a Gaussian prior (mean and covariance) and a PCA basis. The policy pays a small Mahalanobis penalty for leaving it, and its finger actions are scaled by the prior's per-joint spread.</p><div class="fig sm" id="pca"><svg></svg></div><p class="cap">Variance explained by the first PCA components of the human grip poses.</p></div>
+ <div><img src="media/grip_final.jpg" alt="Robot hand holding two chopsticks in a pen grip, from two angles" loading="lazy"><p class="cap">Starting grip found by cross-entropy search over 6 PCA coefficients, squeeze and stick anchor points. Each candidate is closed, held, shaken through 8 wrist rotations and opened and closed again; it is scored on worst-case stick slip and tip gap.</p><p id="gripinfo" class="cap"></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="model"><div class="wrap">
+<h2>Physics model</h2>
+<div class="grid2">
+<div><h3>Chopsticks and contact</h3><ul>
+<li>Each stick is a 10 g convex tapered mesh, 230 mm long, 7 mm diameter at the back, narrowing to 2.8 mm at 222 mm and then to a point. It is free-floating, held only by contact with the fingers.</li>
+<li>Elliptic friction cones with impratio 10 and condim 4 (torsional friction), so a stick can be rolled and pivoted between fingers as people do.</li>
+<li>Solver softness tuned for millimetre contacts: solref 3 ms, solimp 0.95–0.99. 2 ms physics step, implicit-fast integrator, 20 substeps per action.</li>
+<li>Hand collision uses 96-point convex hulls of the Wuji meshes; full meshes made collision checks about two-thirds of the step time.</li>
+<li>After each randomised object mass the solver constants are recomputed; without this, small cubes exploded.</li></ul></div>
+<div><h3>Objects and randomisation</h3><ul>
+<li>Cylinders: radius 5–12 mm, height 10–40 mm, standing upright.</li>
+<li>Cubes ("squares"): 10–24 mm sides. Spheres ("circles"): radius 5–12 mm.</li>
+<li>Pills: capsules lying on their side, radius 3–6 mm, body length 8–20 mm.</li>
+<li>Density 400–1100 kg/m³, object friction 0.5–1.0, chopstick friction 0.5–0.9, wrist start pose ±4 cm and ±0.15 rad.</li>
+<li>30% of episodes start from a recorded pinch state (a reverse curriculum); success is reported only on the other 70%.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="history"><div class="wrap">
+<h2>Each failed run exposed a reward loophole</h2>
+<div class="grid2">
+<div class="scroll"><table class="stack"><thead><tr><th>Run</th><th class="n">Steps</th><th>What the policy did</th><th>Fix in the next run</th></tr></thead><tbody id="hist"></tbody></table></div>
+<div class="grid2" id="histv"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="checkpoints"><div class="wrap">
+<h2>Checkpoints</h2>
+<p>Tagged, read-only copies under <code>~/chopsticks/checkpoints/&lt;task&gt;/&lt;tag&gt;.pt</code>, kept apart from the training folders. A tag is never overwritten; each file has a JSON record beside it with its source run, SHA-256, inputs and evaluation. Load a chopstick policy with <code>src/evaluate.py --ckpt PATH --out DIR</code>.</p>
+<div class="scroll"><table id="ck"></table></div>
+<h3 style="margin-top:24px">Caveats</h3><ul id="cav">
+<li>All results are in simulation. Nothing has run on a physical hand.</li>
+<li>The curriculum reached the 6 cm stage in v5, but the median cube and cylinder episode still carries the object only 3–3.3 cm: those shapes succeed in about a quarter of attempts.</li>
+<li>The final v5 checkpoint drops the object in 21% of episodes (cubes 44%), against 8% for the best-training checkpoint saved 70 minutes earlier: it grips more aggressively and loses more objects mid-lift. Chopsticks were never dropped.</li>
+<li>The camera student was distilled for 52 minutes (60 DAgger rounds) from the v5 teacher's 171-minute checkpoint and recovers about 60% of that teacher's success rate (21% against 36%); it is the only policy here that could run without simulator state. Cubes are its weak point at 4%.</li>
+<li>Successful pill lifts keep rising to about 21 cm, out of the main camera's view; the reward pays for height above the bar and never for holding still.</li>
+<li>Objects were placed within 2 cm of the chopstick tips; the widen-to-6 cm stage of the curriculum was never reached.</li>
+<li>The force traces show the chopsticks shift 12–25 mm in the grip during a lift; they are not dropped, but the grip is not rigid.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OBJ=["cylinder","cube","sphere","pill"],LAB={cylinder:"Cylinder",cube:"Cube",sphere:"Sphere",pill:"Pill"};
+const pct=v=>v==null?"–":Math.round(v*100)+"%";
+const C=v=>`var(--${v})`;
+function chart(el,cfg){const s=el.querySelector("svg");const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const sm=W<520;
+ const m={l:40,r:sm?14:(cfg.r??64),t:cfg.t??12,b:26};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const X=x=>m.l+iw*(x-cfg.x0)/(cfg.x1-cfg.x0),Y=y=>m.t+ih*(1-(y-cfg.y0)/(cfg.y1-cfg.y0));let o="";
+ for(const b of cfg.bands||[])o+=`<rect x="${X(b[0])}" y="${m.t}" width="${Math.max(0,X(b[1])-X(b[0]))}" height="${ih}" fill="var(--band)"/>`+(b[2]&&!sm?`<text x="${X(b[0])+6}" y="${m.t+14}">${esc(b[2])}</text>`:"");
+ const yt=cfg.yt||[cfg.y0,(cfg.y0+cfg.y1)/2,cfg.y1];for(const v of yt)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${esc(cfg.yf?cfg.yf(v):v)}</text>`;
+ const xt=cfg.xt||[];xt.forEach((v,i)=>{if(sm&&i%2)return;o+=`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${esc(cfg.xf?cfg.xf(v):v)}</text>`});
+ for(const h of cfg.hl||[])o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.c}" stroke-width="1.5" stroke-dasharray="${h.d||"5 4"}"/>`+(h.t&&!sm?`<text x="${m.l+iw+6}" y="${Y(h.y)+4}">${esc(h.t)}</text>`:"");
+ for(const v of cfg.vl||[])o+=`<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-width="1"/>`+(!sm?`<text x="${X(v.x)+5}" y="${m.t+ih-6}">${esc(v.t)}</text>`:"");
+ for(const S of cfg.series){const pts=S.p.filter(p=>p[1]!=null&&isFinite(p[1]));if(!pts.length)continue;
+  const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(Math.max(cfg.y0,Math.min(cfg.y1,p[1]))).toFixed(1)).join("");
+  o+=`<path d="${d}" fill="none" stroke="${S.c}" stroke-width="${S.w||2}" ${S.step?'stroke-linejoin="miter"':'stroke-linejoin="round"'}/>`;
+  if(S.dots)for(const p of pts)o+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${S.c}"/>`;
+  if(S.end&&!sm){const p=pts[pts.length-1];o+=`<text x="${X(p[0])+6}" y="${Y(p[1])+4}" style="fill:${S.c}">${esc(S.end)}</text>`}}
+ s.innerHTML=o};const ro=new ResizeObserver(draw);ro.observe(s);draw()}
+{const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+ const S=[["cam","Camera image ×4","96×96×3 RGB, uint8","",0,"io"],
+  ["c1","Conv 5×5 /2, 3→32, ELU","→ 48×48×32","3·32·5² + 32",3*32*25+32],
+  ["c2","Conv 3×3 /2, 32→64, ELU","→ 24×24×64","32·64·3² + 64",32*64*9+64],
+  ["c3","Conv 3×3 /2, 64→64, ELU","→ 12×12×64","64·64·3² + 64",64*64*9+64],
+  ["c4","Conv 3×3 /2, 64→64, ELU","→ 6×6×64","64·64·3² + 64",64*64*9+64],
+  ["fc","Flatten, Linear 2304→128, ELU","→ 128 per camera","2304·128 + 128",2304*128+128],
+  ["emb","+ camera embedding","4 learned 128-d tags","4·128",4*128],
+  ["pr","Proprioception","84: joints, velocities, targets","",0,"io"],
+  ["pn","Normalise (fixed mean/std)","→ 84","",0],
+  ["pl","Linear 84→128, ELU","→ 128","84·128 + 128",84*128+128],
+  ["cat","Concatenate","4·128 + 128 = 640","",0],
+  ["fu","Linear 640→256, ELU","→ 256","640·256 + 256",640*256+256],
+  ["gru","GRU, 256 hidden","→ 256, state h kept","3·(256·256 + 256·256 + 2·256)",3*(256*256+256*256+2*256)],
+  ["h1","Linear 256→256, ELU","→ 256","256·256 + 256",256*256+256],
+  ["h2","Linear 256→26","→ 26 actions","256·26 + 26",256*26+26],
+  ["out","Actions","6 wrist + 20 finger targets","",0,"io"]];
+ const T=[["obs","Privileged state","142: proprio + object, sticks, forces","",0,"io"],
+  ["nm","Running normaliser, clip ±5","→ 142 (statistics, not trained)","",0],
+  ["p1","Linear 142→512, ELU","→ 512","142·512 + 512",142*512+512],["v1","Linear 142→512, ELU","→ 512","142·512 + 512",142*512+512,"tr"],
+  ["p2","Linear 512→256, ELU","→ 256","512·256 + 256",512*256+256],["v2","Linear 512→256, ELU","→ 256","512·256 + 256",512*256+256,"tr"],
+  ["p3","Linear 256→128, ELU","→ 128","256·128 + 128",256*128+128],["v3","Linear 256→128, ELU","→ 128","256·128 + 128",256*128+128,"tr"],
+  ["p4","Linear 128→26","→ 26 action means μ","128·26 + 26",128*26+26],["v4","Linear 128→1","→ value V(s)","128·1 + 1",128+1,"tr"],
+  ["ls","Log std, per action","σ = exp(log σ), 26","26",26,"tr"],["act","Actions ~ N(μ, σ)","26 (μ only at run time)","",0,"io"]];
+ const box=(L,x,y,w,cls)=>{const n=L[4];return `<rect class="n ${L[5]||""}" x="${x}" y="${y}" width="${w}" height="44" rx="4"/><text x="${x+10}" y="${y+18}">${L[1]}</text><text class="s" x="${x+10}" y="${y+35}">${L[2]}</text>`+(n?`<text class="p" x="${x+w-10}" y="${y+35}" text-anchor="end">${f(n)}</text>`:"")};
+ const V=(x,y1,y2)=>`<path class="e" d="M${x},${y1}V${y2-2}" marker-end="url(#ah)"/>`;
+ const mk=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="currentColor" opacity=".55"/></marker></defs>`;
+ const by=Object.fromEntries(S.map(l=>[l[0],l]));
+ let o=mk;const lx=20,lw=330,rx=380,rw=240,g=62;
+ const cy=[0,1,2,3,4,5,6].map(i=>14+i*g);
+ ["cam","c1","c2","c3","c4","fc","emb"].forEach((k,i)=>{o+=box(by[k],lx,cy[i],lw);if(i)o+=V(lx+lw/2,cy[i-1]+44,cy[i])});
+ o+=`<rect class="grp" x="${lx-8}" y="${cy[1]-8}" width="${lw+16}" height="${cy[5]-cy[1]+60}" rx="6"/><path d="M${lx+lw+8},${cy[3]+22}H${rx-6}" stroke="var(--red)" stroke-width="1.5" fill="none"/><text class="r" x="${rx}" y="${cy[3]+10}">One CNN, shared</text><text class="r" x="${rx}" y="${cy[3]+28}">by all 4 cameras:</text><text class="r p" x="${rx}" y="${cy[3]+46}">${f(S.slice(1,6).reduce((a,l)=>a+l[4],0))} weights</text>`;
+ ["pr","pn","pl"].forEach((k,i)=>{o+=box(by[k],rx,cy[i],rw);if(i)o+=V(rx+rw/2,cy[i-1]+44,cy[i])});
+ const ky=cy[6]+g+10,mx=lx+(rx+rw-lx)/2,bw=360,bx=mx-bw/2;
+ o+=`<path class="e" d="M${lx+lw/2},${cy[6]+44}V${ky-2}" marker-end="url(#ah)"/><text class="s" x="${lx+lw/2+8}" y="${cy[6]+62}">4 × 128</text>`;
+ o+=`<path class="e" d="M${rx+rw-30},${cy[2]+44}V${ky+22}H${bx+bw+2}" marker-end="url(#ah)"/><text class="s" x="${rx+rw-22}" y="${cy[2]+64}">128</text>`;
+ const ys=[0,1,2,3,4,5].map(i=>ky+i*g);
+ ["cat","fu","gru","h1","h2","out"].forEach((k,i)=>{o+=box(by[k],bx,ys[i],bw);if(i)o+=V(mx,ys[i-1]+44,ys[i])});
+ o+=`<path class="e" d="M${bx+bw},${ys[2]+32}h30V${ys[2]+12}H${bx+bw+2}" marker-end="url(#ah)"/><text class="s" x="${bx+bw+38}" y="${ys[2]+18}">h(t−1)</text><text class="s" x="${bx+bw+38}" y="${ys[2]+34}">next step</text>`;
+ const tS=S.reduce((a,l)=>a+l[4],0);
+ o+=`<text class="p" x="${bx}" y="${ys[5]+76}">Total ${f(tS)} trainable parameters</text>`;
+ const sv=document.querySelector("#adS");sv.setAttribute("viewBox",`0 0 640 ${ys[5]+90}`);sv.innerHTML=o;
+ const bt=Object.fromEntries(T.map(l=>[l[0],l]));o=mk;const tw=280,px=20,vx=340,ty=[14,14+g];
+ o+=box(bt.obs,px,ty[0],600)+V(320,ty[0]+44,ty[1])+box(bt.nm,px,ty[1],600);
+ const ry=[0,1,2,3].map(i=>14+(i+2)*g+22);
+ o+=`<path class="e" d="M320,${ty[1]+44}V${ty[1]+56}H${px+40}V${ry[0]-2}" marker-end="url(#ah)"/><path class="e" d="M320,${ty[1]+56}H${vx+40}V${ry[0]-2}" marker-end="url(#ah)"/>`;
+ o+=`<text class="r" x="${px+52}" y="${ry[0]-10}">policy π (actor)</text><text class="s" x="${vx+52}" y="${ry[0]-10}">value V (critic), training only</text>`;
+ ["p1","p2","p3","p4"].forEach((k,i)=>{o+=box(bt[k],px,ry[i],tw);if(i)o+=V(px+tw/2,ry[i-1]+44,ry[i])});
+ ["v1","v2","v3","v4"].forEach((k,i)=>{o+=box(bt[k],vx,ry[i],tw);if(i)o+=V(vx+tw/2,ry[i-1]+44,ry[i])});
+ const ay=ry[3]+g+16;o+=box(bt.ls,vx,ay,tw)+box(bt.act,px,ay,tw)+V(px+tw/2,ry[3]+44,ay);
+ o+=`<path class="e" d="M${vx},${ay+22}H${px+tw+2}" marker-end="url(#ah)"/>`;
+ const tT=T.reduce((a,l)=>a+l[4],0);
+ o+=`<text class="p" x="${px}" y="${ay+80}">Total ${f(tT)} trainable parameters</text>`;
+ const st=document.querySelector("#adT");st.setAttribute("viewBox",`0 0 640 ${ay+94}`);st.innerHTML=o;
+ const tab=(rows,groups,tot)=>`<thead><tr><th>Layer</th><th>Weights + biases</th><th class="n">Parameters</th></tr></thead><tbody>`+groups.map(([gname,ks])=>{const L=ks.map(k=>rows[k]);const sub=L.reduce((a,l)=>a+l[4],0);return L.map(l=>`<tr><td>${l[1]}</td><td class="f">${l[3]}</td><td class="n">${f(l[4])}</td></tr>`).join("")+`<tr><td colspan="2"><b>${gname}</b></td><td class="n"><b>${f(sub)}</b></td></tr>`}).join("")+`<tr class="tot"><td colspan="2">${groups.map(g=>f(g[1].reduce((a,k)=>a+rows[k][4],0))).join(" + ")}</td><td class="n">${f(tot)}</td></tr></tbody>`;
+ document.querySelector("#mS").innerHTML=`<caption style="text-align:left;font-weight:700;padding-bottom:6px">Student</caption>`+tab(by,[["Camera CNN (shared)",["c1","c2","c3","c4","fc"]],["Camera embedding",["emb"]],["Proprioception encoder",["pl"]],["Fusion layer",["fu"]],["GRU",["gru"]],["Action head",["h1","h2"]]],tS);
+ document.querySelector("#mT").innerHTML=`<caption style="text-align:left;font-weight:700;padding-bottom:6px">Teacher</caption>`+tab(bt,[["Policy MLP",["p1","p2","p3","p4"]],["Log std",["ls"]],["Value MLP",["v1","v2","v3","v4"]]],tT);
+ if(tS!==1032538||tT!==478389)console.warn("parameter totals differ from the trained checkpoints",tS,tT);
+}
+function progress(P){
+ const NUM=(cx,cy,i,c)=>`<circle cx="${cx}" cy="${cy}" r="9" fill="${c||"var(--ink)"}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:var(--bg);stroke:none;font-size:11px;font-weight:700">${i}</text>`;
+ const lg=v=>Math.log10(Math.max(v,1e-9));
+ function plot(el,cfg){const s=el.querySelector("svg");const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const sm=W<520;
+  const m={l:46,r:cfg.r??34,t:16,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,X=x=>m.l+iw*(x-cfg.x0)/(cfg.x1-cfg.x0),Y=y=>m.t+ih*(1-(Math.max(cfg.y0,Math.min(cfg.y1,y))-cfg.y0)/(cfg.y1-cfg.y0));let o="";
+  (cfg.bands||[]).forEach((b,i)=>{o+=`<rect x="${X(b[0])}" y="${m.t}" width="${Math.max(0,X(b[1])-X(b[0]))}" height="${ih}" fill="${i%2?"transparent":"var(--band)"}"/>`+(!sm||iw>300?`<text x="${(X(b[0])+X(b[1]))/2}" y="${m.t+12}" text-anchor="middle">${esc(b[2])}</text>`:"")});
+  for(const v of cfg.yt)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${esc(cfg.yf(v))}</text>`;
+  cfg.xt.forEach((v,i)=>{if(sm&&i%2)return;o+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle">${esc(cfg.xf(v))}</text>`});
+  for(const h of cfg.hl||[])o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(h.y)}" y2="${Y(h.y)}" stroke="${h.c}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  for(const S of cfg.series||[]){const pts=S.p.filter(p=>p[1]!=null&&isFinite(p[1]));if(!pts.length)continue;
+   o+=`<path d="${pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${S.c}" stroke-width="${S.w||2}" stroke-opacity="${S.op||1}" stroke-linejoin="round"/>`}
+  for(const G of cfg.pts||[]){for(const p of G.p){o+=`<line x1="${X(p.x)}" x2="${X(p.x)}" y1="${Y(p.ci[0])}" y2="${Y(p.ci[1])}" stroke="${G.c}" stroke-width="2" stroke-opacity=".55"/>`}
+   for(const p of G.p)o+=NUM(X(p.x)+(G.dx||0),Y(p.y),p.i,G.c)+`<title>${esc(p.t)}</title>`}
+  s.innerHTML=o};const ro=new ResizeObserver(draw);ro.observe(s);draw()}
+ function kde(v,y0,y1,n){if(v.length<2)return null;const sd=Math.sqrt(v.reduce((a,x)=>a+(x-v.reduce((b,y)=>b+y,0)/v.length)**2,0)/v.length)||((y1-y0)/40);
+  const bw=Math.max((y1-y0)/60,1.06*sd*Math.pow(v.length,-.2));const out=[];for(let i=0;i<=n;i++){const y=y0+(y1-y0)*i/n;out.push([y,v.reduce((a,x)=>a+Math.exp(-.5*((y-x)/bw)**2),0)])}const mx=Math.max(...out.map(p=>p[1]));const lo=Math.min(...v)-2*bw,hi=Math.max(...v)+2*bw;return out.filter(p=>p[0]>=lo&&p[0]<=hi).map(p=>[p[0],p[1]/mx])}
+ function violins(el,groups,cfg){const s=el.querySelector("svg");const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const m={l:46,r:10,t:10,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,n=groups.length,cw=iw/n,T=cfg.tf||(v=>v),Y=v=>m.t+ih*(1-(T(v)-T(cfg.y0))/(T(cfg.y1)-T(cfg.y0)));let o="";
+  for(const v of cfg.yt)o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${esc(cfg.yf(v))}</text>`;
+  for(const h of cfg.hl||[])o+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--grey)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  groups.forEach((g,gi)=>{const cx=m.l+cw*(gi+.5),parts=g.parts,pw=cw/parts.length;
+   parts.forEach((pt,pi)=>{const x0=cx-cw/2+pw*(pi+.5),half=Math.min(pw*.42,30),vals=pt.v.map(T),K=kde(vals,T(cfg.y0),T(cfg.y1),60);
+    if(K){const inv=y=>m.t+ih*(1-(y-T(cfg.y0))/(T(cfg.y1)-T(cfg.y0)));const R=K.map(p=>[x0+half*p[1],inv(p[0])]),L=K.map(p=>[x0-half*p[1],inv(p[0])]).reverse();
+     o+=`<path d="M${R.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")}L${L.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")}Z" fill="${pt.c}" fill-opacity=".18" stroke="${pt.c}" stroke-width="1.2"/>`}
+    pt.v.forEach((v,j)=>{o+=`<circle cx="${(x0+((j*37)%17-8)/8*half*.6).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="${pt.dc?pt.dc[j]:pt.c}" fill-opacity=".75"/>`});
+    const q=pt.v.slice().sort((a,b)=>a-b),md=q.length?q[Math.floor(q.length/2)]:null;if(md!=null)o+=`<line x1="${x0-half*.7}" x2="${x0+half*.7}" y1="${Y(md)}" y2="${Y(md)}" stroke="var(--ink)" stroke-width="2.5"/>`});
+   o+=NUM(cx,H-14,g.i)});
+  s.innerHTML=o};const ro=new ResizeObserver(draw);ro.observe(s);draw()}
+ const gal=(el,items)=>{el.innerHTML=items.map(it=>`<figure><video controls muted loop playsinline preload="none" poster="${esc(it.src.replace(".webm",".jpg"))}" src="${esc(it.src)}"></video><figcaption><span class="n2"><span class="num">${it.i}</span><span>${esc(it.label)}</span></span></figcaption></figure>`).join("")};
+ const T=P.teacher,TP=T.points.map((p,i)=>({...p,i:i+1}));const tx1=Math.ceil(Math.max(...T.loss.map(r=>r.h),...TP.map(p=>p.x)));
+ const bandsT=Object.entries(T.runs).map(([k,r])=>[r.start,r.end,k]);
+ plot($("#pgT"),{x0:0,x1:tx1,y0:0,y1:.7,yt:[0,.2,.4,.6],yf:v=>pct(v),xt:[0,4,8,12,16].filter(v=>v<=tx1),xf:v=>v+" h",bands:bandsT,
+  series:[{p:TP.map(p=>[p.x,p.success]),c:"var(--red)",w:1.5,op:.6}],pts:[{c:"var(--red)",p:TP.map(p=>({x:p.x,y:p.success,ci:p.ci,i:p.i,t:`${p.label}: ${pct(p.success)} of ${p.n}`}))}]});
+ const vlv=T.loss.filter(r=>r.value_loss>0).map(r=>[r.h,lg(r.value_loss)]),vmn=Math.floor(Math.min(...vlv.map(p=>p[1]))),vmx=Math.ceil(Math.max(...vlv.map(p=>p[1])));
+ plot($("#plT"),{x0:0,x1:tx1,y0:vmn,y1:vmx,yt:Array.from({length:vmx-vmn+1},(_,i)=>vmn+i),yf:v=>"10"+["⁰","¹","²","³","⁴","⁵","⁶"][v]||v,xt:[0,4,8,12,16].filter(v=>v<=tx1),xf:v=>v+" h",bands:bandsT,
+  series:[{p:vlv,c:"var(--red)",w:1.5},{p:T.loss.map(r=>[r.h,vmn+(vmx-vmn)*Math.min(1,(r.lift||0)/12)]),c:"var(--ink)",w:1.5}]});
+ violins($("#pvT"),TP.map(p=>({i:p.i,parts:[{v:p.lifts,c:"var(--ink)",dc:p.succ.map(s=>s?"var(--red)":"var(--ink)")}]})),{y0:0,y1:25,yt:[0,6,12,18,24],yf:v=>v+" cm",hl:[6]});
+ gal($("#pgalT"),TP.filter(p=>p.video).map(p=>({i:p.i,src:p.video,label:`${p.label} · ${pct(p.success)} (${p.n} ep) · ${p.vlabel}${p.note?" · "+p.note:""}`})));
+ const S=P.student,SP=S.points.map((p,i)=>({...p,i:i+1})),cS=p=>p.run=="v5"?"var(--bam)":"var(--red)";
+ const sl=Object.entries(S.loss).filter(([k,v])=>v.length);const sx1=Math.max(60,...sl.flatMap(([k,v])=>v.map(r=>r.round)));
+ plot($("#pgS"),{x0:0,x1:sx1,y0:0,y1:.5,yt:[0,.1,.2,.3,.4,.5],yf:v=>pct(v),xt:[0,20,40,60].filter(v=>v<=sx1),xf:v=>"round "+v,
+  series:sl.map(([k,v])=>({p:v.map(r=>[r.round,r.success]),c:k=="v5"?"var(--bam)":"var(--red)",w:1,op:.45})),pts:[{c:"var(--red)",p:SP.filter(p=>p.run=="v4").map(p=>({x:p.x,y:p.success,ci:p.ci,i:p.i,t:`${p.label}: ${pct(p.success)}`}))},{c:"var(--bam)",p:SP.filter(p=>p.run=="v5").map(p=>({x:p.x,y:p.success,ci:p.ci,i:p.i,t:`${p.label}: ${pct(p.success)}`}))}]});
+ const bm=Math.max(...sl.flatMap(([k,v])=>v.map(r=>r.bc_loss)));
+ plot($("#plS"),{x0:0,x1:sx1,y0:0,y1:Math.ceil(bm*100)/100,yt:[0,Math.ceil(bm*100)/200,Math.ceil(bm*100)/100],yf:v=>v.toFixed(3),xt:[0,20,40,60].filter(v=>v<=sx1),xf:v=>"round "+v,
+  series:sl.map(([k,v])=>({p:v.map(r=>[r.round,r.bc_loss]),c:k=="v5"?"var(--bam)":"var(--red)"}))});
+ violins($("#pvS"),SP.map(p=>({i:p.i,parts:[{v:p.lifts,c:cS(p),dc:p.succ.map(s=>s?"var(--red)":"var(--ink)")}]})),{y0:0,y1:25,yt:[0,6,12,18,24],yf:v=>v+" cm",hl:[6]});
+ gal($("#pgalS"),SP.filter(p=>p.video).map(p=>({i:p.i,src:p.video,label:`${p.label} · ${pct(p.success)} (${p.n} ep) · ${p.vlabel}`})));
+ const F=P.flick,FP=F.points.map((p,i)=>({...p,i:i+1})),fx1=Math.ceil(Math.max(...F.loss.map(r=>r.m),...FP.map(p=>p.x))/30)*30;
+ const bandsF=Object.entries(F.runs).map(([k,r])=>[r.start,r.end,k]),xtF=[];for(let v=0;v<=fx1;v+=60)xtF.push(v);
+ const fpts=tk=>FP.filter(p=>p[tk]).map(p=>({x:p.x,y:p[tk].success,ci:p[tk].ci,i:p.i,t:`${p.label}: ${tk} ${pct(p[tk].success)} of ${p[tk].n}`}));
+ plot($("#pgF"),{x0:0,x1:fx1,y0:0,y1:1,yt:[0,.25,.5,.75,1],yf:v=>pct(v),xt:xtF,xf:v=>v+" min",bands:bandsF,hl:[{y:F.ideal.carrom,c:"var(--red)"},{y:F.ideal.football,c:"var(--bam)"}],
+  series:[{p:FP.filter(p=>p.carrom).map(p=>[p.x,p.carrom.success]),c:"var(--red)",w:1.5,op:.6},{p:FP.filter(p=>p.football).map(p=>[p.x,p.football.success]),c:"var(--bam)",w:1.5,op:.6}],
+  pts:[{c:"var(--red)",p:fpts("carrom"),dx:-4},{c:"var(--bam)",p:fpts("football"),dx:4}]});
+ const LA=v=>v==null||!(v>0)?null:lg(v);
+ plot($("#plF"),{x0:0,x1:fx1,y0:-1,y1:1.6,yt:[-1,0,1,lg(30)],yf:v=>(Math.pow(10,v)<1?Math.pow(10,v).toFixed(1):Math.round(Math.pow(10,v)))+"°",xt:xtF,xf:v=>v+" min",bands:bandsF,
+  series:[{p:F.loss.map(r=>[r.m,LA(r.value_loss/10)]),c:"var(--grey)",w:1},{p:F.loss.map(r=>[r.m,LA(r.carrom_ang)]),c:"var(--red)"},{p:F.loss.map(r=>[r.m,LA(r.football_ang)]),c:"var(--bam)"}]});
+ violins($("#pvF"),FP.map(p=>({i:p.i,parts:[{v:(p.carrom?.ang||[]).map(v=>Math.max(.1,v)),c:"var(--red)"},{v:(p.football?.ang||[]).map(v=>Math.max(.1,v)),c:"var(--bam)"}]})),{y0:.1,y1:30,tf:lg,yt:[.1,.3,1,3,10,30],yf:v=>v+"°"});
+ gal($("#pgalF"),FP.flatMap(p=>(p.videos||[]).map(v=>({i:p.i,src:v.src,label:`${p.label} · carrom ${pct(p.carrom?.success)}, football ${pct(p.football?.success)} · ${v.label}${p.note?" · "+p.note:""}`}))));
+ $("#pgnote").textContent=`Teacher milestones used ${TP.map(p=>p.n).join(", ")} episodes; the v2 point ran on an earlier version of the environment, and v1 checkpoints no longer load in the current one. Flick milestones each ran about 30 shots per game, so a carrom success rate is uncertain by roughly ±15 points, wider than most of the differences between milestones; the aim-error violins are the steadier measure. Videos are the first rollout of each evaluation, a success where there was one.`;
+}
+fetch("data.json").then(r=>r.json()).then(D=>{
+ const R=D.runs,v3=R.v3,v4=R.v4,v5=R.v5;const off4=v3.steps,off5=off4+(v4?v4.steps:0);
+ const seq=[[v3,0],[v4,off4],[v5,off5]].filter(a=>a[0]);const M=x=>x/1e6;
+ const tot=seq.reduce((a,[r])=>a+r.steps,0),mins=seq.reduce((a,[r])=>a+r.minutes,0);
+ const ser=k=>seq.flatMap(([r,o])=>r.curve.map(c=>[M(c.steps+o),c[k]]));
+ const stair=seq.flatMap(([r,o])=>r.curve.map(c=>[M(c.steps+o),c.lift_target==null?6:100*c.lift_target]));
+ const xt=[];for(let x=0;x<=M(tot);x+=10)xt.push(x);
+ const vl=seq.slice(1).map(([r,o],i)=>({x:M(o),t:i?"v5":"v4"}));
+ const T=D.evals.teacher,S=D.evals.student,V3=D.evals.v3;
+ const best=T&&OBJ.reduce((a,o)=>T.per_object[o].success>T.per_object[a].success?o:a,"pill");
+ const lastLift=ser("max_lift_cm").at(-1)[1];
+ const figs=[["k",pct(T?.per_object[best]?.success),`${LAB[best]} success at 6 cm, final teacher (v5)`],["",pct(T?.success),"all objects, 100 evaluation episodes"],["",lastLift.toFixed(1)+" cm","mean max lift in training, up from 1.7 cm"],["",pct(T?.drop_chopstick),"chopstick drops in evaluation"],["",pct(T?.drop_object),"episodes where the object was dropped"],...(S?[["",pct(S.success),"camera-only student (from v5), all objects"]]:[]),["",(M(tot)).toFixed(0)+"M","simulation steps, "+(mins/60).toFixed(1)+" h"]];
+ $("#figs").innerHTML=figs.map(f=>`<div class="fg ${f[0]}"><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div>`).join("");
+ const hy=Math.max(7,Math.ceil(Math.max(...ser("max_lift_cm").map(p=>p[1]))));chart($("#hero"),{x0:0,x1:M(tot),y0:0,y1:hy,yt:[0,2,4,6,8,10,12].filter(v=>v<=hy),yf:v=>v+" cm",xt,xf:v=>v+"M",vl,hl:[{y:6,c:"var(--grey)",t:"6 cm bar"}],r:78,
+  series:[{p:stair,c:"var(--ink)",w:1.5,step:1,end:""},{p:ser("max_lift_cm"),c:"var(--red)",w:2.5,end:lastLift.toFixed(1)+" cm"}]});
+ const V=D.videos||[];const hv=V.find(v=>/success/.test(v.label))||V[0];if(hv){$("#heroh").textContent="Evaluation rollout: "+hv.label.split(" · ").slice(1).join(", ");$("#herovid").src=hv.src;$("#herovid").poster=hv.src.replace(".webm",".jpg")}
+ const sm=[["Success at the current target","success",[0,1],v=>pct(v),"var(--red)"],["Steps with an opposing pinch","pinch_frac",[0,1],v=>pct(v),"var(--red)"],
+  ["Drops per episode","drop_object",[0,.4],v=>pct(v),"var(--bam)","drop_chopstick","var(--ink)"],["Episode return","ret",null,v=>Math.round(v),"var(--red)"],
+  ["Value loss","value_loss",null,v=>v>=1000?(v/1000).toFixed(1)+"k":Math.round(v),"var(--red)"],["Policy loss · entropy","policy_loss",null,v=>v.toFixed(2),"var(--red)","entropy","var(--bam)"],
+  ["Approx. KL per update","kl",[0,.05],v=>v.toFixed(2),"var(--red)"],["Policy action std","std",null,v=>v.toFixed(2),"var(--red)"]];
+ const keyNames={drop_object:"object",drop_chopstick:"chopstick",policy_loss:"policy loss",entropy:"entropy (÷10)"};
+ $("#small").innerHTML=sm.map((c,i)=>`<div class="box"><h3>${esc(c[0])}</h3>${c[5]?`<div class="key"><span style="color:${c[4]}"><i></i>${keyNames[c[1]]}</span><span style="color:${c[6]}"><i></i>${keyNames[c[5]]}</span></div>`:""}<div class="fig sm" id="sm${i}"><svg></svg></div></div>`).join("");
+ sm.forEach((c,i)=>{const a=ser(c[1]),b=c[5]?ser(c[5]).map(p=>[p[0],c[5]=="entropy"?p[1]/10:p[1]]):null;const all=[...a,...(b||[])].map(p=>p[1]).filter(v=>v!=null&&isFinite(v));
+  let [y0,y1]=c[2]||[Math.min(0,...all),Math.max(...all)];if(!c[2]){const q=all.slice().sort((u,w)=>u-w);y1=q[Math.floor(q.length*.99)];y0=Math.min(0,q[0])}
+  chart($("#sm"+i),{x0:0,x1:M(tot),y0,y1,yt:[y0,(y0+y1)/2,y1],yf:c[3],xt,xf:v=>v+"M",vl,r:14,series:[{p:a,c:c[4]},...(b?[{p:b,c:c[6]}]:[])]})});
+ if(T){const mx=Math.max(8,...T.lifts.map(l=>l.lift));
+  $("#strips").innerHTML=OBJ.map(o=>`<div class="strip"><div class="lab">${LAB[o]}</div><div class="fig" style="min-height:44px" id="st_${o}"><svg></svg></div></div>`).join("")+`<div class="strip"><div></div><div class="fig" style="min-height:22px" id="st_ax"><svg></svg></div></div>`;
+  for(const o of OBJ){const el=$("#st_"+o),s=el.querySelector("svg");const L=T.lifts.filter(l=>l.obj==o);const dr=()=>{const W=s.clientWidth,H=s.clientHeight,X=v=>6+(W-12)*v/mx;
+   s.innerHTML=`<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--rule)"/><line x1="${X(6)}" x2="${X(6)}" y1="2" y2="${H-2}" stroke="var(--grey)" stroke-dasharray="4 3" stroke-width="1.5"/>`+
+   L.map((l,i)=>`<circle cx="${X(Math.max(0,l.lift))}" cy="${H/2+((i*7)%5-2)*4}" r="5" fill="${l.s?"var(--red)":l.drop?"var(--bam)":"var(--ink)"}" fill-opacity=".8"><title>${esc(l.lift)} cm, ${esc(l.size)} mm</title></circle>`).join("")};const ro=new ResizeObserver(dr);ro.observe(s)}
+  {const s=$("#st_ax svg");const dr=()=>{const W=s.clientWidth,X=v=>6+(W-12)*v/mx;s.innerHTML=[0,2,4,6,8,10,12,14,16,18,20,22,24].filter(v=>v<=mx&&(mx<12||v%4==0)).map(v=>`<text x="${X(v)}" y="15" text-anchor="middle">${v} cm</text>`).join("")};const ro=new ResizeObserver(dr);ro.observe(s)}
+  const row=(n,E)=>E?OBJ.map(o=>`<td class="n">${pct(E.per_object[o]?.success)}</td>`).join("")+`<td class="n">${pct(E.success)}</td>`:`<td colspan="5" class="pend">${n}</td>`;
+  $("#evtab").innerHTML=`<thead><tr><th>Success at 6 cm</th>${OBJ.map(o=>`<th class="n">${LAB[o]}</th>`).join("")}<th class="n">All</th></tr></thead><tbody>
+   <tr><td>v3 teacher (no curriculum)</td>${row("",V3)}</tr>${D.evals.v4?`<tr><td>v4 teacher</td>${row("",D.evals.v4)}</tr>`:""}${D.evals.v5best?`<tr><td>v5 teacher, best-training checkpoint</td>${row("",D.evals.v5best)}</tr>`:""}<tr><td><b>v5 teacher (final)</b></td>${row("",T)}</tr>${D.evals.student_v4?`<tr><td>Camera student from v4</td>${row("",D.evals.student_v4)}</tr>`:""}<tr><td><b>Camera student from v5 (171 min)</b></td>${row("Distillation running",S)}</tr>
+   <tr><td colspan="6" style="border:0;padding-top:16px;color:var(--mute)">v5 teacher, per object</td></tr>
+   <tr><td>Object dropped</td>${OBJ.map(o=>`<td class="n">${pct(T.per_object[o].drop_object)}</td>`).join("")}<td class="n">${pct(T.drop_object)}</td></tr>
+   <tr><td>Chopstick dropped</td>${OBJ.map(o=>`<td class="n">${pct(T.per_object[o].drop_chopstick)}</td>`).join("")}<td class="n">${pct(T.drop_chopstick)}</td></tr>
+   <tr><td>Mean pinch force</td>${OBJ.map(o=>`<td class="n">${T.per_object[o].pinch_N.toFixed(2)} N</td>`).join("")}<td></td></tr>
+   <tr><td>Peak tip force</td>${OBJ.map(o=>`<td class="n">${T.per_object[o].peak_N.toFixed(2)} N</td>`).join("")}<td></td></tr></tbody>`;
+  $("#evnote").textContent=`v3 evaluated on ${V3?V3.episodes:0} episodes, v4 on ${D.evals.v4?D.evals.v4.episodes:0}, v5 on ${T.episodes} per checkpoint. The final v5 checkpoint succeeds more often but drops the object more: ${pct(T.drop_object)} of episodes against ${D.evals.v5best?pct(D.evals.v5best.drop_object):"–"} for the best-training one. Successful pills are lifted to about 21 cm: nothing in the reward asks the hand to stop at the bar.`;
+  const tr=T.traces||[];$("#trsel").innerHTML=tr.map((t,i)=>`<button data-i="${i}" aria-pressed="${i==tr.length-2}">${LAB[t.obj]} ${i+1}</button>`).join("");
+  const showT=i=>{const t=tr[i],q=t.trace;if(!q.t)return;const tm=q.t[q.t.length-1];document.querySelectorAll("#trsel button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));
+   const fmax=Math.max(1,...q.f_upper,...q.f_lower);const xs=[0,1,2,3,4,5,6,7,8].filter(v=>v<=tm);
+   chart($("#trf"),{x0:0,x1:tm,y0:0,y1:Math.ceil(fmax*2)/2,xt:xs,xf:v=>v+" s",yf:v=>v.toFixed(1),r:14,series:[{p:q.t.map((x,j)=>[x,q.f_table[j]]),c:"var(--grey)",w:1.5},{p:q.t.map((x,j)=>[x,q.f_lower[j]]),c:"var(--bam)"},{p:q.t.map((x,j)=>[x,q.f_upper[j]]),c:"var(--red)"}]});
+   chart($("#trl"),{x0:0,x1:tm,y0:0,y1:Math.max(8,Math.ceil(Math.max(...q.lift_cm))),xt:xs,xf:v=>v+" s",yf:v=>v.toFixed(0),hl:[{y:6,c:"var(--grey)"}],r:14,series:[{p:q.t.map((x,j)=>[x,q.lift_cm[j]]),c:"var(--ink)"}]});
+   const sl=Math.max(...q.stick_slip_mm);$("#trnote").textContent=`${LAB[t.obj]}, largest half-extent ${t.size_mm.toFixed(1)} mm. Success after ${tm.toFixed(1)} s. Hand never touched the object (max ${Math.max(...q.f_hand_obj).toFixed(2)} N). Chopsticks shifted up to ${sl.toFixed(0)} mm in the grip.`};
+  $("#trsel").onclick=e=>{const b=e.target.closest("button");if(b)showT(+b.dataset.i)};if(tr.length)showT(tr.length-2)}
+ const gal=$("#gal");gal.innerHTML=V.map(v=>`<figure><video controls muted loop playsinline preload="none" poster="${esc(v.src.replace(".webm",".jpg"))}" src="${esc(v.src)}"></video><figcaption>${esc(v.label)}</figcaption></figure>`).join("");
+ const step=d=>gal.scrollBy({left:d*(gal.querySelector("figure")?.offsetWidth+16||300),behavior:"smooth"});$("#gp").onclick=()=>step(-1);$("#gn").onclick=()=>step(1);
+ gal.addEventListener("keydown",e=>{if(e.key=="ArrowRight")step(1);if(e.key=="ArrowLeft")step(-1)});
+ const Dl=D.distill||[];
+ if(Dl.length){const bmax=Math.max(...Dl.map(r=>r.bc_loss));chart($("#dist"),{x0:0,x1:Dl.at(-1).round||1,y0:0,y1:1,yt:[0,.5,1],yf:v=>pct(v),xt:[0,Math.round((Dl.at(-1).round)/2),Dl.at(-1).round],xf:v=>"round "+v,r:14,
+  series:[{p:Dl.map(r=>[r.round,r.bc_loss/bmax]),c:"var(--red)"},{p:Dl.map(r=>[r.round,r.student_success]),c:"var(--bam)",dots:1}]});}
+ $("#stres").innerHTML=S?`<p style="margin-top:12px"><b>Student evaluation:</b> ${pct(S.success)} success at 6 cm over ${S.episodes} episodes (${OBJ.map(o=>LAB[o]+" "+pct(S.per_object[o].success)).join(", ")}); object dropped ${pct(S.drop_object)}, chopstick dropped ${pct(S.drop_chopstick)}.</p>`:`<p class="pend" style="margin-top:12px">Student evaluation not finished yet${Dl.length?` (round ${Dl.at(-1).round})`:""}.</p>`;
+ if(S)$("#sth").textContent=`Camera-only student: ${pct(S.success)} success from four cameras and proprioception`;
+ const RW=[["Reach","+0.5·(1 − tanh(15·d))","d = tip midpoint to object; gets the tips to the object"],["Touch","+0.15 per stick in contact","small, so poking alone pays little"],["Opposing normals","+0.5·max(0, −cos θ)","shapes toward the two sticks pushing from opposite sides"],["Pinch","+1.0","both tips above 0.05 N with cos θ < −0.3"],["Pinched lift","+2·h/6 cm","still counts if the table helps"],["Airborne","+2 + 8·min(h, 8 cm)/6 cm","the main term: object carried by the sticks alone"],["At target","+3","h at or above the curriculum's current target"],["Success","+50 + 16 per remaining step","held 1 s at the target; pays the steps it forgoes so finishing early beats loitering (the v3 bug)"],["Object dropped","−15, episode ends","after being airborne above 1 cm"],["Chopstick dropped","−20, episode ends","either stick displaced more than 3 cm from its grip"],["Stick seating","−3·(offset − 8 mm)","keep the sticks where the fingers hold them"],["Stick pitch","−2·Σ max(0, 25° − pitch)","sticks tipped down like a human grip, not laid flat"],["Shaft on table","−0.5 − 0.2·F","the v2 loophole: sticks lying on the table"],["Tips on table","−0.05·F","light; tips may graze the table to slide under"],["Hand on object","−0.5","the object may only be touched by the chopsticks"],["Over-squeeze","−0.3·(F − 4 N)","bounded grip force"],["Shoving","−0.5·speed if not pinched","no batting the object around"],["Human prior","−0.003·Mahalanobis²","finger pose stays near the video-derived distribution"],["Smoothness","−0.02·|Δa|²","no jitter"]];
+ $("#rw").innerHTML=RW.map(r=>`<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join("");
+ const P=D.prior;chart($("#pca"),{x0:1,x1:P.cumvar.length,y0:0,y1:1,yt:[0,.5,1],yf:pct,xt:P.cumvar.map((_,i)=>i+1).filter(i=>i%2),xf:v=>"PC"+v,r:14,series:[{p:P.cumvar.map((v,i)=>[i+1,v]),c:"var(--red)",dots:1}]});
+ const gi=D.grip.info;$("#gripinfo").textContent=`Chosen grip: worst-case slip ${(gi.worst*1000).toFixed(0)} mm during shaking, lower stick ${(gi.lower_slip*1000).toFixed(1)} mm; tip gap ${(gi.tipd_closed*1000).toFixed(1)} mm closed and ${(gi.tipd_open*1000).toFixed(1)} mm opened. ${D.grip.log.length} search iterations.`;
+ const HI=[["v1",R.v1,"Pinched the object sideways for reward and never lifted it.","Require opposing contact normals; make carrying in the air the dominant reward; start some episodes from recorded pinches."],
+  ["v2",R.v2,"Rolled the wrist and laid both sticks flat on the table to scoop.","Penalise shaft–table contact and low stick pitch; tighter wrist roll limits; tilted home pose."],
+  ["v3",R.v3,"Pinched and carried objects at about 2 cm for the whole episode; 0% success.","Success bonus pays for the forgone steps; target-height curriculum from 3 cm; pills sampled twice as often."],
+  ["v4",R.v4,"Climbed the curriculum to 5 cm; 18% success at 6 cm, pills 52%.","Continue from the 5 cm stage (v5)."],
+  ["v5",R.v5,"Reached the 6 cm stage; 43% success at the end (36% at its best-training checkpoint). Cubes and cylinders are still often held at 2–4 cm, cubes are dropped in 44% of episodes, and successful pills are lifted far past the bar.","Re-distil the camera student from v5; penalise drops harder and reward holding at the target height instead of rising."]].filter(h=>h[1]);
+ $("#hist").innerHTML=HI.map(h=>`<tr><td data-l="Run"><span class="chip ${h[0]=="v5"?"r":""}">${h[0]}</span></td><td class="n" data-l="Steps">${M(h[1].steps).toFixed(1)}M</td><td data-l="Behaviour">${esc(h[2])}</td><td data-l="Fix">${esc(h[3])}</td></tr>`).join("");
+ $("#histv").innerHTML=(D.history||[]).map(v=>`<figure style="margin:0"><video controls muted loop playsinline preload="none" poster="${esc(v.src.replace(".webm",".jpg"))}" src="${esc(v.src)}"></video><figcaption class="cap">${esc(v.label)}</figcaption></figure>`).join("");
+ const RG=D.registry||[],fmtE=e=>!e?"–":e.success!=null?`${pct(e.success)} of ${e.episodes}`:Object.entries(e).filter(([k,v])=>v&&v.success!=null).map(([k,v])=>`${k} ${pct(v.success)}`).join(", ")||"–";
+ $("#ck").innerHTML=`<thead><tr><th>Task</th><th>Tag</th><th>Inputs</th><th class="n">Steps</th><th>Evaluation</th><th>Notes</th></tr></thead><tbody>${RG.map(c=>`<tr><td>${esc(c.task)}</td><td><code>${esc(c.tag)}</code></td><td>${esc(c.inputs||"–")}</td><td class="n">${c.steps?M(c.steps).toFixed(1)+"M":"–"}</td><td class="n">${esc(fmtE(c.eval))}</td><td>${esc(c.notes)}</td></tr>`).join("")}</tbody>`;
+ if(D.progress)progress(D.progress);
+}).catch(e=>{$("#figs").innerHTML=`<p class="pend">Could not load data.json: ${esc(e.message)}</p>`});
+}
+</script>
+</body>
+</html>

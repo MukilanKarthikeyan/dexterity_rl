@@ -1,0 +1,20 @@
+# Checkpoints
+
+Tagged, read-only copies of trained policies, one folder per task in roadmap order: chopsticks → flicking → typing → pianist → scissors → nut-bolt.
+Tags are never overwritten. Each `.pt` has a `.json` beside it with its source run, SHA-256, step count, inputs and evaluation.
+
+| Task | Tag | Inputs | Steps | Params | Evaluation | Notes |
+|---|---|---|---|---|---|---|
+| chopsticks | `student-v4-cams` | 4 RGB cameras 96px + proprioception (84) | – | 1,032,538 | 9% success, 100 ep | deployable policy distilled from teacher-v4 by DAgger (60 rounds) |
+| chopsticks | `student-v5-cams` | 4 RGB cameras 96px + proprioception (84) | – | 1,032,538 | 21% success, 100 ep | distilled from teacher-v5 (171 min) by DAgger |
+| chopsticks | `teacher-v1-pinch-hack` | privileged state (142) | 2975232 | 475,317 | – | superseded: pinched sideways for reward, never lifted |
+| chopsticks | `teacher-v2-flat-sticks` | privileged state (142) | 4852224 | 475,317 | – | superseded: laid both sticks flat on the table |
+| chopsticks | `teacher-v3-lowlift` | privileged state (142) | 19743360 | 478,389 | 0% success, 40 ep | superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4 |
+| chopsticks | `teacher-v4` | privileged state (142) | 47124480 | 478,389 | 18% success, 100 ep | superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm |
+| chopsticks | `teacher-v5-171min` | privileged state (142) | 14446848 | 478,389 | 35% success, 96 ep | mid-run snapshot of v5: 35% at 6 cm (v4 was 18%) |
+| chopsticks | `teacher-v5-final` | privileged state (142) | 19648512 | 478,389 | 43% success, 100 ep | end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%) |
+| chopsticks | `teacher-v5` | privileged state (142) | 14446848 | 478,389 | 36% success, 100 ep | v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min |
+| flicking | `flick-v0-4min` | privileged state + velocity command (109) | 497664 | 446,645 | – | first 4 min, before the precision curriculum; start point of flick-v1 |
+| flicking | `flick-v1-47min` | privileged state + velocity command (109) | 5806080 | 446,645 | carrom 10%; football 0% | 47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled |
+| flicking | `flick-v2-59min` | privileged state + velocity command (109) | 7673856 | 446,645 | carrom 24%; football 37% | 59 min of v2: carrom 24% pocketed, football 37% field goals |
+| flicking | `flick-v2` | privileged state + velocity command (109) | 34870272 | 446,645 | carrom 26%; football 55% | flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals |

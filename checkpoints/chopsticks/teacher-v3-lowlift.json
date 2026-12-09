@@ -1,0 +1,32 @@
+{
+ "task": "chopsticks",
+ "tag": "teacher-v3-lowlift",
+ "file": "checkpoints/chopsticks/teacher-v3-lowlift.pt",
+ "source": "runs/teacher_v3_lowlift/teacher_last.pt",
+ "sha256": "9417b28322cb09229cd381d8dcd880b89fc07b4057ade4317562720729079899",
+ "bytes": 1921833,
+ "registered": "2026-12-09T09:47:21-08:00",
+ "steps": 19743360,
+ "iter": 3954,
+ "obs_dim": 142,
+ "act_dim": 26,
+ "curriculum": {
+  "spawn_r": 0.02
+ },
+ "inputs": "privileged state (142)",
+ "params": 478389,
+ "eval": {
+  "file": "runs/render_v3_final/eval.json",
+  "episodes": 40,
+  "success": 0.0,
+  "drop_chopstick": 0.0,
+  "drop_object": 0.1,
+  "per_object": {
+   "cylinder": 0.0,
+   "cube": 0.0,
+   "sphere": 0.0,
+   "pill": 0.0
+  }
+ },
+ "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4"
+}

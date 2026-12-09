@@ -1,0 +1,11 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/flick_env.py:18: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = FS.build(home=tuple(self.home), rails=rails).compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+carrom    policy  success 0.26 over 39
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+football  policy  success 0.55 over 40
+[capped] rc=0 peak=805MiB oom_kill=0

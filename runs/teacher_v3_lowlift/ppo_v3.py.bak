@@ -1,0 +1,185 @@
+"""Minimal PPO (teacher) with subprocess MuJoCo workers and a GPU policy."""
+import os, sys, time, json, csv, argparse, numpy as np, torch, torch.nn as nn, multiprocessing as mp
+sys.path.insert(0, os.path.dirname(__file__))
+
+
+def worker(remote, seeds, spawn_r, pool_path=None, p_pool=0.0):
+    os.environ.setdefault("MUJOCO_GL", "egl")
+    import env as E, pickle
+    envs = [E.ChopstickEnv(seed=s) for s in seeds]
+    pool = pickle.load(open(pool_path, "rb")) if pool_path else None
+    for e in envs: e.spawn_r = spawn_r; e.start_pool = pool; e.p_start_pool = p_pool
+    obs = [e.reset() for e in envs]
+    remote.send((np.stack(obs), envs[0].obs_dim, envs[0].act_dim))
+    while True:
+        cmd, data = remote.recv()
+        if cmd == "step":
+            out_o, out_r, out_d, out_t, infos = [], [], [], [], []
+            for e, a in zip(envs, data):
+                o, r, d, info = e.step(a)
+                term_obs = o
+                if d: infos.append(info); o = e.reset()
+                out_o.append(o); out_r.append(r); out_d.append(d); out_t.append(info.get("timeout", 0.0) if d else 0.0)
+                if d and info.get("timeout", 0.0): out_o[-1] = o; infos[-1]["term_obs"] = term_obs
+            remote.send((np.stack(out_o), np.array(out_r), np.array(out_d), np.array(out_t), infos))
+        elif cmd == "spawn_r":
+            for e in envs: e.spawn_r = data
+            remote.send(None)
+        elif cmd == "close":
+            remote.close(); break
+
+
+class VecEnv:
+    def __init__(self, n_workers, per_worker, seed=0, spawn_r=0.06, pool_path=None, p_pool=0.0):
+        self.remotes, self.procs = [], []
+        ctx = mp.get_context("fork")
+        for w in range(n_workers):
+            a, b = ctx.Pipe()
+            p = ctx.Process(target=worker, args=(b, [seed * 1000 + w * per_worker + i for i in range(per_worker)], spawn_r, pool_path, p_pool), daemon=True)
+            p.start(); self.remotes.append(a); self.procs.append(p)
+        res = [r.recv() for r in self.remotes]
+        self.obs = np.concatenate([r[0] for r in res]); self.obs_dim, self.act_dim = res[0][1], res[0][2]
+        self.per = per_worker; self.n = n_workers * per_worker
+
+    def step(self, act):
+        for i, r in enumerate(self.remotes): r.send(("step", act[i * self.per:(i + 1) * self.per]))
+        res = [r.recv() for r in self.remotes]
+        self.obs = np.concatenate([x[0] for x in res])
+        return self.obs, np.concatenate([x[1] for x in res]), np.concatenate([x[2] for x in res]), np.concatenate([x[3] for x in res]), [i for x in res for i in x[4]]
+
+    def set_spawn_r(self, v):
+        for r in self.remotes: r.send(("spawn_r", v))
+        for r in self.remotes: r.recv()
+
+    def close(self):
+        for r in self.remotes: r.send(("close", None))
+
+
+class RunningNorm(nn.Module):
+    def __init__(self, dim):
+        super().__init__(); self.register_buffer("mean", torch.zeros(dim)); self.register_buffer("var", torch.ones(dim)); self.register_buffer("count", torch.tensor(1e-4))
+    def update(self, x):
+        bm, bv, bc = x.mean(0), x.var(0, unbiased=False), x.shape[0]
+        d = bm - self.mean; tot = self.count + bc
+        self.mean += d * bc / tot; self.var = (self.var * self.count + bv * bc + d ** 2 * self.count * bc / tot) / tot; self.count = tot
+    def forward(self, x): return torch.clamp((x - self.mean) / torch.sqrt(self.var + 1e-8), -5, 5)
+
+
+def mlp(i, o, h=(512, 256, 128)):
+    L = []; d = i
+    for k in h: L += [nn.Linear(d, k), nn.ELU()]; d = k
+    return nn.Sequential(*L, nn.Linear(d, o))
+
+
+class ActorCritic(nn.Module):
+    def __init__(self, obs_dim, act_dim):
+        super().__init__()
+        self.norm = RunningNorm(obs_dim); self.pi = mlp(obs_dim, act_dim); self.v = mlp(obs_dim, 1)
+        self.log_std = nn.Parameter(torch.full((act_dim,), -1.2))
+        nn.init.uniform_(self.pi[-1].weight, -1e-3, 1e-3); nn.init.zeros_(self.pi[-1].bias)
+    def dist(self, o):
+        x = self.norm(o); mu = self.pi(x)
+        return torch.distributions.Normal(mu, self.log_std.exp().expand_as(mu)), self.v(x).squeeze(-1)
+    def act_mean(self, o): return self.pi(self.norm(o))
+
+
+def train(args):
+    dev = torch.device("cuda")
+    os.makedirs(args.out, exist_ok=True)
+    venv = VecEnv(args.workers, args.per_worker, args.seed, spawn_r=0.02, pool_path=args.pool, p_pool=args.p_pool)
+    spawn_r = 0.02
+    ac = ActorCritic(venv.obs_dim, venv.act_dim).to(dev)
+    if args.init:
+        ac.load_state_dict(torch.load(args.init, map_location=dev, weights_only=False)["model"])
+    opt = torch.optim.Adam(ac.parameters(), lr=args.lr)
+    lr = args.lr; N, T = venv.n, args.horizon
+    log_f = open(os.path.join(args.out, "train_log.csv"), "w", newline=""); W = None
+    obs = torch.tensor(venv.obs, dtype=torch.float32, device=dev)
+    total, t0, best = 0, time.time(), -1.0
+    ep_hist = []
+    for it in range(args.iters):
+        B = {k: [] for k in ["o", "a", "lp", "r", "d", "v"]}
+        with torch.no_grad():
+            for t in range(T):
+                ac.norm.update(obs)
+                dist, v = ac.dist(obs); a = dist.sample(); lp = dist.log_prob(a).sum(-1)
+                o2, r, d, tout, infos = venv.step(a.cpu().numpy())
+                r = torch.tensor(r, dtype=torch.float32, device=dev)
+                if tout.any():   # bootstrap through time-limit truncation
+                    k = 0
+                    for idx in np.nonzero(tout)[0]:
+                        info = next(i for i in infos if "term_obs" in i and not i.get("_used")); info["_used"] = True
+                        _, vt = ac.dist(torch.tensor(info["term_obs"], dtype=torch.float32, device=dev)[None])
+                        r[idx] += args.gamma * vt[0]
+                for k, x in zip(["o", "a", "lp", "r", "d", "v"], [obs, a, lp, r, torch.tensor(d, dtype=torch.float32, device=dev), v]): B[k].append(x)
+                obs = torch.tensor(o2, dtype=torch.float32, device=dev)
+                ep_hist += [{k: v for k, v in i.items() if k not in ("term_obs", "_used")} for i in infos]
+            _, v_last = ac.dist(obs)
+        O, A, LP, R, D, V = [torch.stack(B[k]) for k in ["o", "a", "lp", "r", "d", "v"]]
+        adv = torch.zeros_like(R); g = torch.zeros(N, device=dev)
+        for t in reversed(range(T)):
+            nv = v_last if t == T - 1 else V[t + 1]
+            delta = R[t] + args.gamma * nv * (1 - D[t]) - V[t]
+            g = delta + args.gamma * args.lam * (1 - D[t]) * g; adv[t] = g
+        RET = adv + V
+        O, A, LP, RET, ADV, V0 = O.flatten(0, 1), A.flatten(0, 1), LP.flatten(0, 1), RET.flatten(), adv.flatten(), V.flatten()
+        ADV = (ADV - ADV.mean()) / (ADV.std() + 1e-8)
+        stats = []
+        for ep in range(args.epochs):
+            perm = torch.randperm(O.shape[0], device=dev)
+            for mb in perm.chunk(args.minibatches):
+                dist, v = ac.dist(O[mb]); lp = dist.log_prob(A[mb]).sum(-1); ratio = (lp - LP[mb]).exp()
+                pl = -torch.min(ratio * ADV[mb], ratio.clamp(1 - args.clip, 1 + args.clip) * ADV[mb]).mean()
+                vc = V0[mb] + (v - V0[mb]).clamp(-args.clip, args.clip)
+                vl = torch.max((v - RET[mb]) ** 2, (vc - RET[mb]) ** 2).mean()
+                ent = dist.entropy().sum(-1).mean()
+                loss = pl + args.vcoef * vl - args.ent * ent
+                opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(ac.parameters(), 1.0); opt.step()
+                with torch.no_grad(): kl = (LP[mb] - lp).mean().item()
+                if kl > 2 * args.kl: lr = max(1e-5, lr / 1.5)
+                elif kl < args.kl / 2: lr = min(1e-3, lr * 1.5)
+                for gp in opt.param_groups: gp["lr"] = lr
+                stats.append((pl.item(), vl.item(), ent.item(), kl))
+        total += N * T
+        recent = [e for e in ep_hist if not e.get("from_pool")][-400:]
+        recent_pool = [e for e in ep_hist if e.get("from_pool")][-400:]
+        sr = float(np.mean([e["success"] for e in recent])) if recent else 0.0
+        # curriculum: widen the spawn disc as success improves
+        if recent and sr > 0.5 and spawn_r < 0.06 and len(recent) >= 100:
+            spawn_r = min(0.06, spawn_r + 0.01); venv.set_spawn_r(spawn_r); ep_hist = ep_hist[-50:]; recent = ep_hist
+        st = np.mean(stats, 0)
+        row = dict(iter=it, steps=total, time_min=(time.time() - t0) / 60, fps=total / (time.time() - t0), episodes=len(recent),
+                   ret=np.mean([e["ret"] for e in recent]) if recent else 0, success=sr,
+                   max_lift_cm=100 * np.mean([e["max_lift"] for e in recent]) if recent else 0,
+                   drop_chopstick=np.mean([e["drop_cs"] for e in recent]) if recent else 0,
+                   drop_object=np.mean([e["drop_obj"] for e in recent]) if recent else 0,
+                   pinch_force_N=np.mean([e["f_pinch"] for e in recent if e["f_pinch"] > 0]) if any(e["f_pinch"] > 0 for e in recent) else 0,
+                   peak_force_N=np.mean([e["fmax"] for e in recent]) if recent else 0,
+                   ep_len=np.mean([e["len"] for e in recent]) if recent else 0, unstable=np.mean([e.get("unstable", 0) for e in recent]) if recent else 0, pinch_frac=np.mean([e.get("pinch_frac", 0) for e in recent]) if recent else 0,
+                   policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item(), spawn_r=spawn_r)
+        row["success_from_pinch_start"] = float(np.mean([e["success"] for e in recent_pool])) if recent_pool else np.nan
+        for o in ["cylinder", "cube", "sphere", "pill"]:
+            sub = [e["success"] for e in recent if e["obj"] == o]; row["succ_" + o] = float(np.mean(sub)) if sub else np.nan
+        if W is None: W = csv.DictWriter(log_f, fieldnames=list(row)); W.writeheader()
+        W.writerow(row); log_f.flush()
+        if it % 5 == 0:
+            print(" ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items() if k in
+                  ("iter", "steps", "time_min", "fps", "ret", "success", "success_from_pinch_start", "max_lift_cm", "pinch_frac", "drop_chopstick", "drop_object", "pinch_force_N", "kl", "std", "spawn_r")), flush=True)
+        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, spawn_r=spawn_r)
+        if it % 50 == 0: torch.save(ck, os.path.join(args.out, f"teacher_{it:05d}.pt"))
+        if recent and len(recent) >= 200 and spawn_r >= 0.06 and sr > best: best = sr; torch.save(ck, os.path.join(args.out, "teacher_best.pt"))
+        torch.save(ck, os.path.join(args.out, "teacher_last.pt"))
+        if args.max_minutes and (time.time() - t0) / 60 > args.max_minutes: break
+    venv.close()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="runs/teacher"); ap.add_argument("--workers", type=int, default=13); ap.add_argument("--per_worker", type=int, default=4)
+    ap.add_argument("--horizon", type=int, default=96); ap.add_argument("--iters", type=int, default=100000); ap.add_argument("--max_minutes", type=float, default=0)
+    ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--gamma", type=float, default=0.99); ap.add_argument("--lam", type=float, default=0.95)
+    ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
+    ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--ent", type=float, default=0.0); ap.add_argument("--kl", type=float, default=0.01)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--pool", default=None); ap.add_argument("--p_pool", type=float, default=0.0)
+    ap.add_argument("--init", default=None)
+    train(ap.parse_args())

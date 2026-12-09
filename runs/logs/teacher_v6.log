@@ -1,0 +1,403 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+iter=0 steps=4992 time_min=0.07011 fps=1187 ret=2359 success=0.8421 max_lift_cm=17.86 drop_chopstick=0 drop_object=0.1053 pinch_force_N=0.4353 pinch_frac=0.6125 kl=3.659 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.25
+iter=5 steps=29952 time_min=0.3774 fps=1323 ret=1196 success=0.3206 max_lift_cm=7.633 drop_chopstick=0.01527 drop_object=0.1298 pinch_force_N=0.5835 pinch_frac=0.4596 kl=0.02053 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1831
+iter=10 steps=54912 time_min=0.6802 fps=1346 ret=1004 success=0.2463 max_lift_cm=6.288 drop_chopstick=0.01866 drop_object=0.1194 pinch_force_N=0.6093 pinch_frac=0.4125 kl=0.01218 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1774
+iter=15 steps=79872 time_min=0.9887 fps=1346 ret=968.8 success=0.2316 max_lift_cm=6.123 drop_chopstick=0.02036 drop_object=0.1399 pinch_force_N=0.6052 pinch_frac=0.4143 kl=0.02201 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1604
+iter=20 steps=104832 time_min=1.301 fps=1343 ret=853.6 success=0.195 max_lift_cm=5.475 drop_chopstick=0.0175 drop_object=0.1675 pinch_force_N=0.6069 pinch_frac=0.3866 kl=0.01676 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.168
+iter=25 steps=129792 time_min=1.605 fps=1348 ret=937.7 success=0.2125 max_lift_cm=5.784 drop_chopstick=0.0175 drop_object=0.1475 pinch_force_N=0.6251 pinch_frac=0.4104 kl=0.0298 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1812
+iter=30 steps=154752 time_min=1.915 fps=1347 ret=992.1 success=0.23 max_lift_cm=6.01 drop_chopstick=0.015 drop_object=0.125 pinch_force_N=0.6293 pinch_frac=0.4164 kl=0.02922 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1866
+iter=35 steps=179712 time_min=2.23 fps=1343 ret=1054 success=0.2375 max_lift_cm=6.188 drop_chopstick=0.02 drop_object=0.095 pinch_force_N=0.6437 pinch_frac=0.4369 kl=0.02903 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1832
+iter=40 steps=204672 time_min=2.54 fps=1343 ret=1060 success=0.245 max_lift_cm=6.389 drop_chopstick=0.0175 drop_object=0.1175 pinch_force_N=0.6317 pinch_frac=0.442 kl=0.02279 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1825
+iter=45 steps=229632 time_min=2.849 fps=1343 ret=1037 success=0.2375 max_lift_cm=6.198 drop_chopstick=0.0225 drop_object=0.115 pinch_force_N=0.6422 pinch_frac=0.4342 kl=0.02267 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2025
+iter=50 steps=254592 time_min=3.158 fps=1344 ret=1054 success=0.2425 max_lift_cm=6.187 drop_chopstick=0.0225 drop_object=0.105 pinch_force_N=0.6575 pinch_frac=0.4373 kl=0.01911 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2
+iter=55 steps=279552 time_min=3.473 fps=1342 ret=1025 success=0.2225 max_lift_cm=5.88 drop_chopstick=0.03 drop_object=0.105 pinch_force_N=0.6668 pinch_frac=0.4346 kl=0.02597 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.195
+iter=60 steps=304512 time_min=3.783 fps=1341 ret=1076 success=0.2475 max_lift_cm=6.251 drop_chopstick=0.0325 drop_object=0.1075 pinch_force_N=0.6455 pinch_frac=0.4391 kl=0.01871 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1775
+iter=65 steps=329472 time_min=4.095 fps=1341 ret=1128 success=0.2675 max_lift_cm=6.573 drop_chopstick=0.0325 drop_object=0.1075 pinch_force_N=0.6308 pinch_frac=0.4433 kl=0.03762 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.185
+iter=70 steps=354432 time_min=4.404 fps=1341 ret=1167 success=0.2825 max_lift_cm=6.85 drop_chopstick=0.02 drop_object=0.115 pinch_force_N=0.621 pinch_frac=0.455 kl=0.02772 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2
+iter=75 steps=379392 time_min=4.712 fps=1342 ret=1251 success=0.3125 max_lift_cm=7.551 drop_chopstick=0.025 drop_object=0.1125 pinch_force_N=0.6224 pinch_frac=0.4748 kl=0.05475 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2
+iter=80 steps=404352 time_min=5.021 fps=1342 ret=1254 success=0.3025 max_lift_cm=7.493 drop_chopstick=0.0275 drop_object=0.12 pinch_force_N=0.6256 pinch_frac=0.4888 kl=0.02384 std=0.2513 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.205
+iter=85 steps=429312 time_min=5.333 fps=1342 ret=1198 success=0.2775 max_lift_cm=7.233 drop_chopstick=0.03 drop_object=0.1425 pinch_force_N=0.6387 pinch_frac=0.4877 kl=0.01912 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2075
+iter=90 steps=454272 time_min=5.642 fps=1342 ret=1187 success=0.28 max_lift_cm=7.128 drop_chopstick=0.025 drop_object=0.1375 pinch_force_N=0.6302 pinch_frac=0.4764 kl=0.02957 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2125
+iter=95 steps=479232 time_min=5.954 fps=1341 ret=1211 success=0.2925 max_lift_cm=7.366 drop_chopstick=0.03 drop_object=0.15 pinch_force_N=0.62 pinch_frac=0.4828 kl=0.01213 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.21
+iter=100 steps=504192 time_min=6.263 fps=1342 ret=1289 success=0.31 max_lift_cm=7.54 drop_chopstick=0.03 drop_object=0.115 pinch_force_N=0.6268 pinch_frac=0.4951 kl=0.01581 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.205
+iter=105 steps=529152 time_min=6.57 fps=1342 ret=1319 success=0.305 max_lift_cm=7.605 drop_chopstick=0.0275 drop_object=0.1225 pinch_force_N=0.6374 pinch_frac=0.5184 kl=0.03296 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2275
+iter=110 steps=554112 time_min=6.879 fps=1343 ret=1258 success=0.2975 max_lift_cm=7.304 drop_chopstick=0.02 drop_object=0.1275 pinch_force_N=0.6326 pinch_frac=0.491 kl=0.0212 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2275
+iter=115 steps=579072 time_min=7.188 fps=1343 ret=1268 success=0.305 max_lift_cm=7.399 drop_chopstick=0.02 drop_object=0.1275 pinch_force_N=0.6279 pinch_frac=0.4899 kl=0.0211 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2325
+iter=120 steps=604032 time_min=7.492 fps=1344 ret=1332 success=0.33 max_lift_cm=7.784 drop_chopstick=0.0175 drop_object=0.13 pinch_force_N=0.6423 pinch_frac=0.5018 kl=0.03141 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2425
+iter=125 steps=628992 time_min=7.799 fps=1344 ret=1411 success=0.355 max_lift_cm=8.173 drop_chopstick=0.025 drop_object=0.115 pinch_force_N=0.6457 pinch_frac=0.5229 kl=0.0196 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2475
+iter=130 steps=653952 time_min=8.105 fps=1345 ret=1360 success=0.3475 max_lift_cm=8.114 drop_chopstick=0.025 drop_object=0.13 pinch_force_N=0.6409 pinch_frac=0.5125 kl=0.02251 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2525
+iter=135 steps=678912 time_min=8.411 fps=1345 ret=1354 success=0.3425 max_lift_cm=8.203 drop_chopstick=0.0225 drop_object=0.1275 pinch_force_N=0.6356 pinch_frac=0.5152 kl=0.02415 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2525
+iter=140 steps=703872 time_min=8.721 fps=1345 ret=1367 success=0.3375 max_lift_cm=8.344 drop_chopstick=0.025 drop_object=0.1275 pinch_force_N=0.6382 pinch_frac=0.5209 kl=0.02824 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2175
+iter=145 steps=728832 time_min=9.031 fps=1345 ret=1405 success=0.3375 max_lift_cm=8.355 drop_chopstick=0.015 drop_object=0.1225 pinch_force_N=0.653 pinch_frac=0.5365 kl=0.02755 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.1975
+iter=150 steps=753792 time_min=9.34 fps=1345 ret=1371 success=0.345 max_lift_cm=8.264 drop_chopstick=0.0225 drop_object=0.115 pinch_force_N=0.6541 pinch_frac=0.5121 kl=0.01215 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.205
+iter=155 steps=778752 time_min=9.647 fps=1345 ret=1353 success=0.355 max_lift_cm=8.463 drop_chopstick=0.02 drop_object=0.13 pinch_force_N=0.6628 pinch_frac=0.5076 kl=0.03559 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2
+iter=160 steps=803712 time_min=9.953 fps=1346 ret=1333 success=0.355 max_lift_cm=8.542 drop_chopstick=0.03 drop_object=0.1275 pinch_force_N=0.668 pinch_frac=0.4937 kl=0.02062 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.195
+iter=165 steps=828672 time_min=10.26 fps=1346 ret=1372 success=0.375 max_lift_cm=8.843 drop_chopstick=0.02 drop_object=0.1225 pinch_force_N=0.6549 pinch_frac=0.4984 kl=0.03507 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2075
+iter=170 steps=853632 time_min=10.58 fps=1345 ret=1417 success=0.39 max_lift_cm=9.041 drop_chopstick=0.02 drop_object=0.1125 pinch_force_N=0.6359 pinch_frac=0.5055 kl=0.03064 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.235
+iter=175 steps=878592 time_min=10.89 fps=1345 ret=1723 success=0.5 max_lift_cm=11.55 drop_chopstick=0.01786 drop_object=0.125 pinch_force_N=0.639 pinch_frac=0.5732 kl=0.01839 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.255
+iter=180 steps=903552 time_min=11.2 fps=1345 ret=1544 success=0.4162 max_lift_cm=9.769 drop_chopstick=0.0203 drop_object=0.1269 pinch_force_N=0.6575 pinch_frac=0.5589 kl=0.02163 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.26
+iter=185 steps=928512 time_min=11.51 fps=1345 ret=1400 success=0.3711 max_lift_cm=8.633 drop_chopstick=0.01031 drop_object=0.134 pinch_force_N=0.6751 pinch_frac=0.5228 kl=0.04557 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=190 steps=953472 time_min=11.82 fps=1344 ret=0 success=0.412 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.04278 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.265
+iter=195 steps=978432 time_min=12.13 fps=1345 ret=1302 success=0.3235 max_lift_cm=8.042 drop_chopstick=0.02941 drop_object=0.1471 pinch_force_N=0.647 pinch_frac=0.5111 kl=0.02106 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=200 steps=1003392 time_min=12.44 fps=1344 ret=1341 success=0.3418 max_lift_cm=8.415 drop_chopstick=0.02909 drop_object=0.1564 pinch_force_N=0.6378 pinch_frac=0.5166 kl=0.0249 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=205 steps=1028352 time_min=12.75 fps=1344 ret=1406 success=0.3625 max_lift_cm=8.875 drop_chopstick=0.0225 drop_object=0.14 pinch_force_N=0.6427 pinch_frac=0.5241 kl=0.02298 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=210 steps=1053312 time_min=13.06 fps=1344 ret=1449 success=0.395 max_lift_cm=9.499 drop_chopstick=0.025 drop_object=0.1525 pinch_force_N=0.6291 pinch_frac=0.5254 kl=0.03033 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2825
+iter=215 steps=1078272 time_min=13.38 fps=1344 ret=1475 success=0.4368 max_lift_cm=9.763 drop_chopstick=0 drop_object=0.1034 pinch_force_N=0.582 pinch_frac=0.5078 kl=0.02404 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=220 steps=1103232 time_min=13.69 fps=1343 ret=0 success=0.4356 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02329 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.25
+iter=225 steps=1128192 time_min=14 fps=1343 ret=1490 success=0.3814 max_lift_cm=8.612 drop_chopstick=0.05085 drop_object=0.1017 pinch_force_N=0.7081 pinch_frac=0.5517 kl=0.02684 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.255
+iter=230 steps=1153152 time_min=14.31 fps=1343 ret=1423 success=0.3643 max_lift_cm=8.609 drop_chopstick=0.03876 drop_object=0.1473 pinch_force_N=0.6838 pinch_frac=0.5357 kl=0.02304 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2575
+iter=235 steps=1178112 time_min=14.62 fps=1343 ret=1445 success=0.3731 max_lift_cm=8.813 drop_chopstick=0.03109 drop_object=0.1503 pinch_force_N=0.6771 pinch_frac=0.5454 kl=0.01308 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2525
+iter=240 steps=1203072 time_min=14.94 fps=1343 ret=1375 success=0.3625 max_lift_cm=8.792 drop_chopstick=0.0175 drop_object=0.175 pinch_force_N=0.6414 pinch_frac=0.52 kl=0.02295 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2525
+iter=245 steps=1228032 time_min=15.25 fps=1342 ret=1388 success=0.375 max_lift_cm=8.97 drop_chopstick=0.0125 drop_object=0.1525 pinch_force_N=0.6216 pinch_frac=0.5171 kl=0.02807 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2525
+iter=250 steps=1252992 time_min=15.56 fps=1342 ret=1382 success=0.3825 max_lift_cm=9.062 drop_chopstick=0.015 drop_object=0.14 pinch_force_N=0.6053 pinch_frac=0.5045 kl=0.03531 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=255 steps=1277952 time_min=15.88 fps=1341 ret=1438 success=0.3975 max_lift_cm=9.342 drop_chopstick=0.02 drop_object=0.1375 pinch_force_N=0.6145 pinch_frac=0.5216 kl=0.02027 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=260 steps=1302912 time_min=16.19 fps=1341 ret=1507 success=0.381 max_lift_cm=9.105 drop_chopstick=0 drop_object=0.1587 pinch_force_N=0.6537 pinch_frac=0.5755 kl=0.02029 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=265 steps=1327872 time_min=16.51 fps=1341 ret=1200 success=0.2885 max_lift_cm=6.819 drop_chopstick=0.01923 drop_object=0.09615 pinch_force_N=0.6563 pinch_frac=0.4781 kl=0.02519 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=270 steps=1352832 time_min=16.82 fps=1341 ret=1443 success=0.3858 max_lift_cm=8.9 drop_chopstick=0.01523 drop_object=0.1523 pinch_force_N=0.6291 pinch_frac=0.5394 kl=0.03077 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=275 steps=1377792 time_min=17.13 fps=1340 ret=1405 success=0.371 max_lift_cm=8.97 drop_chopstick=0.01449 drop_object=0.1681 pinch_force_N=0.6398 pinch_frac=0.5322 kl=0.04304 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2975
+iter=280 steps=1402752 time_min=17.44 fps=1340 ret=0 success=0.4025 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02571 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=285 steps=1427712 time_min=17.76 fps=1340 ret=1392 success=0.3472 max_lift_cm=8.574 drop_chopstick=0.04861 drop_object=0.1319 pinch_force_N=0.6786 pinch_frac=0.5342 kl=0.02801 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=290 steps=1452672 time_min=18.07 fps=1340 ret=1459 success=0.3759 max_lift_cm=8.641 drop_chopstick=0.03285 drop_object=0.09854 pinch_force_N=0.6787 pinch_frac=0.5402 kl=0.02571 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=295 steps=1477632 time_min=18.38 fps=1340 ret=1469 success=0.3875 max_lift_cm=8.806 drop_chopstick=0.0125 drop_object=0.135 pinch_force_N=0.6588 pinch_frac=0.5467 kl=0.01623 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2825
+iter=300 steps=1502592 time_min=18.69 fps=1340 ret=1445 success=0.385 max_lift_cm=8.659 drop_chopstick=0.0125 drop_object=0.1375 pinch_force_N=0.6525 pinch_frac=0.5383 kl=0.02083 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=305 steps=1527552 time_min=19 fps=1340 ret=1425 success=0.3875 max_lift_cm=8.754 drop_chopstick=0.015 drop_object=0.16 pinch_force_N=0.6391 pinch_frac=0.5314 kl=0.01599 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2725
+iter=310 steps=1552512 time_min=19.31 fps=1340 ret=1389 success=0.365 max_lift_cm=8.512 drop_chopstick=0.025 drop_object=0.1425 pinch_force_N=0.6528 pinch_frac=0.5254 kl=0.01758 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2625
+iter=315 steps=1577472 time_min=19.63 fps=1339 ret=1384 success=0.3675 max_lift_cm=8.567 drop_chopstick=0.02 drop_object=0.1425 pinch_force_N=0.6389 pinch_frac=0.5198 kl=0.03829 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.265
+iter=320 steps=1602432 time_min=19.94 fps=1339 ret=1410 success=0.375 max_lift_cm=8.75 drop_chopstick=0.0175 drop_object=0.1325 pinch_force_N=0.6379 pinch_frac=0.5237 kl=0.02652 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.255
+iter=325 steps=1627392 time_min=20.25 fps=1339 ret=1404 success=0.3925 max_lift_cm=8.905 drop_chopstick=0.01 drop_object=0.145 pinch_force_N=0.6263 pinch_frac=0.501 kl=0.01761 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.24
+iter=330 steps=1652352 time_min=20.56 fps=1339 ret=1418 success=0.3925 max_lift_cm=8.903 drop_chopstick=0.005 drop_object=0.1425 pinch_force_N=0.6238 pinch_frac=0.5113 kl=0.02883 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.23
+iter=335 steps=1677312 time_min=20.87 fps=1339 ret=1444 success=0.3825 max_lift_cm=8.881 drop_chopstick=0.015 drop_object=0.1375 pinch_force_N=0.6485 pinch_frac=0.5358 kl=0.01723 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.23
+iter=340 steps=1702272 time_min=21.19 fps=1339 ret=1430 success=0.39 max_lift_cm=9.112 drop_chopstick=0.02 drop_object=0.14 pinch_force_N=0.6248 pinch_frac=0.5281 kl=0.01726 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2325
+iter=345 steps=1727232 time_min=21.5 fps=1339 ret=0 success=0.4025 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02972 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2325
+iter=350 steps=1752192 time_min=21.82 fps=1339 ret=1627 success=0.4933 max_lift_cm=10.89 drop_chopstick=0.02667 drop_object=0.1133 pinch_force_N=0.5623 pinch_frac=0.5422 kl=0.02893 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2425
+iter=355 steps=1777152 time_min=22.13 fps=1339 ret=1530 success=0.4255 max_lift_cm=9.823 drop_chopstick=0.01064 drop_object=0.1596 pinch_force_N=0.5863 pinch_frac=0.5574 kl=0.02267 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=360 steps=1802112 time_min=22.44 fps=1338 ret=1442 success=0.3992 max_lift_cm=9.387 drop_chopstick=0.007905 drop_object=0.1581 pinch_force_N=0.5855 pinch_frac=0.5284 kl=0.034 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2975
+iter=365 steps=1827072 time_min=22.76 fps=1338 ret=1410 success=0.3945 max_lift_cm=9.324 drop_chopstick=0.01835 drop_object=0.1376 pinch_force_N=0.583 pinch_frac=0.5053 kl=0.01559 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=370 steps=1852032 time_min=23.07 fps=1338 ret=1420 success=0.38 max_lift_cm=8.869 drop_chopstick=0.02 drop_object=0.124 pinch_force_N=0.6109 pinch_frac=0.5172 kl=0.01615 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3
+iter=375 steps=1876992 time_min=23.38 fps=1338 ret=1454 success=0.395 max_lift_cm=9.089 drop_chopstick=0.015 drop_object=0.125 pinch_force_N=0.5997 pinch_frac=0.5277 kl=0.02064 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2875
+iter=380 steps=1901952 time_min=23.69 fps=1338 ret=1499 success=0.4194 max_lift_cm=9.346 drop_chopstick=0.01613 drop_object=0.09677 pinch_force_N=0.5882 pinch_frac=0.5216 kl=0.01828 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=385 steps=1926912 time_min=24 fps=1338 ret=1391 success=0.3718 max_lift_cm=9.019 drop_chopstick=0.01805 drop_object=0.148 pinch_force_N=0.6147 pinch_frac=0.5271 kl=0.0219 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2975
+iter=390 steps=1951872 time_min=24.32 fps=1338 ret=1526 success=0.4143 max_lift_cm=9.881 drop_chopstick=0.02857 drop_object=0.1286 pinch_force_N=0.5751 pinch_frac=0.5406 kl=0.02102 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=395 steps=1976832 time_min=24.63 fps=1338 ret=0 success=0.4178 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02111 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=400 steps=2001792 time_min=24.94 fps=1338 ret=1485 success=0.414 max_lift_cm=10 drop_chopstick=0.03185 drop_object=0.1592 pinch_force_N=0.5668 pinch_frac=0.5386 kl=0.02104 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=405 steps=2026752 time_min=25.25 fps=1338 ret=1461 success=0.3409 max_lift_cm=8.273 drop_chopstick=0.01136 drop_object=0.125 pinch_force_N=0.6937 pinch_frac=0.596 kl=0.02545 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2625
+iter=410 steps=2051712 time_min=25.56 fps=1338 ret=1497 success=0.3765 max_lift_cm=9.252 drop_chopstick=0.02024 drop_object=0.166 pinch_force_N=0.6456 pinch_frac=0.5937 kl=0.01492 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.27
+iter=415 steps=2076672 time_min=25.87 fps=1338 ret=1504 success=0.3848 max_lift_cm=9.329 drop_chopstick=0.01571 drop_object=0.1702 pinch_force_N=0.6325 pinch_frac=0.5881 kl=0.01407 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=420 steps=2101632 time_min=26.19 fps=1338 ret=1451 success=0.3729 max_lift_cm=8.661 drop_chopstick=0 drop_object=0.1356 pinch_force_N=0.6649 pinch_frac=0.5517 kl=0.02665 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2725
+iter=425 steps=2126592 time_min=26.5 fps=1338 ret=1486 success=0.3934 max_lift_cm=9.225 drop_chopstick=0.004739 drop_object=0.1706 pinch_force_N=0.6671 pinch_frac=0.5662 kl=0.02294 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2875
+iter=430 steps=2151552 time_min=26.81 fps=1337 ret=1556 success=0.45 max_lift_cm=11.02 drop_chopstick=0.01667 drop_object=0.175 pinch_force_N=0.5994 pinch_frac=0.5505 kl=0.02793 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=435 steps=2176512 time_min=27.12 fps=1337 ret=1321 success=0.3333 max_lift_cm=9.089 drop_chopstick=0.01754 drop_object=0.1754 pinch_force_N=0.6588 pinch_frac=0.5271 kl=0.02175 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=440 steps=2201472 time_min=27.43 fps=1338 ret=0 success=0.4354 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.03305 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3
+iter=445 steps=2226432 time_min=27.75 fps=1337 ret=1594 success=0.5033 max_lift_cm=11.51 drop_chopstick=0.01961 drop_object=0.1242 pinch_force_N=0.5464 pinch_frac=0.5067 kl=0.026 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3275
+iter=450 steps=2251392 time_min=28.06 fps=1337 ret=1496 success=0.4026 max_lift_cm=9.77 drop_chopstick=0.02597 drop_object=0.1818 pinch_force_N=0.6212 pinch_frac=0.5728 kl=0.01618 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=455 steps=2276352 time_min=28.37 fps=1337 ret=1470 success=0.3982 max_lift_cm=9.906 drop_chopstick=0.01357 drop_object=0.1719 pinch_force_N=0.6295 pinch_frac=0.5527 kl=0.01655 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.285
+iter=460 steps=2301312 time_min=28.68 fps=1337 ret=1369 success=0.3419 max_lift_cm=8.924 drop_chopstick=0.01709 drop_object=0.1709 pinch_force_N=0.6386 pinch_frac=0.5412 kl=0.02212 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2825
+iter=465 steps=2326272 time_min=28.99 fps=1337 ret=1451 success=0.3801 max_lift_cm=9.982 drop_chopstick=0.01476 drop_object=0.1845 pinch_force_N=0.6275 pinch_frac=0.5516 kl=0.01487 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.27
+iter=470 steps=2351232 time_min=29.3 fps=1337 ret=1773 success=0.4943 max_lift_cm=11.39 drop_chopstick=0 drop_object=0.1034 pinch_force_N=0.598 pinch_frac=0.6219 kl=0.01635 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.27
+iter=475 steps=2376192 time_min=29.61 fps=1337 ret=1245 success=0.2963 max_lift_cm=9.553 drop_chopstick=0.03704 drop_object=0.2593 pinch_force_N=0.6044 pinch_frac=0.5182 kl=0.01761 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2575
+iter=480 steps=2401152 time_min=29.93 fps=1337 ret=1357 success=0.3651 max_lift_cm=9.589 drop_chopstick=0.03175 drop_object=0.2169 pinch_force_N=0.5904 pinch_frac=0.5311 kl=0.02403 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2625
+iter=485 steps=2426112 time_min=30.25 fps=1337 ret=0 success=0.423 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01268 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2925
+iter=490 steps=2451072 time_min=30.55 fps=1337 ret=1521 success=0.4181 max_lift_cm=10.17 drop_chopstick=0.0113 drop_object=0.1469 pinch_force_N=0.6079 pinch_frac=0.5547 kl=0.01738 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2875
+iter=495 steps=2476032 time_min=30.87 fps=1337 ret=1440 success=0.4264 max_lift_cm=9.675 drop_chopstick=0.02326 drop_object=0.09302 pinch_force_N=0.5943 pinch_frac=0.4855 kl=0.02023 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=500 steps=2500992 time_min=31.18 fps=1337 ret=1583 success=0.4516 max_lift_cm=10.41 drop_chopstick=0.01613 drop_object=0.1129 pinch_force_N=0.6062 pinch_frac=0.5369 kl=0.01922 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=505 steps=2525952 time_min=31.49 fps=1337 ret=0 success=0.4455 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01779 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=510 steps=2550912 time_min=31.81 fps=1337 ret=1521 success=0.4247 max_lift_cm=10.12 drop_chopstick=0.02055 drop_object=0.137 pinch_force_N=0.624 pinch_frac=0.5392 kl=0.02674 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3075
+iter=515 steps=2575872 time_min=32.12 fps=1337 ret=1599 success=0.439 max_lift_cm=10.35 drop_chopstick=0 drop_object=0.122 pinch_force_N=0.5952 pinch_frac=0.5711 kl=0.02047 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=520 steps=2600832 time_min=32.43 fps=1337 ret=1288 success=0.3226 max_lift_cm=9.778 drop_chopstick=0 drop_object=0.2581 pinch_force_N=0.6577 pinch_frac=0.5414 kl=0.02632 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.285
+iter=525 steps=2625792 time_min=32.75 fps=1336 ret=1457 success=0.3925 max_lift_cm=10.07 drop_chopstick=0.01075 drop_object=0.1828 pinch_force_N=0.6246 pinch_frac=0.5456 kl=0.02945 std=0.2512 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2825
+iter=530 steps=2650752 time_min=33.06 fps=1336 ret=1528 success=0.4643 max_lift_cm=10.87 drop_chopstick=0.03571 drop_object=0.1786 pinch_force_N=0.5686 pinch_frac=0.522 kl=0.0148 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.29
+iter=535 steps=2675712 time_min=33.38 fps=1336 ret=0 success=0.4602 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01028 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2875
+iter=540 steps=2700672 time_min=33.69 fps=1336 ret=1644 success=0.4934 max_lift_cm=12.03 drop_chopstick=0 drop_object=0.1513 pinch_force_N=0.5824 pinch_frac=0.5535 kl=0.01569 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.26
+iter=545 steps=2725632 time_min=34.01 fps=1336 ret=1546 success=0.4074 max_lift_cm=9.893 drop_chopstick=0.02778 drop_object=0.1667 pinch_force_N=0.6531 pinch_frac=0.5763 kl=0.0326 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.27
+iter=550 steps=2750592 time_min=34.33 fps=1336 ret=1662 success=0.5135 max_lift_cm=11.79 drop_chopstick=0 drop_object=0.1622 pinch_force_N=0.5669 pinch_frac=0.5593 kl=0.02707 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2725
+iter=555 steps=2775552 time_min=34.65 fps=1335 ret=0 success=0.4634 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01709 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=560 steps=2800512 time_min=34.96 fps=1335 ret=1347 success=0.3789 max_lift_cm=9.832 drop_chopstick=0.006211 drop_object=0.2112 pinch_force_N=0.5987 pinch_frac=0.5149 kl=0.01279 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.25
+iter=565 steps=2825472 time_min=35.27 fps=1335 ret=1616 success=0.4433 max_lift_cm=11.77 drop_chopstick=0.01031 drop_object=0.1649 pinch_force_N=0.5574 pinch_frac=0.5755 kl=0.04257 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.265
+iter=570 steps=2850432 time_min=35.58 fps=1335 ret=1864 success=0.5926 max_lift_cm=14.72 drop_chopstick=0 drop_object=0.1852 pinch_force_N=0.4788 pinch_frac=0.5957 kl=0.02971 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2725
+iter=575 steps=2875392 time_min=35.9 fps=1335 ret=1718 success=0.5155 max_lift_cm=12.31 drop_chopstick=0.01031 drop_object=0.1546 pinch_force_N=0.5634 pinch_frac=0.5835 kl=0.01558 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=580 steps=2900352 time_min=36.21 fps=1335 ret=1469 success=0.4032 max_lift_cm=10.27 drop_chopstick=0 drop_object=0.1855 pinch_force_N=0.5743 pinch_frac=0.5541 kl=0.03573 std=0.2511 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2875
+iter=585 steps=2925312 time_min=36.53 fps=1335 ret=1490 success=0.3774 max_lift_cm=10.2 drop_chopstick=0.01887 drop_object=0.1132 pinch_force_N=0.6677 pinch_frac=0.5696 kl=0.02046 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2975
+iter=590 steps=2950272 time_min=36.84 fps=1335 ret=0 success=0.4348 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01603 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=595 steps=2975232 time_min=37.15 fps=1335 ret=1705 success=0.5188 max_lift_cm=12 drop_chopstick=0.03125 drop_object=0.15 pinch_force_N=0.5491 pinch_frac=0.5697 kl=0.0217 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.285
+iter=600 steps=3000192 time_min=37.46 fps=1335 ret=1682 success=0.4948 max_lift_cm=11.39 drop_chopstick=0.01031 drop_object=0.1134 pinch_force_N=0.5726 pinch_frac=0.5705 kl=0.01905 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3
+iter=605 steps=3025152 time_min=37.77 fps=1335 ret=1603 success=0.4688 max_lift_cm=11.21 drop_chopstick=0 drop_object=0.1719 pinch_force_N=0.6179 pinch_frac=0.5725 kl=0.01767 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.31
+iter=610 steps=3050112 time_min=38.09 fps=1335 ret=0 success=0.4853 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.03807 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=615 steps=3075072 time_min=38.4 fps=1335 ret=1533 success=0.4573 max_lift_cm=11.49 drop_chopstick=0.0122 drop_object=0.2073 pinch_force_N=0.5624 pinch_frac=0.5341 kl=0.02899 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=620 steps=3100032 time_min=38.71 fps=1335 ret=1691 success=0.5119 max_lift_cm=11.96 drop_chopstick=0.0119 drop_object=0.1548 pinch_force_N=0.5577 pinch_frac=0.5658 kl=0.01702 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3075
+iter=625 steps=3124992 time_min=39.03 fps=1334 ret=0 success=0.4837 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.0299 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3225
+iter=630 steps=3149952 time_min=39.34 fps=1335 ret=1522 success=0.4056 max_lift_cm=10.13 drop_chopstick=0 drop_object=0.1329 pinch_force_N=0.6692 pinch_frac=0.5684 kl=0.02479 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.325
+iter=635 steps=3174912 time_min=39.65 fps=1334 ret=1471 success=0.3704 max_lift_cm=9.403 drop_chopstick=0 drop_object=0.1111 pinch_force_N=0.7076 pinch_frac=0.5678 kl=0.01934 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3525
+iter=640 steps=3199872 time_min=39.97 fps=1334 ret=1581 success=0.4213 max_lift_cm=10.73 drop_chopstick=0 drop_object=0.1421 pinch_force_N=0.6745 pinch_frac=0.5931 kl=0.01917 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.38
+iter=645 steps=3224832 time_min=40.29 fps=1334 ret=1598 success=0.4914 max_lift_cm=12.32 drop_chopstick=0.01724 drop_object=0.181 pinch_force_N=0.5745 pinch_frac=0.5687 kl=0.01784 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.38
+iter=650 steps=3249792 time_min=40.6 fps=1334 ret=1500 success=0.4286 max_lift_cm=10.68 drop_chopstick=0.03175 drop_object=0.1905 pinch_force_N=0.6839 pinch_frac=0.5652 kl=0.03563 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.37
+iter=655 steps=3274752 time_min=40.9 fps=1334 ret=1528 success=0.4141 max_lift_cm=10.15 drop_chopstick=0.0202 drop_object=0.1364 pinch_force_N=0.6455 pinch_frac=0.572 kl=0.02296 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3575
+iter=660 steps=3299712 time_min=41.22 fps=1334 ret=1671 success=0.4965 max_lift_cm=12.46 drop_chopstick=0 drop_object=0.1678 pinch_force_N=0.5706 pinch_frac=0.5852 kl=0.01932 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=665 steps=3324672 time_min=41.53 fps=1334 ret=1755 success=0.5644 max_lift_cm=13.41 drop_chopstick=0.009901 drop_object=0.1386 pinch_force_N=0.5516 pinch_frac=0.5656 kl=0.01902 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.325
+iter=670 steps=3349632 time_min=41.85 fps=1334 ret=2041 success=0.6667 max_lift_cm=15.2 drop_chopstick=0 drop_object=0.1667 pinch_force_N=0.5689 pinch_frac=0.6419 kl=0.0189 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2925
+iter=675 steps=3374592 time_min=42.16 fps=1334 ret=1665 success=0.508 max_lift_cm=12.52 drop_chopstick=0 drop_object=0.1604 pinch_force_N=0.5875 pinch_frac=0.5714 kl=0.01994 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=680 steps=3399552 time_min=42.48 fps=1334 ret=1676 success=0.5152 max_lift_cm=12.39 drop_chopstick=0.007576 drop_object=0.1818 pinch_force_N=0.5976 pinch_frac=0.5805 kl=0.01479 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2675
+iter=685 steps=3424512 time_min=42.79 fps=1334 ret=1526 success=0.4314 max_lift_cm=10.45 drop_chopstick=0 drop_object=0.1373 pinch_force_N=0.6967 pinch_frac=0.5468 kl=0.01456 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.26
+iter=690 steps=3449472 time_min=43.11 fps=1334 ret=1479 success=0.404 max_lift_cm=10.15 drop_chopstick=0.0101 drop_object=0.1515 pinch_force_N=0.6707 pinch_frac=0.5503 kl=0.03219 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.26
+iter=695 steps=3474432 time_min=43.42 fps=1334 ret=1721 success=0.488 max_lift_cm=12.13 drop_chopstick=0.016 drop_object=0.112 pinch_force_N=0.6443 pinch_frac=0.5963 kl=0.02599 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2775
+iter=700 steps=3499392 time_min=43.73 fps=1334 ret=1464 success=0.4242 max_lift_cm=10.75 drop_chopstick=0 drop_object=0.1667 pinch_force_N=0.5893 pinch_frac=0.5237 kl=0.01932 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=705 steps=3524352 time_min=44.05 fps=1334 ret=0 success=0.4286 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02581 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.275
+iter=710 steps=3549312 time_min=44.36 fps=1333 ret=1764 success=0.5319 max_lift_cm=12.26 drop_chopstick=0.01418 drop_object=0.1631 pinch_force_N=0.6109 pinch_frac=0.5923 kl=0.01915 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=715 steps=3574272 time_min=44.68 fps=1333 ret=1610 success=0.4301 max_lift_cm=11.45 drop_chopstick=0.01075 drop_object=0.2366 pinch_force_N=0.6656 pinch_frac=0.6114 kl=0.01735 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.29
+iter=720 steps=3599232 time_min=44.99 fps=1333 ret=1503 success=0.3827 max_lift_cm=10.32 drop_chopstick=0.01646 drop_object=0.177 pinch_force_N=0.6998 pinch_frac=0.577 kl=0.01741 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=725 steps=3624192 time_min=45.31 fps=1333 ret=1529 success=0.4135 max_lift_cm=10.25 drop_chopstick=0 drop_object=0.1346 pinch_force_N=0.6548 pinch_frac=0.5474 kl=0.02893 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.29
+iter=730 steps=3649152 time_min=45.62 fps=1333 ret=1254 success=0.2963 max_lift_cm=9.124 drop_chopstick=0 drop_object=0.2593 pinch_force_N=0.6418 pinch_frac=0.5462 kl=0.02384 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=735 steps=3674112 time_min=45.94 fps=1333 ret=1564 success=0.431 max_lift_cm=10.87 drop_chopstick=0 drop_object=0.1897 pinch_force_N=0.6486 pinch_frac=0.5779 kl=0.01344 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=740 steps=3699072 time_min=46.25 fps=1333 ret=1500 success=0.4255 max_lift_cm=10.47 drop_chopstick=0.007092 drop_object=0.1489 pinch_force_N=0.6267 pinch_frac=0.5491 kl=0.01783 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.32
+iter=745 steps=3724032 time_min=46.57 fps=1333 ret=1651 success=0.4659 max_lift_cm=12.19 drop_chopstick=0.01136 drop_object=0.1932 pinch_force_N=0.6344 pinch_frac=0.6096 kl=0.01889 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=750 steps=3748992 time_min=46.88 fps=1333 ret=1147 success=0.2963 max_lift_cm=8.949 drop_chopstick=0.03704 drop_object=0.2222 pinch_force_N=0.6824 pinch_frac=0.5213 kl=0.02088 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=755 steps=3773952 time_min=47.2 fps=1333 ret=1467 success=0.3886 max_lift_cm=10.38 drop_chopstick=0.01143 drop_object=0.1771 pinch_force_N=0.6484 pinch_frac=0.5705 kl=0.02493 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.36
+iter=760 steps=3798912 time_min=47.51 fps=1333 ret=1541 success=0.4068 max_lift_cm=10.54 drop_chopstick=0.01695 drop_object=0.1695 pinch_force_N=0.6515 pinch_frac=0.5804 kl=0.01866 std=0.251 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3525
+iter=765 steps=3823872 time_min=47.82 fps=1333 ret=1593 success=0.4255 max_lift_cm=10.12 drop_chopstick=0 drop_object=0.1915 pinch_force_N=0.6351 pinch_frac=0.6146 kl=0.02634 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.35
+iter=770 steps=3848832 time_min=48.14 fps=1333 ret=0 success=0.4408 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02567 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=775 steps=3873792 time_min=48.45 fps=1333 ret=1567 success=0.4338 max_lift_cm=10.85 drop_chopstick=0.007353 drop_object=0.1471 pinch_force_N=0.634 pinch_frac=0.568 kl=0.04161 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=780 steps=3898752 time_min=48.77 fps=1332 ret=1605 success=0.459 max_lift_cm=12.12 drop_chopstick=0.03279 drop_object=0.2131 pinch_force_N=0.59 pinch_frac=0.588 kl=0.01925 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3325
+iter=785 steps=3923712 time_min=49.08 fps=1332 ret=1455 success=0.3981 max_lift_cm=10.61 drop_chopstick=0.02913 drop_object=0.1845 pinch_force_N=0.6426 pinch_frac=0.5457 kl=0.02813 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3225
+iter=790 steps=3948672 time_min=49.39 fps=1332 ret=1644 success=0.4961 max_lift_cm=12.14 drop_chopstick=0.0155 drop_object=0.1473 pinch_force_N=0.6096 pinch_frac=0.5479 kl=0.02443 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3275
+iter=795 steps=3973632 time_min=49.7 fps=1332 ret=1473 success=0.45 max_lift_cm=11.79 drop_chopstick=0 drop_object=0.2 pinch_force_N=0.6012 pinch_frac=0.5175 kl=0.01177 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=800 steps=3998592 time_min=50.01 fps=1333 ret=1479 success=0.39 max_lift_cm=10.79 drop_chopstick=0.015 drop_object=0.17 pinch_force_N=0.6432 pinch_frac=0.5551 kl=0.01853 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.28
+iter=805 steps=4023552 time_min=50.33 fps=1332 ret=1706 success=0.5167 max_lift_cm=12.77 drop_chopstick=0.01667 drop_object=0.15 pinch_force_N=0.5917 pinch_frac=0.5626 kl=0.01122 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.29
+iter=810 steps=4048512 time_min=50.64 fps=1332 ret=0 success=0.4747 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01941 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2975
+iter=815 steps=4073472 time_min=50.95 fps=1332 ret=1616 success=0.4267 max_lift_cm=11.03 drop_chopstick=0 drop_object=0.1733 pinch_force_N=0.6545 pinch_frac=0.5937 kl=0.0153 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=820 steps=4098432 time_min=51.27 fps=1332 ret=1750 success=0.5 max_lift_cm=12.86 drop_chopstick=0 drop_object=0.1875 pinch_force_N=0.6076 pinch_frac=0.6091 kl=0.02884 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2925
+iter=825 steps=4123392 time_min=51.58 fps=1332 ret=1803 success=0.4839 max_lift_cm=11.86 drop_chopstick=0.03226 drop_object=0.1613 pinch_force_N=0.7002 pinch_frac=0.6808 kl=0.01623 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2925
+iter=830 steps=4148352 time_min=51.89 fps=1332 ret=1709 success=0.4828 max_lift_cm=11.67 drop_chopstick=0.005747 drop_object=0.1322 pinch_force_N=0.6554 pinch_frac=0.6021 kl=0.04194 std=0.2509 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3
+iter=835 steps=4173312 time_min=52.21 fps=1332 ret=1841 success=0.5556 max_lift_cm=13.39 drop_chopstick=0.006944 drop_object=0.125 pinch_force_N=0.5906 pinch_frac=0.6085 kl=0.02666 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3125
+iter=840 steps=4198272 time_min=52.52 fps=1332 ret=1499 success=0.3636 max_lift_cm=9.314 drop_chopstick=0.0303 drop_object=0.1414 pinch_force_N=0.7385 pinch_frac=0.573 kl=0.02226 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=845 steps=4223232 time_min=52.84 fps=1332 ret=1462 success=0.3778 max_lift_cm=9.752 drop_chopstick=0.03111 drop_object=0.1689 pinch_force_N=0.713 pinch_frac=0.5566 kl=0.04578 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.29
+iter=850 steps=4248192 time_min=53.15 fps=1332 ret=1396 success=0.3871 max_lift_cm=10.61 drop_chopstick=0 drop_object=0.2473 pinch_force_N=0.5978 pinch_frac=0.5239 kl=0.02748 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.295
+iter=855 steps=4273152 time_min=53.46 fps=1332 ret=1952 success=0.5758 max_lift_cm=13.83 drop_chopstick=0 drop_object=0.1515 pinch_force_N=0.6763 pinch_frac=0.6685 kl=0.01436 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.2925
+iter=860 steps=4298112 time_min=53.78 fps=1332 ret=1637 success=0.4764 max_lift_cm=11.63 drop_chopstick=0.02618 drop_object=0.1309 pinch_force_N=0.6596 pinch_frac=0.5616 kl=0.02356 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=865 steps=4323072 time_min=54.09 fps=1332 ret=1806 success=0.5156 max_lift_cm=12.86 drop_chopstick=0.02344 drop_object=0.1328 pinch_force_N=0.6476 pinch_frac=0.6171 kl=0.01857 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=870 steps=4348032 time_min=54.4 fps=1332 ret=1549 success=0.4444 max_lift_cm=11.43 drop_chopstick=0 drop_object=0.2063 pinch_force_N=0.6207 pinch_frac=0.5634 kl=0.01609 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=875 steps=4372992 time_min=54.71 fps=1332 ret=0 success=0.5067 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01557 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=880 steps=4397952 time_min=55.03 fps=1332 ret=1616 success=0.4847 max_lift_cm=12.33 drop_chopstick=0.01227 drop_object=0.184 pinch_force_N=0.5949 pinch_frac=0.5654 kl=0.02205 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=885 steps=4422912 time_min=55.34 fps=1332 ret=1593 success=0.4898 max_lift_cm=12.27 drop_chopstick=0.02041 drop_object=0.1531 pinch_force_N=0.5848 pinch_frac=0.5245 kl=0.03225 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=890 steps=4447872 time_min=55.66 fps=1332 ret=1675 success=0.5667 max_lift_cm=14.14 drop_chopstick=0.06667 drop_object=0.1333 pinch_force_N=0.4707 pinch_frac=0.4861 kl=0.02948 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=895 steps=4472832 time_min=55.97 fps=1332 ret=1746 success=0.5532 max_lift_cm=13.18 drop_chopstick=0.03191 drop_object=0.1383 pinch_force_N=0.566 pinch_frac=0.5622 kl=0.02438 std=0.2508 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=900 steps=4497792 time_min=56.29 fps=1332 ret=1733 success=0.5333 max_lift_cm=12.52 drop_chopstick=0.008333 drop_object=0.1 pinch_force_N=0.6133 pinch_frac=0.5674 kl=0.01975 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.33
+iter=905 steps=4522752 time_min=56.6 fps=1332 ret=1487 success=0.4677 max_lift_cm=12.45 drop_chopstick=0 drop_object=0.1613 pinch_force_N=0.5409 pinch_frac=0.5209 kl=0.01393 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=910 steps=4547712 time_min=56.92 fps=1332 ret=0 success=0.4585 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02434 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=915 steps=4572672 time_min=57.23 fps=1332 ret=1634 success=0.4709 max_lift_cm=11.57 drop_chopstick=0.02907 drop_object=0.1453 pinch_force_N=0.6476 pinch_frac=0.5747 kl=0.02771 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.325
+iter=920 steps=4597632 time_min=57.55 fps=1332 ret=1532 success=0.4667 max_lift_cm=11.57 drop_chopstick=0.008333 drop_object=0.125 pinch_force_N=0.6341 pinch_frac=0.5093 kl=0.02074 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=925 steps=4622592 time_min=57.86 fps=1331 ret=1556 success=0.4918 max_lift_cm=12.95 drop_chopstick=0.03279 drop_object=0.2459 pinch_force_N=0.6139 pinch_frac=0.5271 kl=0.02107 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.32
+iter=930 steps=4647552 time_min=58.18 fps=1331 ret=0 success=0.4279 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02367 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=935 steps=4672512 time_min=58.49 fps=1331 ret=1761 success=0.513 max_lift_cm=13 drop_chopstick=0.01299 drop_object=0.1429 pinch_force_N=0.6451 pinch_frac=0.6006 kl=0.01855 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=940 steps=4697472 time_min=58.81 fps=1331 ret=1567 success=0.382 max_lift_cm=10.58 drop_chopstick=0 drop_object=0.191 pinch_force_N=0.7395 pinch_frac=0.6318 kl=0.02612 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=945 steps=4722432 time_min=59.12 fps=1331 ret=1553 success=0.4762 max_lift_cm=12.07 drop_chopstick=0.02381 drop_object=0.119 pinch_force_N=0.6061 pinch_frac=0.5071 kl=0.01264 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=950 steps=4747392 time_min=59.44 fps=1331 ret=1697 success=0.5 max_lift_cm=12.39 drop_chopstick=0.01031 drop_object=0.134 pinch_force_N=0.663 pinch_frac=0.5756 kl=0.02221 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3575
+iter=955 steps=4772352 time_min=59.75 fps=1331 ret=1655 success=0.5 max_lift_cm=11.61 drop_chopstick=0 drop_object=0.0873 pinch_force_N=0.6183 pinch_frac=0.5437 kl=0.03001 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.38
+iter=960 steps=4797312 time_min=60.07 fps=1331 ret=1789 success=0.5091 max_lift_cm=11.99 drop_chopstick=0.03636 drop_object=0.1091 pinch_force_N=0.6924 pinch_frac=0.6134 kl=0.03041 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3825
+iter=965 steps=4822272 time_min=60.38 fps=1331 ret=0 success=0.4717 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.0194 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.37
+iter=970 steps=4847232 time_min=60.7 fps=1331 ret=1658 success=0.4815 max_lift_cm=12.09 drop_chopstick=0.02222 drop_object=0.1259 pinch_force_N=0.6587 pinch_frac=0.5747 kl=0.01546 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.36
+iter=975 steps=4872192 time_min=61.01 fps=1331 ret=1646 success=0.4915 max_lift_cm=11.59 drop_chopstick=0.01695 drop_object=0.1525 pinch_force_N=0.6705 pinch_frac=0.5615 kl=0.0259 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3525
+iter=980 steps=4897152 time_min=61.33 fps=1331 ret=0 success=0.4775 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02085 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=985 steps=4922112 time_min=61.64 fps=1331 ret=1990 success=0.673 max_lift_cm=15.5 drop_chopstick=0.01887 drop_object=0.09434 pinch_force_N=0.557 pinch_frac=0.5819 kl=0.0242 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=990 steps=4947072 time_min=61.96 fps=1331 ret=1668 success=0.5 max_lift_cm=12.13 drop_chopstick=0.02 drop_object=0.13 pinch_force_N=0.6684 pinch_frac=0.5671 kl=0.02288 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=995 steps=4972032 time_min=62.27 fps=1331 ret=1759 success=0.5625 max_lift_cm=13.58 drop_chopstick=0.03125 drop_object=0.125 pinch_force_N=0.5762 pinch_frac=0.5494 kl=0.01396 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.315
+iter=1000 steps=4996992 time_min=62.59 fps=1331 ret=0 success=0.4502 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02759 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.31
+iter=1005 steps=5021952 time_min=62.91 fps=1330 ret=1749 success=0.5241 max_lift_cm=13.31 drop_chopstick=0.006897 drop_object=0.1517 pinch_force_N=0.6268 pinch_frac=0.5883 kl=0.03113 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3075
+iter=1010 steps=5046912 time_min=63.22 fps=1330 ret=1770 success=0.5455 max_lift_cm=14.04 drop_chopstick=0 drop_object=0.1667 pinch_force_N=0.5879 pinch_frac=0.572 kl=0.02618 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.32
+iter=1015 steps=5071872 time_min=63.54 fps=1330 ret=1331 success=0.3871 max_lift_cm=12.45 drop_chopstick=0.03226 drop_object=0.2903 pinch_force_N=0.5569 pinch_frac=0.4989 kl=0.02274 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.325
+iter=1020 steps=5096832 time_min=63.85 fps=1330 ret=1609 success=0.486 max_lift_cm=12.83 drop_chopstick=0.01117 drop_object=0.2123 pinch_force_N=0.6151 pinch_frac=0.5624 kl=0.0159 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3225
+iter=1025 steps=5121792 time_min=64.17 fps=1330 ret=1716 success=0.5259 max_lift_cm=13.3 drop_chopstick=0 drop_object=0.1466 pinch_force_N=0.5813 pinch_frac=0.5594 kl=0.01376 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3325
+iter=1030 steps=5146752 time_min=64.48 fps=1330 ret=1699 success=0.5385 max_lift_cm=12.93 drop_chopstick=0.01538 drop_object=0.2 pinch_force_N=0.5888 pinch_frac=0.5652 kl=0.02623 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.325
+iter=1035 steps=5171712 time_min=64.8 fps=1330 ret=0 success=0.5395 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02183 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3275
+iter=1040 steps=5196672 time_min=65.12 fps=1330 ret=1725 success=0.5305 max_lift_cm=13.19 drop_chopstick=0.0122 drop_object=0.1463 pinch_force_N=0.6055 pinch_frac=0.5656 kl=0.0269 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3125
+iter=1045 steps=5221632 time_min=65.43 fps=1330 ret=1763 success=0.5455 max_lift_cm=14.44 drop_chopstick=0 drop_object=0.2323 pinch_force_N=0.5587 pinch_frac=0.5832 kl=0.02295 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.305
+iter=1050 steps=5246592 time_min=65.74 fps=1330 ret=2021 success=0.6296 max_lift_cm=14.82 drop_chopstick=0.03704 drop_object=0.07407 pinch_force_N=0.5513 pinch_frac=0.6014 kl=0.02681 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3225
+iter=1055 steps=5271552 time_min=66.05 fps=1330 ret=1678 success=0.4891 max_lift_cm=11.96 drop_chopstick=0.01087 drop_object=0.1522 pinch_force_N=0.6184 pinch_frac=0.561 kl=0.01553 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3275
+iter=1060 steps=5296512 time_min=66.37 fps=1330 ret=1789 success=0.5366 max_lift_cm=13.05 drop_chopstick=0.01626 drop_object=0.122 pinch_force_N=0.6098 pinch_frac=0.5785 kl=0.01891 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.34
+iter=1065 steps=5321472 time_min=66.68 fps=1330 ret=1536 success=0.4286 max_lift_cm=11.44 drop_chopstick=0.03571 drop_object=0.1071 pinch_force_N=0.6337 pinch_frac=0.5204 kl=0.01432 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.33
+iter=1070 steps=5346432 time_min=67 fps=1330 ret=0 success=0.5043 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02261 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3625
+iter=1075 steps=5371392 time_min=67.32 fps=1330 ret=1766 success=0.5443 max_lift_cm=13.21 drop_chopstick=0.006329 drop_object=0.1266 pinch_force_N=0.6025 pinch_frac=0.5518 kl=0.01345 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.36
+iter=1080 steps=5396352 time_min=67.63 fps=1330 ret=1619 success=0.4536 max_lift_cm=11.85 drop_chopstick=0.02062 drop_object=0.1546 pinch_force_N=0.6063 pinch_frac=0.5709 kl=0.03129 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3625
+iter=1085 steps=5421312 time_min=67.94 fps=1330 ret=1781 success=0.5 max_lift_cm=12.28 drop_chopstick=0 drop_object=0.1667 pinch_force_N=0.6159 pinch_frac=0.6115 kl=0.01421 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.355
+iter=1090 steps=5446272 time_min=68.26 fps=1330 ret=1645 success=0.4762 max_lift_cm=12.17 drop_chopstick=0.01058 drop_object=0.1852 pinch_force_N=0.6137 pinch_frac=0.5676 kl=0.02468 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.375
+iter=1095 steps=5471232 time_min=68.58 fps=1330 ret=1456 success=0.4 max_lift_cm=11.1 drop_chopstick=0.01538 drop_object=0.1923 pinch_force_N=0.673 pinch_frac=0.5405 kl=0.01979 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3825
+iter=1100 steps=5496192 time_min=68.89 fps=1330 ret=1752 success=0.589 max_lift_cm=13.43 drop_chopstick=0.0137 drop_object=0.1096 pinch_force_N=0.5304 pinch_frac=0.5038 kl=0.02137 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3775
+iter=1105 steps=5521152 time_min=69.21 fps=1330 ret=1565 success=0.3793 max_lift_cm=9.908 drop_chopstick=0 drop_object=0.1724 pinch_force_N=0.7972 pinch_frac=0.6076 kl=0.0263 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3825
+iter=1110 steps=5546112 time_min=69.52 fps=1330 ret=1622 success=0.4787 max_lift_cm=12.2 drop_chopstick=0.005319 drop_object=0.2074 pinch_force_N=0.6137 pinch_frac=0.5766 kl=0.02424 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3725
+iter=1115 steps=5571072 time_min=69.84 fps=1330 ret=1874 success=0.5847 max_lift_cm=13.8 drop_chopstick=0.008475 drop_object=0.1102 pinch_force_N=0.6246 pinch_frac=0.5726 kl=0.01803 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=1120 steps=5596032 time_min=70.16 fps=1329 ret=1679 success=0.4857 max_lift_cm=12.92 drop_chopstick=0 drop_object=0.2 pinch_force_N=0.62 pinch_frac=0.5761 kl=0.03942 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=1125 steps=5620992 time_min=70.47 fps=1329 ret=0 success=0.4821 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01882 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3075
+iter=1130 steps=5645952 time_min=70.79 fps=1329 ret=1556 success=0.4452 max_lift_cm=11.01 drop_chopstick=0.0137 drop_object=0.137 pinch_force_N=0.6711 pinch_frac=0.5388 kl=0.04039 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3025
+iter=1135 steps=5670912 time_min=71.1 fps=1329 ret=1824 success=0.5176 max_lift_cm=12.33 drop_chopstick=0 drop_object=0.07059 pinch_force_N=0.6838 pinch_frac=0.6015 kl=0.01983 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3
+iter=1140 steps=5695872 time_min=71.42 fps=1329 ret=1539 success=0.4103 max_lift_cm=10.97 drop_chopstick=0.05128 drop_object=0.1026 pinch_force_N=0.7191 pinch_frac=0.5377 kl=0.03989 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3175
+iter=1145 steps=5720832 time_min=71.74 fps=1329 ret=0 success=0.543 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01759 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3525
+iter=1150 steps=5745792 time_min=72.06 fps=1329 ret=1613 success=0.5059 max_lift_cm=12.2 drop_chopstick=0.01765 drop_object=0.1412 pinch_force_N=0.5745 pinch_frac=0.5192 kl=0.0178 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3725
+iter=1155 steps=5770752 time_min=72.38 fps=1329 ret=1760 success=0.5159 max_lift_cm=12.95 drop_chopstick=0.007937 drop_object=0.1667 pinch_force_N=0.639 pinch_frac=0.5806 kl=0.02866 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3825
+iter=1160 steps=5795712 time_min=72.69 fps=1329 ret=1927 success=0.6232 max_lift_cm=14.06 drop_chopstick=0 drop_object=0.1014 pinch_force_N=0.6021 pinch_frac=0.5641 kl=0.02586 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.385
+iter=1165 steps=5820672 time_min=73.01 fps=1329 ret=0 success=0.5822 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01444 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.38
+iter=1170 steps=5845632 time_min=73.33 fps=1329 ret=1666 success=0.5244 max_lift_cm=12.98 drop_chopstick=0.006098 drop_object=0.189 pinch_force_N=0.6154 pinch_frac=0.5479 kl=0.01618 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3925
+iter=1175 steps=5870592 time_min=73.65 fps=1329 ret=1667 success=0.542 max_lift_cm=12.93 drop_chopstick=0.01527 drop_object=0.145 pinch_force_N=0.5691 pinch_frac=0.5106 kl=0.01392 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3775
+iter=1180 steps=5895552 time_min=73.88 fps=1330 ret=1898 success=0.6212 max_lift_cm=14.52 drop_chopstick=0 drop_object=0.1061 pinch_force_N=0.5933 pinch_frac=0.5497 kl=0.02321 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.36
+iter=1185 steps=5920512 time_min=74.12 fps=1331 ret=1820 success=0.5769 max_lift_cm=12.96 drop_chopstick=0 drop_object=0.07692 pinch_force_N=0.601 pinch_frac=0.5165 kl=0.0239 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3675
+iter=1190 steps=5945472 time_min=74.35 fps=1333 ret=1578 success=0.4734 max_lift_cm=11.79 drop_chopstick=0.005319 drop_object=0.1809 pinch_force_N=0.6122 pinch_frac=0.536 kl=0.02586 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=1195 steps=5970432 time_min=74.58 fps=1334 ret=1685 success=0.4923 max_lift_cm=13.17 drop_chopstick=0 drop_object=0.2231 pinch_force_N=0.6306 pinch_frac=0.5853 kl=0.01657 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=1200 steps=5995392 time_min=74.81 fps=1336 ret=1963 success=0.5875 max_lift_cm=14.45 drop_chopstick=0 drop_object=0.075 pinch_force_N=0.6389 pinch_frac=0.6147 kl=0.01422 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3125
+iter=1205 steps=6020352 time_min=75.04 fps=1337 ret=1655 success=0.4815 max_lift_cm=12.03 drop_chopstick=0 drop_object=0.1111 pinch_force_N=0.6461 pinch_frac=0.5566 kl=0.02689 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.34
+iter=1210 steps=6045312 time_min=75.28 fps=1338 ret=1827 success=0.5578 max_lift_cm=13.83 drop_chopstick=0.01005 drop_object=0.1608 pinch_force_N=0.6465 pinch_frac=0.5926 kl=0.02899 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3525
+iter=1215 steps=6070272 time_min=75.51 fps=1340 ret=1925 success=0.5957 max_lift_cm=14.01 drop_chopstick=0.01418 drop_object=0.1206 pinch_force_N=0.6094 pinch_frac=0.5926 kl=0.01864 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.355
+iter=1220 steps=6095232 time_min=75.75 fps=1341 ret=1682 success=0.495 max_lift_cm=12.49 drop_chopstick=0.009901 drop_object=0.1485 pinch_force_N=0.629 pinch_frac=0.5834 kl=0.01996 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.365
+iter=1225 steps=6120192 time_min=75.98 fps=1342 ret=1955 success=0.6 max_lift_cm=14.64 drop_chopstick=0 drop_object=0.2 pinch_force_N=0.5996 pinch_frac=0.6436 kl=0.04205 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.355
+iter=1230 steps=6145152 time_min=76.22 fps=1344 ret=1840 success=0.5918 max_lift_cm=14.18 drop_chopstick=0.01531 drop_object=0.1429 pinch_force_N=0.5936 pinch_frac=0.5741 kl=0.01998 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.36
+iter=1235 steps=6170112 time_min=76.45 fps=1345 ret=1800 success=0.568 max_lift_cm=14.08 drop_chopstick=0.008 drop_object=0.152 pinch_force_N=0.5662 pinch_frac=0.5558 kl=0.02324 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1240 steps=6195072 time_min=76.68 fps=1346 ret=1940 success=0.6022 max_lift_cm=13.97 drop_chopstick=0.02151 drop_object=0.09677 pinch_force_N=0.6177 pinch_frac=0.6056 kl=0.01795 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1245 steps=6220032 time_min=76.91 fps=1348 ret=2129 success=0.6571 max_lift_cm=14.94 drop_chopstick=0 drop_object=0.08571 pinch_force_N=0.6297 pinch_frac=0.6637 kl=0.02231 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.355
+iter=1250 steps=6244992 time_min=77.14 fps=1349 ret=1959 success=0.629 max_lift_cm=14.69 drop_chopstick=0.01075 drop_object=0.129 pinch_force_N=0.5843 pinch_frac=0.6024 kl=0.02758 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3675
+iter=1255 steps=6269952 time_min=77.38 fps=1351 ret=1651 success=0.5308 max_lift_cm=13.39 drop_chopstick=0.03077 drop_object=0.1846 pinch_force_N=0.5734 pinch_frac=0.5338 kl=0.01643 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.385
+iter=1260 steps=6294912 time_min=77.61 fps=1352 ret=1851 success=0.5472 max_lift_cm=13.23 drop_chopstick=0.03774 drop_object=0.03774 pinch_force_N=0.6096 pinch_frac=0.5737 kl=0.021 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.355
+iter=1265 steps=6319872 time_min=77.84 fps=1353 ret=0 success=0.5245 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02494 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1270 steps=6344832 time_min=78.08 fps=1354 ret=1840 success=0.5583 max_lift_cm=13.66 drop_chopstick=0.006135 drop_object=0.1472 pinch_force_N=0.6413 pinch_frac=0.5987 kl=0.02515 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=1275 steps=6369792 time_min=78.31 fps=1356 ret=1835 success=0.5728 max_lift_cm=13.85 drop_chopstick=0.01942 drop_object=0.1068 pinch_force_N=0.6221 pinch_frac=0.5699 kl=0.02068 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3375
+iter=1280 steps=6394752 time_min=78.54 fps=1357 ret=1700 success=0.4828 max_lift_cm=11.99 drop_chopstick=0 drop_object=0.1034 pinch_force_N=0.7067 pinch_frac=0.5855 kl=0.02137 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=1285 steps=6419712 time_min=78.78 fps=1358 ret=0 success=0.6019 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.01484 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3375
+iter=1290 steps=6444672 time_min=79.02 fps=1359 ret=1813 success=0.5679 max_lift_cm=13.66 drop_chopstick=0 drop_object=0.1296 pinch_force_N=0.6031 pinch_frac=0.5668 kl=0.02213 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3325
+iter=1295 steps=6469632 time_min=79.26 fps=1360 ret=1693 success=0.5294 max_lift_cm=13.36 drop_chopstick=0.01961 drop_object=0.1667 pinch_force_N=0.6666 pinch_frac=0.5429 kl=0.0315 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.335
+iter=1300 steps=6494592 time_min=79.49 fps=1362 ret=1278 success=0.3871 max_lift_cm=10.57 drop_chopstick=0.03226 drop_object=0.2581 pinch_force_N=0.5987 pinch_frac=0.4835 kl=0.01605 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3425
+iter=1305 steps=6519552 time_min=79.72 fps=1363 ret=1811 success=0.5736 max_lift_cm=13.93 drop_chopstick=0.01015 drop_object=0.198 pinch_force_N=0.6152 pinch_frac=0.5768 kl=0.0146 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1310 steps=6544512 time_min=79.96 fps=1364 ret=1918 success=0.5984 max_lift_cm=14.39 drop_chopstick=0.01639 drop_object=0.123 pinch_force_N=0.6459 pinch_frac=0.6019 kl=0.02278 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=1315 steps=6569472 time_min=80.19 fps=1365 ret=1635 success=0.5 max_lift_cm=12.99 drop_chopstick=0 drop_object=0.2419 pinch_force_N=0.6356 pinch_frac=0.5861 kl=0.017 std=0.2507 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3325
+iter=1320 steps=6594432 time_min=80.42 fps=1367 ret=0 success=0.5388 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.02204 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.34
+iter=1325 steps=6619392 time_min=80.66 fps=1368 ret=1709 success=0.5143 max_lift_cm=12.94 drop_chopstick=0.01143 drop_object=0.1943 pinch_force_N=0.6398 pinch_frac=0.5863 kl=0.02452 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3475
+iter=1330 steps=6644352 time_min=80.89 fps=1369 ret=1797 success=0.5703 max_lift_cm=13.76 drop_chopstick=0.03125 drop_object=0.1172 pinch_force_N=0.6085 pinch_frac=0.5635 kl=0.02549 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3625
+iter=1335 steps=6669312 time_min=81.12 fps=1370 ret=1768 success=0.5692 max_lift_cm=13.91 drop_chopstick=0.03077 drop_object=0.1538 pinch_force_N=0.609 pinch_frac=0.5585 kl=0.02733 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.37
+iter=1340 steps=6694272 time_min=81.35 fps=1371 ret=0 success=0.5888 max_lift_cm=0 drop_chopstick=0 drop_object=0 pinch_force_N=0 pinch_frac=0 kl=0.03835 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1345 steps=6719232 time_min=81.59 fps=1372 ret=1744 success=0.5476 max_lift_cm=13.69 drop_chopstick=0.02381 drop_object=0.1845 pinch_force_N=0.6038 pinch_frac=0.5737 kl=0.02059 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.365
+iter=1350 steps=6744192 time_min=81.83 fps=1374 ret=1700 success=0.5286 max_lift_cm=13.13 drop_chopstick=0.03571 drop_object=0.1429 pinch_force_N=0.6148 pinch_frac=0.5485 kl=0.0279 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3675
+iter=1355 steps=6769152 time_min=82.07 fps=1375 ret=1914 success=0.596 max_lift_cm=14.73 drop_chopstick=0.0101 drop_object=0.1616 pinch_force_N=0.6166 pinch_frac=0.6099 kl=0.01841 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.345
+iter=1360 steps=6794112 time_min=82.3 fps=1376 ret=2060 success=0.68 max_lift_cm=15.88 drop_chopstick=0 drop_object=0.04 pinch_force_N=0.601 pinch_frac=0.5858 kl=0.02211 std=0.2506 spawn_r=0.06 lift_target=0.06 success_from_pinch_start=0.3375

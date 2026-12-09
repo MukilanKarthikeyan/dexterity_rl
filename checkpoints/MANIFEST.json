@@ -1,0 +1,390 @@
+{
+ "roadmap": [
+  "chopsticks",
+  "flicking",
+  "typing",
+  "pianist",
+  "scissors",
+  "nut-bolt"
+ ],
+ "checkpoints": [
+  {
+   "task": "chopsticks",
+   "tag": "student-v4-cams",
+   "file": "checkpoints/chopsticks/student-v4-cams.pt",
+   "source": "runs/student_v4/student_best.pt",
+   "sha256": "df113319d238a0ea7dd6c56f9fdf300c7cc101395054f9709825e40dcb755980",
+   "bytes": 4139181,
+   "registered": "2026-12-09T09:47:24-08:00",
+   "steps": null,
+   "iter": 53,
+   "obs_dim": 84,
+   "act_dim": 26,
+   "curriculum": {},
+   "inputs": "4 RGB cameras 96px + proprioception (84)",
+   "params": 1032538,
+   "eval": {
+    "file": "runs/eval_student_v4/eval.json",
+    "episodes": 100,
+    "success": 0.09,
+    "drop_chopstick": 0.02,
+    "drop_object": 0.09,
+    "per_object": {
+     "cylinder": 0.0,
+     "cube": 0.08,
+     "sphere": 0.08,
+     "pill": 0.2
+    }
+   },
+   "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "student-v5-cams",
+   "file": "checkpoints/chopsticks/student-v5-cams.pt",
+   "source": "runs/student_v5/student_best.pt",
+   "sha256": "839e0587df37fa2121b8e8de46fbf07d029b7cf6b69ae79b17e879053074a1db",
+   "bytes": 4139181,
+   "registered": "2026-12-09T14:18:49-08:00",
+   "steps": null,
+   "iter": 57,
+   "obs_dim": 84,
+   "act_dim": 26,
+   "curriculum": {},
+   "inputs": "4 RGB cameras 96px + proprioception (84)",
+   "params": 1032538,
+   "eval": {
+    "file": "runs/eval_student_v5/eval.json",
+    "episodes": 100,
+    "success": 0.21,
+    "drop_chopstick": 0.01,
+    "drop_object": 0.17,
+    "per_object": {
+     "cylinder": 0.16,
+     "cube": 0.04,
+     "sphere": 0.16,
+     "pill": 0.48
+    }
+   },
+   "notes": "distilled from teacher-v5 (171 min) by DAgger"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v1-pinch-hack",
+   "file": "checkpoints/chopsticks/teacher-v1-pinch-hack.pt",
+   "source": "runs/teacher_v1_pinch_hack/teacher_last.pt",
+   "sha256": "0dc3ffad00fc8bdd173435756b5c40a84053a38c54da046d958988ba04094284",
+   "bytes": 1909545,
+   "registered": "2026-12-09T09:47:18-08:00",
+   "steps": 2975232,
+   "iter": 595,
+   "obs_dim": 139,
+   "act_dim": 26,
+   "curriculum": {
+    "spawn_r": 0.02
+   },
+   "inputs": "privileged state (142)",
+   "params": 475317,
+   "eval": null,
+   "notes": "superseded: pinched sideways for reward, never lifted"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v2-flat-sticks",
+   "file": "checkpoints/chopsticks/teacher-v2-flat-sticks.pt",
+   "source": "runs/teacher_v2_flat_sticks/teacher_last.pt",
+   "sha256": "f9e7c016c3cce6bb6bc32d68ccc97ba0d546275960269116fc11c7151b265e51",
+   "bytes": 1909545,
+   "registered": "2026-12-09T09:47:19-08:00",
+   "steps": 4852224,
+   "iter": 971,
+   "obs_dim": 139,
+   "act_dim": 26,
+   "curriculum": {
+    "spawn_r": 0.02
+   },
+   "inputs": "privileged state (142)",
+   "params": 475317,
+   "eval": null,
+   "notes": "superseded: laid both sticks flat on the table"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v3-lowlift",
+   "file": "checkpoints/chopsticks/teacher-v3-lowlift.pt",
+   "source": "runs/teacher_v3_lowlift/teacher_last.pt",
+   "sha256": "9417b28322cb09229cd381d8dcd880b89fc07b4057ade4317562720729079899",
+   "bytes": 1921833,
+   "registered": "2026-12-09T09:47:21-08:00",
+   "steps": 19743360,
+   "iter": 3954,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "spawn_r": 0.02
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/render_v3_final/eval.json",
+    "episodes": 40,
+    "success": 0.0,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.1,
+    "per_object": {
+     "cylinder": 0.0,
+     "cube": 0.0,
+     "sphere": 0.0,
+     "pill": 0.0
+    }
+   },
+   "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v4",
+   "file": "checkpoints/chopsticks/teacher-v4.pt",
+   "source": "runs/teacher_v4/teacher_last.pt",
+   "sha256": "b15f0e159402555e2672d56c25dc4ae06aa6c039e3b02d995b1c46f6c913beda",
+   "bytes": 1921833,
+   "registered": "2026-12-09T09:47:23-08:00",
+   "steps": 47124480,
+   "iter": 9439,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.05,
+    "spawn_r": 0.02
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v4/eval.json",
+    "episodes": 100,
+    "success": 0.18,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.11,
+    "per_object": {
+     "cylinder": 0.04,
+     "cube": 0.04,
+     "sphere": 0.12,
+     "pill": 0.52
+    }
+   },
+   "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v5-171min",
+   "file": "checkpoints/chopsticks/teacher-v5-171min.pt",
+   "source": "runs/teacher_v5_171min.pt",
+   "sha256": "ccbdcdefc3c967ad5305e0ef33afeb03fb541cf07154eadfb89ccfafaf56ab98",
+   "bytes": 1921833,
+   "registered": "2026-12-09T11:33:48-08:00",
+   "steps": 14446848,
+   "iter": 2893,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/render_v5_171min/eval.json",
+    "episodes": 96,
+    "success": 0.3541666666666667,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.08333333333333333,
+    "per_object": {
+     "cylinder": 0.167,
+     "cube": 0.25,
+     "sphere": 0.417,
+     "pill": 0.583
+    }
+   },
+   "notes": "mid-run snapshot of v5: 35% at 6 cm (v4 was 18%)"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v5-final",
+   "file": "checkpoints/chopsticks/teacher-v5-final.pt",
+   "source": "runs/teacher_v5/teacher_last.pt",
+   "sha256": "e3dff52bb0fbd9b6fe91a9125a9405259606cff70de7f9ee8edf667de1f9883f",
+   "bytes": 1921833,
+   "registered": "2026-12-09T12:46:45-08:00",
+   "steps": 19648512,
+   "iter": 3935,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v5_last/eval.json",
+    "episodes": 100,
+    "success": 0.43,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.21,
+    "per_object": {
+     "cylinder": 0.24,
+     "cube": 0.24,
+     "sphere": 0.48,
+     "pill": 0.76
+    }
+   },
+   "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v5",
+   "file": "checkpoints/chopsticks/teacher-v5.pt",
+   "source": "runs/teacher_v5/teacher_best.pt",
+   "sha256": "ccbdcdefc3c967ad5305e0ef33afeb03fb541cf07154eadfb89ccfafaf56ab98",
+   "bytes": 1921833,
+   "registered": "2026-12-09T12:43:37-08:00",
+   "steps": 14446848,
+   "iter": 2893,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v5/eval.json",
+    "episodes": 100,
+    "success": 0.36,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.08,
+    "per_object": {
+     "cylinder": 0.2,
+     "cube": 0.28,
+     "sphere": 0.4,
+     "pill": 0.56
+    }
+   },
+   "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min"
+  },
+  {
+   "task": "flicking",
+   "tag": "flick-v0-4min",
+   "file": "checkpoints/flicking/flick-v0-4min.pt",
+   "source": "runs/flick_v1_init.pt",
+   "sha256": "2823716cc804dd4249563f134419b314e49eb32dbd1f1093de4da0efc55bf0bc",
+   "bytes": 1794485,
+   "registered": "2026-12-09T09:47:26-08:00",
+   "steps": 497664,
+   "iter": 161,
+   "obs_dim": 111,
+   "act_dim": 26,
+   "curriculum": {},
+   "inputs": "privileged state + velocity command (109)",
+   "params": 446645,
+   "eval": null,
+   "notes": "first 4 min, before the precision curriculum; start point of flick-v1"
+  },
+  {
+   "task": "flicking",
+   "tag": "flick-v1-47min",
+   "file": "checkpoints/flicking/flick-v1-47min.pt",
+   "source": "runs/flick_v1_47min.pt",
+   "sha256": "184c76d300c8bdadf393b4d2f84888e89d59e5c6ddfc486e9439c781c2caca75",
+   "bytes": 1794485,
+   "registered": "2026-12-09T10:32:07-08:00",
+   "steps": 5806080,
+   "iter": 1889,
+   "obs_dim": 111,
+   "act_dim": 26,
+   "curriculum": {
+    "prec": 1.0
+   },
+   "inputs": "privileged state + velocity command (109)",
+   "params": 446645,
+   "eval": {
+    "file": "runs/flick_games_47min/games.json",
+    "carrom": {
+     "success": 0.103,
+     "episodes": 39
+    },
+    "football": {
+     "success": 0.0,
+     "episodes": 40
+    }
+   },
+   "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled"
+  },
+  {
+   "task": "flicking",
+   "tag": "flick-v2-59min",
+   "file": "checkpoints/flicking/flick-v2-59min.pt",
+   "source": "runs/flick_v2_59min.pt",
+   "sha256": "1c6180d8fae9575dfa9bf4b5911fbd03dff8d2a91faea2c827071c2fdb6043eb",
+   "bytes": 1794549,
+   "registered": "2026-12-09T11:33:47-08:00",
+   "steps": 7673856,
+   "iter": 2497,
+   "obs_dim": 111,
+   "act_dim": 26,
+   "curriculum": {
+    "prec": {
+     "carrom": 0.24,
+     "football": 1.0
+    }
+   },
+   "inputs": "privileged state + velocity command (109)",
+   "params": 446645,
+   "eval": {
+    "file": "runs/flick_games_v2_59min/games.json",
+    "carrom": {
+     "success": 0.241,
+     "episodes": 29
+    },
+    "football": {
+     "success": 0.367,
+     "episodes": 30
+    }
+   },
+   "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals"
+  },
+  {
+   "task": "flicking",
+   "tag": "flick-v2",
+   "file": "checkpoints/flicking/flick-v2.pt",
+   "source": "runs/flick_v2/flick_last.pt",
+   "sha256": "680ea551dfd500c2b773a58448c2bc318a844e448a8c3275c7463d4a76bb3ac2",
+   "bytes": 1794549,
+   "registered": "2026-12-09T15:33:30-08:00",
+   "steps": 34870272,
+   "iter": 11350,
+   "obs_dim": 111,
+   "act_dim": 26,
+   "curriculum": {
+    "prec": {
+     "carrom": 0.15,
+     "football": 0.49
+    }
+   },
+   "inputs": "privileged state + velocity command (109)",
+   "params": 446645,
+   "eval": {
+    "file": "runs/flick_v2_games/games.json",
+    "carrom": {
+     "success": 0.256,
+     "episodes": 39
+    },
+    "football": {
+     "success": 0.55,
+     "episodes": 40
+    }
+   },
+   "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals"
+  }
+ ]
+}

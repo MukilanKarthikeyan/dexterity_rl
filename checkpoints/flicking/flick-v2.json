@@ -1,0 +1,33 @@
+{
+ "task": "flicking",
+ "tag": "flick-v2",
+ "file": "checkpoints/flicking/flick-v2.pt",
+ "source": "runs/flick_v2/flick_last.pt",
+ "sha256": "680ea551dfd500c2b773a58448c2bc318a844e448a8c3275c7463d4a76bb3ac2",
+ "bytes": 1794549,
+ "registered": "2026-12-09T15:33:30-08:00",
+ "steps": 34870272,
+ "iter": 11350,
+ "obs_dim": 111,
+ "act_dim": 26,
+ "curriculum": {
+  "prec": {
+   "carrom": 0.15,
+   "football": 0.49
+  }
+ },
+ "inputs": "privileged state + velocity command (109)",
+ "params": 446645,
+ "eval": {
+  "file": "runs/flick_v2_games/games.json",
+  "carrom": {
+   "success": 0.256,
+   "episodes": 39
+  },
+  "football": {
+   "success": 0.55,
+   "episodes": 40
+  }
+ },
+ "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals"
+}

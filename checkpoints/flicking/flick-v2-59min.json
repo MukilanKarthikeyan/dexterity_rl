@@ -1,0 +1,33 @@
+{
+ "task": "flicking",
+ "tag": "flick-v2-59min",
+ "file": "checkpoints/flicking/flick-v2-59min.pt",
+ "source": "runs/flick_v2_59min.pt",
+ "sha256": "1c6180d8fae9575dfa9bf4b5911fbd03dff8d2a91faea2c827071c2fdb6043eb",
+ "bytes": 1794549,
+ "registered": "2026-12-09T11:33:47-08:00",
+ "steps": 7673856,
+ "iter": 2497,
+ "obs_dim": 111,
+ "act_dim": 26,
+ "curriculum": {
+  "prec": {
+   "carrom": 0.24,
+   "football": 1.0
+  }
+ },
+ "inputs": "privileged state + velocity command (109)",
+ "params": 446645,
+ "eval": {
+  "file": "runs/flick_games_v2_59min/games.json",
+  "carrom": {
+   "success": 0.241,
+   "episodes": 29
+  },
+  "football": {
+   "success": 0.367,
+   "episodes": 30
+  }
+ },
+ "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals"
+}
