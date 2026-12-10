@@ -204,9 +204,30 @@ import reward_history as _RH
 _RH.build(); rewards = json.load(open(R("data/reward_history.json")))
 
 
-def typing_data(run="typing_v1"):
-    rows = read_csv(R("runs", run, "train_log.csv"))
-    if not rows: return None
+def typing_data(runs_=("typing_v1", "typing_v2")):
+    allrows, rend_all, off = [], [], 0.0; segs = []
+    for run in runs_:
+        rr = read_csv(R("runs", run, "train_log.csv"))
+        if not rr: continue
+        for r in rr: r["time_min"] += off; r["run"] = run
+        segs.append(dict(run=run, start=off, end=rr[-1]["time_min"])); off = rr[-1]["time_min"]; allrows.append((run, rr))
+    if not allrows: return None
+    out = None
+    for run, rows in allrows:
+        d1 = typing_one(run, rows)
+        if out is None: out = d1
+        else:
+            out["curve"] += d1["curve"]; out["renders"] += d1["renders"]; out["minutes"] = d1["minutes"]; out["steps"] += d1["steps"]
+            out["sheet"] = d1["sheet"] or out["sheet"]
+    out["segments"] = segs
+    keep = len(out["renders"]) - 1          # only the newest render keeps all its videos
+    for k, r in enumerate(out["renders"]):
+        for j, v in enumerate(r["vids"]):
+            if k != keep and j != len(r["vids"]) - 1: v["src"] = None
+    return out
+
+
+def typing_one(run, rows):
     K = ["complete", "frac", "accuracy", "wpm", "cpm", "wrong", "tokens", "value_loss", "policy_loss", "ret", "std"]
     curve = smooth(rows, K, n=300, win=15)
     rend = []
@@ -222,14 +243,13 @@ def typing_data(run="typing_v1"):
         rend.append(dict(tag=tag, iter=e.get("iter"), minutes=m_, tokens=e.get("tokens"), complete=e["complete"], accuracy=e["accuracy"],
                          correct_chars=e["correct_chars"], total_chars=e["total_chars"], vids=vids))
     rend.sort(key=lambda x: (x["iter"] is None, x["iter"] or 0))
-    for k, rr in enumerate(rend):              # copy videos for the newest render (all prompts) and one prompt of every earlier render
+    for rr in rend:
+        rr["run"] = run; rr["tag"] = f"{run.split('_')[-1]} {rr['tag']}"
         for j, v in enumerate(rr["vids"]):
-            if k == len(rend) - 1 or j == len(rr["vids"]) - 1:
-                nm = copy_video(v["src"], f"ty_{rr['tag']}_p{j}.webm"); v["src"] = ("media/" + nm) if nm else None
-            else: v["src"] = None
+            nm = copy_video(v["src"], f"ty_{run}_{rr['tag'].split()[-1]}_p{j}.webm"); v["src"] = ("media/" + nm) if nm else None
     sheet = None
     if rend:
-        sp = R("runs", run, "renders", rend[-1]["tag"], "sheet.jpg")
+        sp = R("runs", run, "renders", rend[-1]["tag"].split()[-1], "sheet.jpg")
         if os.path.exists(sp): shutil.copy(sp, os.path.join(OUT, "media", "ty_sheet.jpg")); sheet = "media/ty_sheet.jpg"
     return dict(run=run, minutes=rows[-1]["time_min"], steps=rows[-1]["steps"], curve=curve, renders=rend, sheet=sheet)
 

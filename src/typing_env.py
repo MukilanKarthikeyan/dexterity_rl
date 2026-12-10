@@ -73,6 +73,12 @@ REWARD_VERSIONS = {
                ("Prompt finished", "+10", "end of the prompt"),
                ("Stalled", "episode ends after 1.5 s without a correct character", ""),
                ("Smoothness", "−0.01·|Δa|²", "")]),
+    "t2": dict(
+        summary="t1 let the policy drum on several keys at once: 105 wpm but under half its presses right. t2 makes a wrong key cost "
+                "more than a correct one earns and pays the full amount only for a clean character (no wrong key since the last correct one).",
+        terms=[("Correct press", "+5 if clean, +2 after a wrong press; + 2·max(0, 1 − t/0.8 s)", "t: time since the previous correct character"),
+               ("Wrong press", "−6 per press of any other key", "mashing (one wrong key per correct one) now loses reward"),
+               ("Holding a wrong key", "−0.1 per key per step", "doubled")]),
 }
 
 
@@ -134,7 +140,7 @@ class TypingEnv:
         mujoco.mj_forward(m, d)
         self.prompt = prompt if prompt is not None else self.make_prompt()
         self.pos = 0; self.t = 0; self.t_last = 0; self.down = np.zeros(len(TS.KEY_ORDER), bool)
-        self.prev_a = np.zeros(self.act_dim); self.typed = []; self.n_press = 0; self.n_wrong = 0
+        self.prev_a = np.zeros(self.act_dim); self.typed = []; self.n_press = 0; self.n_wrong = 0; self.clean = True
         self.ep = dict(ret=0.0); self.done = False
         return self.obs()
 
@@ -169,13 +175,16 @@ class TypingEnv:
     def reward(self, a, presses):
         d = self.d; r = 0.0; done = False
         c = self.prompt[self.pos]
+        t2 = self.reward_v == "t2"
         for k in presses:
             self.n_press += 1; self.typed.append(k)
             if self.pos < len(self.prompt) and k == self.prompt[self.pos]:
                 dt = (self.t - self.t_last) * DT_CTRL
-                r += 5.0 + 3.0 * max(0.0, 1.0 - dt / 1.0); self.pos += 1; self.t_last = self.t
+                if t2: r += (5.0 if self.clean else 2.0) + 2.0 * max(0.0, 1.0 - dt / 0.8)
+                else: r += 5.0 + 3.0 * max(0.0, 1.0 - dt / 1.0)
+                self.pos += 1; self.t_last = self.t; self.clean = True
             else:
-                r -= 2.0; self.n_wrong += 1
+                r -= 6.0 if t2 else 2.0; self.n_wrong += 1; self.clean = False
         if self.pos >= len(self.prompt): return r + 10.0, True
         c = self.prompt[self.pos]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
         tips = d.site_xpos[self.tip["l"][:1].tolist() + self.tip["r"][:1].tolist()] if c == " " else \
@@ -183,7 +192,7 @@ class TypingEnv:
         dist = np.min(np.linalg.norm(tips - kp, axis=1))
         r += 0.3 * (1 - np.tanh(dist / 0.02))
         held = self.down.copy(); held[self.kidx[c]] = False
-        r -= 0.05 * held.sum()
+        r -= (0.1 if t2 else 0.05) * held.sum()
         r -= 0.02
         r -= 0.01 * float(np.sum((a - self.prev_a) ** 2))
         if (self.t - self.t_last) * DT_CTRL > CHAR_TIMEOUT: done = True

@@ -449,16 +449,17 @@ function rewardHist(RH){
  $("#rhist").innerHTML=o}
 function typingSec(Ty){
  const C=Ty.curve,M=x=>x/1e6,x1=Math.max(1,...C.map(c=>c.min));const xt=[];const st=x1>120?60:x1>30?15:5;for(let v=0;v<=x1;v+=st)xt.push(v);
- chart($("#tyA"),{x0:0,x1,y0:0,y1:1,yt:[0,.25,.5,.75,1],yf:pct,xt,xf:v=>v+" min",r:14,series:[{p:C.map(c=>[c.min,c.complete]),c:"var(--red)"},{p:C.map(c=>[c.min,c.frac]),c:"var(--bam)"},{p:C.map(c=>[c.min,c.accuracy]),c:"var(--ink)",w:1.5}]});
+ const bands=(Ty.segments||[]).map(g=>[g.start,g.end,"reward "+(g.run=="typing_v1"?"t1":"t2")]);
+ chart($("#tyA"),{x0:0,x1,y0:0,y1:1,yt:[0,.25,.5,.75,1],yf:pct,xt,xf:v=>v+" min",r:14,bands,series:[{p:C.map(c=>[c.min,c.complete]),c:"var(--red)"},{p:C.map(c=>[c.min,c.frac]),c:"var(--bam)"},{p:C.map(c=>[c.min,c.accuracy]),c:"var(--ink)",w:1.5}]});
  const wm=Math.max(5,Math.ceil(Math.max(...C.map(c=>c.wpm||0))/5)*5);
- chart($("#tyS"),{x0:0,x1,y0:0,y1:wm,yt:[0,wm/2,wm],yf:v=>v.toFixed(0),xt,xf:v=>v+" min",r:14,series:[{p:C.map(c=>[c.min,c.wpm]),c:"var(--red)"},{p:C.map(c=>[c.min,(c.tokens||0)*wm/12]),c:"var(--grey)",w:1.5}]});
+ chart($("#tyS"),{x0:0,x1,y0:0,y1:wm,yt:[0,wm/2,wm],yf:v=>v.toFixed(0),xt,xf:v=>v+" min",r:14,bands,series:[{p:C.map(c=>[c.min,c.wpm]),c:"var(--red)"},{p:C.map(c=>[c.min,(c.tokens||0)*wm/12]),c:"var(--grey)",w:1.5}]});
  const RR=Ty.renders||[];
  $("#tyR").innerHTML=`<thead><tr><th>Render</th><th class="n">Iteration</th><th class="n">Training time</th><th class="n">Characters typed</th><th class="n">Prompts completed</th><th class="n">Accuracy</th><th>What it typed for "hello world"</th></tr></thead><tbody>${RR.map(r=>`<tr><td>${esc(r.tag)}</td><td class="n">${r.iter??"–"}</td><td class="n">${r.minutes!=null?Math.round(r.minutes)+" min":"–"}</td><td class="n">${r.correct_chars} / ${r.total_chars}</td><td class="n">${pct(r.complete)}</td><td class="n">${pct(r.accuracy)}</td><td><code>${esc((r.vids.at(-1)?.typed||"").replace(/ /g,"␣")||"(nothing)")}</code></td></tr>`).join("")||`<tr><td colspan="7" class="pend">The first render runs 20 minutes into training.</td></tr>`}</tbody>`;
  const last=RR.at(-1),G=[];if(last)last.vids.forEach(v=>{if(v.src)G.push({src:v.src,label:`${last.tag} · "${v.prompt}" → ${v.correct}/${v.prompt.length} correct, ${v.wrong} wrong`})});
  RR.slice(0,-1).forEach(r=>{const v=r.vids.at(-1);if(v&&v.src)G.push({src:v.src,label:`${r.tag} · "${v.prompt}" → ${v.correct}/${v.prompt.length} correct`})});
  $("#tyG").innerHTML=G.map(g=>`<figure><video controls muted loop playsinline preload="none" poster="${esc(g.src.replace(".webm",".jpg"))}" src="${esc(g.src)}"></video><figcaption>${esc(g.label)}</figcaption></figure>`).join("");
- $("#tyN").textContent=`Training has run ${Math.round(Ty.minutes)} minutes (${M(Ty.steps).toFixed(1)}M control steps) of a planned 6 hours. Renders use deterministic actions on fixed prompts: "the", "and you", "fjdk", "time sky", "qzx pal", "hello world". Each video shows the prompt (green: typed, blue: next), what was actually typed, words per minute and wrong presses.`;
- const c=C.at(-1);if(c)$("#tyh").textContent=`Two-hand typing on a standard keyboard: ${pct(c.complete)} of ${c.tokens}-token prompts completed in training so far`;
+ $("#tyN").textContent=`Training has run ${Math.round(Ty.minutes)} minutes (${M(Ty.steps).toFixed(1)}M control steps). Reward t1 ran for 21 minutes and found a loophole, drumming on several keys at once; t2 continues from its weights with an accuracy-weighted reward (see Reward iterations). Renders use deterministic actions on fixed prompts: "the", "and you", "fjdk", "time sky", "qzx pal", "hello world". Each video shows the prompt (green: typed, blue: next), what was actually typed, words per minute and wrong presses.`;
+ const c=C.at(-1);if(c)$("#tyh").textContent=`Two-hand typing on a standard keyboard: ${pct(c.complete)} of ${c.tokens}-token prompts completed, ${pct(c.accuracy)} of key presses correct`;
 }
 fetch("data.json").then(r=>r.json()).then(D=>{
  const R=D.runs,v3=R.v3,v4=R.v4,v5=R.v5;const off4=v3.steps,off5=off4+(v4?v4.steps:0);

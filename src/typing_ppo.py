@@ -88,7 +88,7 @@ def train(a):
         for k in ("complete", "frac", "accuracy", "wpm", "cpm", "wrong", "chars"):
             row[k] = np.mean([e[k] for e in cur]) if cur else np.nan
         row["tokens"] = ntok; row["n_cur"] = len(cur)
-        if len(cur) >= 300 and ntok < a.max_tokens and row["complete"] > a.adv_at:
+        if len(cur) >= 300 and ntok < a.max_tokens and row["complete"] > a.adv_at and row["accuracy"] > a.acc_at:
             ntok += 1; venv.set_attr(n_tokens=ntok); hist = []                    # longer prompts
         row["unstable"] = np.mean([e["unstable"] for e in rec]) if rec else 0
         if W is None: W = csv.DictWriter(logf, fieldnames=list(row)); W.writeheader()
@@ -109,5 +109,5 @@ if __name__ == "__main__":
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
     ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--kl", type=float, default=0.01); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--init", default=None); ap.add_argument("--tokens", type=int, default=1); ap.add_argument("--max_tokens", type=int, default=6)
-    ap.add_argument("--p_letters", type=float, default=0.3); ap.add_argument("--adv_at", type=float, default=0.6)
+    ap.add_argument("--p_letters", type=float, default=0.3); ap.add_argument("--adv_at", type=float, default=0.6); ap.add_argument("--acc_at", type=float, default=0.0)
     train(ap.parse_args())
