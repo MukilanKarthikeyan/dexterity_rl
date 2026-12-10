@@ -104,8 +104,14 @@ def add_wrist(spec, side):
         a.gainprm[0] = kp; a.biasprm[1] = -kp; a.biasprm[2] = -kv; a.forcerange = [-fr, fr]; a.forcelimited = True
 
 
-def add_keyboard(spec):
+def add_keyboard(spec, letters=False):
     wb = spec.worldbody
+    if letters:        # printed legends (render only): data/key_textures/<key>.png, made by make_key_textures()
+        make_key_textures()
+        for c in KEY_ORDER:
+            n = "space" if c == " " else c
+            spec.add_texture(name=f"tex_{n}", type=mujoco.mjtTexture.mjTEXTURE_2D, file=os.path.join(ROOT, f"data/key_textures/{n}.png"))
+            mt = spec.add_material(name=f"mat_{n}"); mt.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = f"tex_{n}"; mt.rgba = [1, 1, 1, 1]
     x0, x1 = -0.6 * PITCH, 10.6 * PITCH; y0, y1 = SPACE_Y - 0.7 * PITCH, 1.7 * PITCH
     wb.add_geom(name="kb_base", type=mujoco.mjtGeom.mjGEOM_BOX, size=[(x1 - x0) / 2, (y1 - y0) / 2, 0.006],
                 pos=[(x0 + x1) / 2, (y0 + y1) / 2, KB_Z - TRAVEL - 0.008], rgba=[0.16, 0.16, 0.18, 1])
@@ -114,10 +120,24 @@ def add_keyboard(spec):
         kb = wb.add_body(name=f"key_{'space' if c == ' ' else c}", pos=[x, y, KB_Z - CAP_H])
         kb.add_joint(name=f"kj_{'space' if c == ' ' else c}", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], range=[-TRAVEL, 0],
                      stiffness=KEY_K, springref=0.0, damping=0.4, armature=0.001)
-        kb.add_geom(name=f"kg_{'space' if c == ' ' else c}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[w / 2, CAP / 2, CAP_H], mass=0.004,
-                    rgba=[0.93, 0.92, 0.88, 1], friction=[0.6, 0.005, 0.0001], condim=3, solref=[0.004, 1])
+        g = kb.add_geom(name=f"kg_{'space' if c == ' ' else c}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[w / 2, CAP / 2, CAP_H], mass=0.004,
+                        rgba=[0.93, 0.92, 0.88, 1], friction=[0.6, 0.005, 0.0001], condim=3, solref=[0.004, 1])
+        if letters: g.material = f"mat_{'space' if c == ' ' else c}"
         # the keys sit on rails, not on the base: no key-base or key-key contacts
         kb.add_site(name=f"ks_{'space' if c == ' ' else c}", pos=[0, 0, CAP_H], size=[0.002, 0, 0], rgba=[0, 0, 0, 0])
+
+
+def make_key_textures():
+    import cv2
+    d = os.path.join(ROOT, "data/key_textures"); os.makedirs(d, exist_ok=True)
+    for c in KEY_ORDER:
+        n = "space" if c == " " else c; p = os.path.join(d, f"{n}.png")
+        if os.path.exists(p): continue
+        W = 512 if c == " " else 128; im = np.full((128, W, 3), 236, np.uint8)
+        if c != " ":
+            t = c.upper(); (w, h), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, 2.6, 6)
+            cv2.putText(im, t, ((W - w) // 2, (128 + h) // 2), cv2.FONT_HERSHEY_SIMPLEX, 2.6, (30, 30, 34), 6, cv2.LINE_AA)
+        cv2.imwrite(p, im)
 
 
 def build(timestep=0.002, cams=True):
@@ -132,7 +152,7 @@ def build(timestep=0.002, cams=True):
     wb.add_light(pos=[0.12, 0.4, 0.6], dir=[0, -0.4, -1], diffuse=[0.35, 0.35, 0.35], castshadow=False)
     wb.add_geom(name="desk", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0.6, 0.6, 0.01], pos=[0.12, 0, KB_Z - TRAVEL - 0.014], rgba=[0.5, 0.4, 0.32, 1],
                 contype=0, conaffinity=0)
-    add_keyboard(spec)
+    add_keyboard(spec, letters=cams)
     for side in ("l", "r"): add_wrist(spec, side)
     # keys: contype 2 / conaffinity 1 -> they touch the hands (which use contype=conaffinity=1) but not each other or the base
     for g in spec.geoms:

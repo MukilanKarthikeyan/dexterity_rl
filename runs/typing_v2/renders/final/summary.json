@@ -1,0 +1,390 @@
+{
+ "ckpt": "runs/typing_v2/typing_last.pt",
+ "iter": 1258,
+ "steps": 3867648,
+ "tokens": 2,
+ "results": [
+  {
+   "prompt": "the",
+   "ret": 30.44246626575471,
+   "complete": 1.0,
+   "chars": 3.0,
+   "correct": 3.0,
+   "frac": 1.0,
+   "presses": 3.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 642.8571428571428,
+   "wpm": 128.57142857142856,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "the",
+   "fingers": [
+    {
+     "key": "t",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "h",
+     "finger": "R index tip"
+    },
+    {
+     "key": "e",
+     "finger": "L middle tip"
+    }
+   ]
+  },
+  {
+   "prompt": "and you",
+   "ret": 56.38086784157822,
+   "complete": 1.0,
+   "chars": 7.0,
+   "correct": 7.0,
+   "frac": 1.0,
+   "presses": 7.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 583.3333333333334,
+   "wpm": 116.66666666666667,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "and you",
+   "fingers": [
+    {
+     "key": "a",
+     "finger": "L middle tip (after bounce)"
+    },
+    {
+     "key": "n",
+     "finger": "R index tip"
+    },
+    {
+     "key": "d",
+     "finger": "L middle tip"
+    },
+    {
+     "key": " ",
+     "finger": "R index tip"
+    },
+    {
+     "key": "y",
+     "finger": "R index tip"
+    },
+    {
+     "key": "o",
+     "finger": "R index tip"
+    },
+    {
+     "key": "u",
+     "finger": "R index tip"
+    }
+   ]
+  },
+  {
+   "prompt": "fjdk",
+   "ret": 37.05008559181267,
+   "complete": 1.0,
+   "chars": 4.0,
+   "correct": 4.0,
+   "frac": 1.0,
+   "presses": 4.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 705.8823529411765,
+   "wpm": 141.17647058823528,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "fjdk",
+   "fingers": [
+    {
+     "key": "f",
+     "finger": "L middle tip (after bounce)"
+    },
+    {
+     "key": "j",
+     "finger": "R index tip"
+    },
+    {
+     "key": "d",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "k",
+     "finger": "R index tip"
+    }
+   ]
+  },
+  {
+   "prompt": "time sky",
+   "ret": 64.29812070668369,
+   "complete": 1.0,
+   "chars": 8.0,
+   "correct": 8.0,
+   "frac": 1.0,
+   "presses": 8.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 489.7959183673469,
+   "wpm": 97.95918367346938,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "time sky",
+   "fingers": [
+    {
+     "key": "t",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "i",
+     "finger": "R index tip"
+    },
+    {
+     "key": "m",
+     "finger": "R index tip (after bounce)"
+    },
+    {
+     "key": "e",
+     "finger": "L middle tip"
+    },
+    {
+     "key": " ",
+     "finger": "R index tip"
+    },
+    {
+     "key": "s",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "k",
+     "finger": "R index tip"
+    },
+    {
+     "key": "y",
+     "finger": "R index tip"
+    }
+   ]
+  },
+  {
+   "prompt": "qzx pal",
+   "ret": 56.15616646771186,
+   "complete": 1.0,
+   "chars": 7.0,
+   "correct": 7.0,
+   "frac": 1.0,
+   "presses": 7.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 538.4615384615385,
+   "wpm": 107.6923076923077,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "qzx pal",
+   "fingers": [
+    {
+     "key": "q",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "z",
+     "finger": "L middle tip (after bounce)"
+    },
+    {
+     "key": "x",
+     "finger": "L middle tip"
+    },
+    {
+     "key": " ",
+     "finger": "R index tip"
+    },
+    {
+     "key": "p",
+     "finger": "R index tip"
+    },
+    {
+     "key": "a",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "l",
+     "finger": "R index tip"
+    }
+   ]
+  },
+  {
+   "prompt": "hello world",
+   "ret": 82.53758779134047,
+   "complete": 1.0,
+   "chars": 11.0,
+   "correct": 11.0,
+   "frac": 1.0,
+   "presses": 11.0,
+   "wrong": 0.0,
+   "accuracy": 1.0,
+   "cpm": 611.1111111111111,
+   "wpm": 122.22222222222221,
+   "tokens": 1.0,
+   "unstable": 0.0,
+   "typed": "hello world",
+   "fingers": [
+    {
+     "key": "h",
+     "finger": "R index tip"
+    },
+    {
+     "key": "e",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "l",
+     "finger": "R index tip"
+    },
+    {
+     "key": "l",
+     "finger": "R index tip"
+    },
+    {
+     "key": "o",
+     "finger": "R index tip"
+    },
+    {
+     "key": " ",
+     "finger": "R index tip"
+    },
+    {
+     "key": "w",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "o",
+     "finger": "R index tip"
+    },
+    {
+     "key": "r",
+     "finger": "L middle tip"
+    },
+    {
+     "key": "l",
+     "finger": "R index tip"
+    },
+    {
+     "key": "d",
+     "finger": "L middle tip (after bounce)"
+    }
+   ]
+  }
+ ],
+ "complete": 1.0,
+ "accuracy": 1.0,
+ "correct_chars": 40,
+ "total_chars": 40,
+ "test2000": {
+  "chars": 2052,
+  "correct": 2052,
+  "presses": 2064,
+  "wrong": 12,
+  "seconds": 222.04,
+  "frac": 1.0,
+  "accuracy": 0.9941860465116279,
+  "wpm": 110.89893712844533,
+  "passages_completed": 12,
+  "passages": 12,
+  "per_passage": [
+   {
+    "chars": 168,
+    "correct": 168,
+    "presses": 168,
+    "wrong": 0,
+    "seconds": 18.0,
+    "complete": 1.0
+   },
+   {
+    "chars": 174,
+    "correct": 174,
+    "presses": 174,
+    "wrong": 0,
+    "seconds": 17.18,
+    "complete": 1.0
+   },
+   {
+    "chars": 170,
+    "correct": 170,
+    "presses": 171,
+    "wrong": 1,
+    "seconds": 20.900000000000002,
+    "complete": 1.0
+   },
+   {
+    "chars": 172,
+    "correct": 172,
+    "presses": 173,
+    "wrong": 1,
+    "seconds": 18.02,
+    "complete": 1.0
+   },
+   {
+    "chars": 170,
+    "correct": 170,
+    "presses": 171,
+    "wrong": 1,
+    "seconds": 18.82,
+    "complete": 1.0
+   },
+   {
+    "chars": 169,
+    "correct": 169,
+    "presses": 170,
+    "wrong": 1,
+    "seconds": 16.86,
+    "complete": 1.0
+   },
+   {
+    "chars": 172,
+    "correct": 172,
+    "presses": 175,
+    "wrong": 3,
+    "seconds": 19.42,
+    "complete": 1.0
+   },
+   {
+    "chars": 168,
+    "correct": 168,
+    "presses": 169,
+    "wrong": 1,
+    "seconds": 18.84,
+    "complete": 1.0
+   },
+   {
+    "chars": 167,
+    "correct": 167,
+    "presses": 167,
+    "wrong": 0,
+    "seconds": 18.7,
+    "complete": 1.0
+   },
+   {
+    "chars": 174,
+    "correct": 174,
+    "presses": 176,
+    "wrong": 2,
+    "seconds": 17.62,
+    "complete": 1.0
+   },
+   {
+    "chars": 169,
+    "correct": 169,
+    "presses": 169,
+    "wrong": 0,
+    "seconds": 18.84,
+    "complete": 1.0
+   },
+   {
+    "chars": 179,
+    "correct": 179,
+    "presses": 181,
+    "wrong": 2,
+    "seconds": 18.84,
+    "complete": 1.0
+   }
+  ]
+ }
+}
