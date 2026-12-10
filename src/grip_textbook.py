@@ -96,7 +96,11 @@ def evaluate(p, render=None, wrist_home=WRIST_HOME, return_state=False):
     mujoco.mj_forward(m, d)
     pen = sum(max(0.0, -d.contact[i].dist) for i in range(d.ncon))
     gc = m.body_gravcomp.copy(); dd = m.dof_damping.copy()
-    for n in W["cs"]: m.body_gravcomp[W["cs"][n][0]] = 1.0; da = W["cs"][n][2]; m.dof_damping[da:da + 6] = 0.02
+    BIG = np.array([60.0, 60.0, 60.0, 1.5, 1.5, 1.5])      # sticks held nearly still while the fingers close and pre-load on them
+    def stick_damp(f):
+        for n in W["cs"]: da = W["cs"][n][2]; m.dof_damping[da:da + 6] = dd[da:da + 6] + f * BIG
+    for n in W["cs"]: m.body_gravcomp[W["cs"][n][0]] = 1.0
+    stick_damp(1.0)
     squeeze = 0.003 + 0.012 / (1 + np.exp(-p[NJ + 13]))                # 3-15 mm into the sticks (position control: this sets the grip force)
     q_grip = np.clip(q + squeeze_delta(W, squeeze), m.jnt_range[W["hq"], 0], m.jnt_range[W["hq"], 1])
     frames = []; dt = m.opt.timestep; worst = [0.0]; ref = {}
@@ -116,13 +120,15 @@ def evaluate(p, render=None, wrist_home=WRIST_HOME, return_state=False):
             if not np.isfinite(d.qpos).all(): return False
         return True
     ok = run(0.3, lambda t: d.ctrl.__setitem__(W["hu"], q_open + (q_grip - q_open) * min(1, t / 0.25)), check=False)
-    lo_, hi_ = m.jnt_range[W["hq"], 0], m.jnt_range[W["hq"], 1]; m.dof_damping[:] = dd
+    lo_, hi_ = m.jnt_range[W["hq"], 0], m.jnt_range[W["hq"], 1]
 
     def closed_loop(t):        # grasp controller: every 50 ms aim each contact finger `squeeze` into its stick from where it is now; gravity ramps in
-        for n in W["cs"]: m.body_gravcomp[W["cs"][n][0]] = max(0.0, 1.0 - t / 0.5)
+        f = float(np.clip(1.0 - (t - 0.3) / 0.4, 0.0, 1.0))      # 0.3 s settle against still sticks, then damping + gravity comp ramp off over 0.4 s
+        stick_damp(f)
+        for n in W["cs"]: m.body_gravcomp[W["cs"][n][0]] = f
         if int(round(t / dt)) % 25 == 0: d.ctrl[W["hu"]] = np.clip(d.qpos[W["hq"]] + squeeze_delta(W, squeeze), lo_, hi_)
     ok = ok and run(0.9, closed_loop, check=False)
-    m.body_gravcomp[:] = gc
+    m.body_gravcomp[:] = gc; m.dof_damping[:] = dd
     ok = ok and run(0.3, lambda t: None, check=False)      # targets frozen from here on: this ctrl is what the env will hold
     ref.update({n: gs.stick_in_hand(W, n) for n in W["cs"]})
     state = dict(q_hand=d.qpos[W["hq"]].copy(), ctrl_hand=d.ctrl[W["hu"]].copy())
@@ -142,17 +148,21 @@ def evaluate(p, render=None, wrist_home=WRIST_HOME, return_state=False):
     if not ok: return dict(score=-1e3)
     opn = open_vector(names)
     base = d.ctrl[W["hu"]].copy(); lo_before = gs.stick_in_hand(W, "cs_lower").copy()
-    ok = run(0.4, lambda t: d.ctrl.__setitem__(W["hu"], base + opn * min(1, t / 0.25)))
-    tipd_open = np.linalg.norm(d.site("cs_upper_tip").xpos - d.site("cs_lower_tip").xpos) if ok else 0
-    lower_move = np.linalg.norm(gs.stick_in_hand(W, "cs_lower") - lo_before) if ok else 1
-    ok = ok and run(0.4, lambda t: d.ctrl.__setitem__(W["hu"], base + opn * max(0, 1 - t / 0.25)))
-    if not ok: return dict(score=-1e3)
-    tipd_end = np.linalg.norm(d.site("cs_upper_tip").xpos - d.site("cs_lower_tip").xpos)
+    tipd = lambda: float(np.linalg.norm(d.site("cs_upper_tip").xpos - d.site("cs_lower_tip").xpos))
+    gaps, lower_move = {}, 0.0
+    for sgn in (1.0, -1.0):   # the env's synergy spans a in [-1, 1]: drive it both ways and keep the closest and widest tip gaps
+        ok = ok and run(0.4, lambda t: d.ctrl.__setitem__(W["hu"], base + sgn * opn * min(1, t / 0.25)))
+        if not ok: return dict(score=-1e3)
+        gaps[sgn] = tipd(); lower_move = max(lower_move, float(np.linalg.norm(gs.stick_in_hand(W, "cs_lower") - lo_before)))
+        ok = run(0.4, lambda t: d.ctrl.__setitem__(W["hu"], base + sgn * opn * max(0, 1 - t / 0.25)))
+        if not ok: return dict(score=-1e3)
+    tipd_end = tipd(); tipd_min = min(tipd_closed, *gaps.values()); tipd_max = max(tipd_closed, *gaps.values())
+    tipd_open = tipd_max
     lower_slip = np.linalg.norm(gs.stick_in_hand(W, "cs_lower") - ref["cs_lower"])
-    score = (-60 * worst[0] - 40 * lower_slip - 120 * lower_move - 40 * abs(tipd_closed - 0.003) - 40 * abs(tipd_end - 0.003)
-             + 40 * min(tipd_open, 0.02) + 10 * thumb_on[0] / max(1, thumb_on[1]) - 0.2 * sum(max(0, a - 30) for a in ang) - 100 * max(0.0, 0.05 - tip_reach) - 200 * pen - 0.01 * float(np.sum(p ** 2)))
+    score = (-60 * worst[0] - 40 * lower_slip - 120 * lower_move - 150 * max(0.0, tipd_min - 0.003) - 20 * abs(tipd_end - tipd_closed)
+             + 60 * min(tipd_max, 0.025) + 10 * thumb_on[0] / max(1, thumb_on[1]) - 0.2 * sum(max(0, a - 30) for a in ang) - 100 * max(0.0, 0.05 - tip_reach) - 200 * pen - 0.01 * float(np.sum(p ** 2)))
     out = dict(score=score, worst=worst[0], lower_slip=lower_slip, lower_move=lower_move, tipd_closed=tipd_closed, tipd_open=tipd_open,
-               tipd_end=tipd_end, ang_upper=ang[0], ang_lower=ang[1], tip_reach=tip_reach, pen=pen, squeeze=squeeze, thumb_on_upper=thumb_on[0] / max(1, thumb_on[1]), held=worst[0] < 0.015)
+               tipd_end=tipd_end, tipd_min=tipd_min, synergy_sign_closes=float(np.sign(gaps[-1.0] - gaps[1.0])), ang_upper=ang[0], ang_lower=ang[1], tip_reach=tip_reach, pen=pen, squeeze=squeeze, thumb_on_upper=thumb_on[0] / max(1, thumb_on[1]), held=worst[0] < 0.015)
     if render is not None: out["frames"] = frames
     if return_state: out["state"] = state
     return out
@@ -227,7 +237,7 @@ def cem(iters=40, pop=84, elite=10, seed=0, procs=6, mu0=None):
             if S[idx[0]] > best[0]: best = (S[idx[0]], X[idx[0]].copy(), R[idx[0]])
             b = best[2]; log.append(dict(it=it, best=float(best[0]), mean_elite=float(S[idx].mean()), held_frac=float(np.mean([r.get("held", False) for r in R]))))
             print(f"it {it:2d} best {best[0]:7.3f} slip {b.get('worst', 0) * 1e3:5.1f}mm lower-move {b.get('lower_move', 0) * 1e3:4.1f}mm "
-                  f"tips closed/open/end {b.get('tipd_closed', 0) * 1e3:4.1f}/{b.get('tipd_open', 0) * 1e3:4.1f}/{b.get('tipd_end', 0) * 1e3:4.1f}mm "
+                  f"tips closed/min/max/end {b.get('tipd_closed', 0) * 1e3:4.1f}/{b.get('tipd_min', 0) * 1e3:4.1f}/{b.get('tipd_open', 0) * 1e3:4.1f}/{b.get('tipd_end', 0) * 1e3:4.1f}mm "
                   f"reach {b.get('tip_reach', 0) * 1e3:3.0f}mm angle up/lo {b.get('ang_upper', 0):3.0f}/{b.get('ang_lower', 0):3.0f}deg pen {b.get('pen', 0) * 1e3:.1f}mm thumb-on {b.get('thumb_on_upper', 0):.2f} pop-held {log[-1]['held_frac']:.2f}", flush=True)
     return best, log
 
