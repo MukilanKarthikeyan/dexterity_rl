@@ -165,6 +165,47 @@ def scale_exercise(rng, seconds=8.0, hands="both"):
     return sorted(notes, key=lambda n: (n[1], n[0]))
 
 
+_CORPUS = None
+CORPUS_WEIGHTS = dict(chorales=0.35, piano=0.25, folk=0.25, quartets=0.15)
+TEMPO_BY_LEVEL = [2.0, 1.7, 1.4, 1.2, 1.0]        # corpus tempo factor: level 0 plays twice as slow as the piece's own tempo
+
+
+def corpus(test=False):
+    """pieces from data/piano_corpus.json (built by piano_corpus.py): the training split, or the held-out split"""
+    global _CORPUS
+    if _CORPUS is None:
+        import json
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "piano_corpus.json")
+        _CORPUS = json.load(open(p)) if os.path.exists(p) else []
+    return [c for c in _CORPUS if c["test"] == test]
+
+
+def corpus_excerpt(rng, seconds=8.0, level=0, test=False, piece=None):
+    """a random `seconds` window of a corpus piece, starting on a note, time-shifted to 0; notes cut at the window's end"""
+    C = corpus(test)
+    if not C: return None
+    if piece is None:
+        kinds = [k for k in CORPUS_WEIGHTS if any(c["kind"] == k for c in C)]
+        w = np.array([CORPUS_WEIGHTS[k] for k in kinds]); kind = kinds[rng.choice(len(kinds), p=w / w.sum())]
+        cs = [c for c in C if c["kind"] == kind]; piece = cs[rng.integers(len(cs))]
+    spq = piece["sec_per_q"] * TEMPO_BY_LEVEL[min(level, 4)] * rng.uniform(0.9, 1.1)
+    ns = [(p, s * spq, e * spq, f) for p, s, e, f in piece["notes"]]
+    starts = sorted({n[1] for n in ns}); end = ns and max(n[2] for n in ns)
+    ok = [t for t in starts if t <= end - seconds] or starts[:1]
+    t0 = ok[rng.integers(len(ok))]
+    out = [(p, s - t0, min(e, t0 + seconds) - t0 - 0.03, f) for p, s, e, f in ns if t0 <= s < t0 + seconds - 0.1]
+    return [n for n in out if n[2] > n[1] + 0.03]
+
+
+def corpus_tests(n=4, seconds=12.0, level=2):
+    """fixed held-out excerpts for scoring (one per kind, same every time)"""
+    rng = np.random.default_rng(1234); out = {}
+    for kind in CORPUS_WEIGHTS:
+        cs = [c for c in corpus(True) if c["kind"] == kind]
+        if cs: out[f"heldout-{kind}"] = corpus_excerpt(rng, seconds, level, True, cs[rng.integers(len(cs))])
+    return dict(list(out.items())[:n])
+
+
 def roll(notes, dt, n_steps=None, lead=0.0):
     """-> goal [T, 88] bool (key should be down), finger_key [T, 10] (key index each finger should hold, -1 none), song length s"""
     end = max([n[2] for n in notes], default=0.0) + lead

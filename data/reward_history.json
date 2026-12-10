@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T12:04:37-08:00",
+ "generated": "2026-12-10T12:26:36-08:00",
  "tasks": {
   "chopsticks": {
    "title": "Chopstick teacher (PPO on simulator state)",
@@ -94,19 +94,19 @@
      ],
      "verdict": "Loophole: pinched the object sideways against the table and collected the pinch and lift terms without lifting it.",
      "status": {
-      "drop_cs": "same",
-      "drop_obj": "same",
-      "seated": "same",
-      "prior": "same",
       "crush": "same",
-      "tip_table": "same",
-      "hand": "same",
+      "drop_obj": "same",
       "touch": "same",
-      "success": "same",
-      "smooth": "same",
       "lift": "same",
+      "drop_cs": "same",
+      "smooth": "same",
+      "seated": "same",
+      "tip_table": "same",
       "pinch": "same",
-      "reach": "same"
+      "success": "same",
+      "prior": "same",
+      "reach": "same",
+      "hand": "same"
      },
      "log": {
       "iters": 596,
@@ -198,22 +198,22 @@
      ],
      "verdict": "Loophole: rolled the wrist and laid both sticks flat on the table to scoop the object.",
      "status": {
+      "normals": "added",
+      "drop_obj": "changed",
+      "touch": "changed",
+      "lift": "changed",
       "drop_cs": "same",
-      "seated": "same",
-      "prior": "same",
-      "tip_table": "changed",
       "success": "changed",
       "reach": "changed",
-      "drop_obj": "changed",
-      "shove": "added",
-      "airborne": "added",
-      "crush": "same",
       "hand": "same",
-      "touch": "changed",
+      "crush": "same",
+      "airborne": "added",
       "smooth": "same",
-      "lift": "changed",
+      "shove": "added",
+      "seated": "same",
+      "tip_table": "changed",
       "pinch": "changed",
-      "normals": "added"
+      "prior": "same"
      },
      "log": {
       "iters": 972,
@@ -325,24 +325,24 @@
      ],
      "verdict": "Pinched and carried objects at about 2 cm for the whole episode: holding low earned more than finishing at 6 cm. 0% success.",
      "status": {
+      "normals": "same",
+      "drop_obj": "same",
+      "touch": "same",
+      "lift": "same",
       "drop_cs": "same",
-      "seated": "same",
-      "prior": "same",
       "shaft_table": "added",
-      "tip_table": "changed",
       "success": "same",
       "reach": "same",
-      "pitch": "added",
-      "drop_obj": "same",
-      "shove": "same",
-      "airborne": "same",
-      "crush": "same",
       "hand": "same",
-      "touch": "same",
+      "crush": "same",
+      "airborne": "same",
       "smooth": "same",
-      "lift": "same",
+      "shove": "same",
+      "seated": "same",
+      "tip_table": "changed",
       "pinch": "same",
-      "normals": "same"
+      "pitch": "added",
+      "prior": "same"
      },
      "log": {
       "iters": 3955,
@@ -460,25 +460,25 @@
      ],
      "verdict": "Climbed to the 5 cm stage; 18% success at 6 cm, pills 52%.",
      "status": {
+      "normals": "same",
+      "drop_obj": "same",
+      "touch": "same",
+      "lift": "same",
       "drop_cs": "same",
-      "seated": "same",
-      "prior": "same",
       "shaft_table": "same",
-      "tip_table": "same",
       "success": "changed",
       "reach": "same",
-      "pitch": "same",
-      "drop_obj": "same",
-      "shove": "same",
-      "airborne": "changed",
-      "crush": "same",
       "hand": "same",
-      "touch": "same",
+      "crush": "same",
+      "airborne": "changed",
       "smooth": "same",
-      "lift": "same",
-      "pinch": "same",
+      "shove": "same",
+      "seated": "same",
+      "tip_table": "same",
       "target": "added",
-      "normals": "same"
+      "pinch": "same",
+      "pitch": "same",
+      "prior": "same"
      },
      "log": {
       "iters": 9440,
@@ -593,25 +593,25 @@
      ],
      "verdict": "36% at its best-training checkpoint (171 min), 43% at the end, but the final one dropped objects in 21% of episodes.",
      "status": {
-      "prior": "same",
+      "normals": "same",
+      "drop_obj": "same",
       "shaft_table": "same",
-      "tip_table": "same",
       "success": "same",
       "reach": "same",
-      "pitch": "same",
-      "shove": "same",
+      "hand": "same",
       "crush": "same",
+      "airborne": "same",
+      "smooth": "same",
+      "shove": "same",
       "target": "same",
-      "normals": "same",
+      "pitch": "same",
+      "touch": "same",
+      "lift": "same",
       "drop_cs": "same",
       "seated": "same",
-      "drop_obj": "same",
-      "airborne": "same",
-      "hand": "same",
-      "touch": "same",
-      "smooth": "same",
-      "lift": "same",
-      "pinch": "same"
+      "tip_table": "same",
+      "pinch": "same",
+      "prior": "same"
      },
      "log": {
       "iters": 3936,
@@ -744,26 +744,26 @@
      ],
      "verdict": "best: 42% success, 11% drops; last: 90% success, 6% drops",
      "status": {
-      "slip": "added",
-      "prior": "same",
+      "normals": "same",
+      "drop_obj": "changed",
       "shaft_table": "same",
-      "tip_table": "same",
       "success": "same",
       "reach": "same",
-      "pitch": "same",
-      "shove": "same",
+      "hand": "same",
       "crush": "same",
+      "airborne": "same",
+      "smooth": "same",
+      "shove": "same",
+      "slip": "added",
       "target": "same",
-      "normals": "same",
+      "pitch": "same",
+      "touch": "same",
+      "lift": "same",
       "drop_cs": "same",
       "seated": "same",
-      "drop_obj": "changed",
-      "airborne": "same",
-      "hand": "same",
-      "touch": "same",
-      "smooth": "same",
-      "lift": "same",
-      "pinch": "same"
+      "tip_table": "same",
+      "pinch": "same",
+      "prior": "same"
      },
      "log": {
       "iters": 3747,
@@ -874,16 +874,16 @@
      ],
      "verdict": "Launched about 99% of the time, but with a tolerance of about 10° the aim stayed at about 8° and nothing was pocketed. Stopped after 4 min.",
      "status": {
-      "pound": "same",
-      "dir": "same",
-      "timeout": "same",
       "vel": "same",
-      "hop": "same",
-      "smooth": "same",
+      "push": "same",
       "speed": "same",
       "double": "same",
+      "hop": "same",
       "find": "same",
-      "push": "same"
+      "smooth": "same",
+      "pound": "same",
+      "dir": "same",
+      "timeout": "same"
      },
      "log": {
       "iters": 163,
@@ -964,17 +964,17 @@
      ],
      "verdict": "Carrom aim reached about 2°, but p never tightened because football stayed below a 50% hit rate.",
      "status": {
-      "pound": "same",
-      "dir": "same",
-      "find": "same",
+      "push": "same",
+      "aim": "added",
       "timeout": "same",
       "vel": "changed",
-      "hop": "same",
-      "smooth": "same",
-      "aim": "added",
       "speed": "same",
       "double": "same",
-      "push": "same"
+      "hop": "same",
+      "find": "same",
+      "smooth": "same",
+      "pound": "same",
+      "dir": "same"
      },
      "log": {
       "iters": 1965,
@@ -1055,17 +1055,17 @@
      ],
      "verdict": "Carrom tolerance tightened to ×0.15 and median aim to 0.4°; football tolerance ×0.49.",
      "status": {
-      "pound": "same",
-      "dir": "same",
-      "find": "same",
+      "push": "same",
+      "aim": "changed",
       "timeout": "same",
       "vel": "changed",
-      "hop": "same",
-      "smooth": "same",
-      "aim": "changed",
       "speed": "same",
       "double": "same",
-      "push": "same"
+      "hop": "same",
+      "find": "same",
+      "smooth": "same",
+      "pound": "same",
+      "dir": "same"
      },
      "log": {
       "iters": 11351,
@@ -1151,14 +1151,14 @@
      "stopped": "after 21 min",
      "verdict": "Loophole: within 20 minutes it completed every 6-token prompt at about 105 words per minute by drumming on several keys at once; only 47% of its presses were the right key (\"the\" came out as \"rthew\").",
      "status": {
-      "correct": "same",
       "time": "same",
-      "stall": "same",
-      "finish": "same",
       "smooth": "same",
-      "wrong": "same",
+      "correct": "same",
       "held": "same",
-      "reach": "same"
+      "finish": "same",
+      "reach": "same",
+      "wrong": "same",
+      "stall": "same"
      },
      "log": {
       "iters": 776,
@@ -1227,14 +1227,14 @@
      "verdict": "Worked: from the first render on it typed the test prompts with no wrong keys, and on the held-out 2000-character typing test it reached about 110 wpm at 99% accuracy although it trained only on two-token prompts. It types with two fingers (left middle, right index); some passages stall partway.",
      "stopped": "after about 36 min, for t3",
      "status": {
-      "correct": "changed",
       "time": "same",
-      "stall": "same",
-      "finish": "same",
       "smooth": "same",
-      "wrong": "changed",
+      "correct": "changed",
       "held": "changed",
-      "reach": "same"
+      "finish": "same",
+      "reach": "same",
+      "wrong": "changed",
+      "stall": "same"
      },
      "log": {
       "iters": 1259,
@@ -1310,14 +1310,14 @@
      ],
      "verdict": "Running; at iteration 13076 it types 40 of the 40 test-prompt characters, accuracy 100%.",
      "status": {
-      "correct": "same",
       "time": "same",
-      "stall": "same",
-      "finish": "same",
       "smooth": "same",
-      "wrong": "same",
+      "correct": "same",
       "held": "same",
-      "reach": "same"
+      "finish": "same",
+      "reach": "same",
+      "wrong": "same",
+      "stall": "same"
      },
      "log": {
       "iters": 13077,
@@ -1388,9 +1388,9 @@
      ],
      "verdict": "Stopped after about 45 minutes (F1 0.02, still early) to move to the weighted piano: the user wants loudness to come from the force the hands put into the keys, learned implicitly.",
      "status": {
-      "energy": "same",
+      "keypress": "same",
       "fingering": "same",
-      "keypress": "same"
+      "energy": "same"
      },
      "log": {
       "iters": 574,
@@ -1449,10 +1449,10 @@
      ],
      "verdict": "Stopped at 4.5 h: sounded F1 plateaued at 0.15 on level-0 exercises, 0 notes sounded on the real pieces. Doing nothing already earned 235 per piece under RoboPianist's reward (0.5 per step for 'no wrong key'), and training returns were 232: the policy had learned to hover. Dynamics are postponed until notes are reliable.",
      "status": {
-      "energy": "same",
       "keypress": "same",
-      "strike": "added",
-      "fingering": "same"
+      "fingering": "same",
+      "energy": "same",
+      "strike": "added"
      },
      "log": {
       "iters": 4896,
@@ -1511,10 +1511,10 @@
      ],
      "verdict": "Learned to play from random exercises alone: mean F1 0.33 on RoboPianist's 8 pieces after 8 h (C major right hand 0.59), still improving; continued for 8 h more as piano_v3_cont. Jerky motion compared with typing.",
      "status": {
-      "strike": "removed",
-      "fingering": "changed",
-      "energy": "same",
       "keypress": "changed",
+      "fingering": "changed",
+      "strike": "removed",
+      "energy": "same",
       "note": "added"
      },
      "log": {
@@ -1574,9 +1574,9 @@
      ],
      "verdict": "Twinkle (right hand) F1 0.77 after 6 h, flat from about 2.5 h: the hands can play a piece.",
      "status": {
+      "keypress": "same",
       "fingering": "same",
       "energy": "same",
-      "keypress": "same",
       "note": "same"
      },
      "log": {
@@ -1605,8 +1605,8 @@
     },
     {
      "id": "p4",
-     "run": "piano_v4",
-     "started": "2026-12-10 12:25",
+     "run": "piano_v4c",
+     "started": "2026-12-10 12:25 (corpus from 13:20)",
      "init": "random",
      "terms": {
       "keypress": {
@@ -1640,21 +1640,22 @@
       "Practice also includes G, A and E major scales with standard fingering (C and D major stay held out for scoring)."
      ],
      "training": [
-      "Random five-finger exercises (70%) and scales (30%), levels 0-4; scored on RoboPianist's 8 pieces every 30 min."
+      "First 22 min: random five-finger exercises (70%) and scales (30%).",
+      "Then continued with real music: 30% excerpts from 2,079 auto-fingered pieces (music21 corpus: Bach chorales, piano pieces, quartet reductions, folk tunes; tempo halved at level 0), 20% scales, 50% exercises. Scored every 30 min on RoboPianist's 8 pieces and on 4 held-out corpus excerpts."
      ],
      "verdict": "Running.",
      "status": {
+      "keypress": "changed",
       "fingering": "changed",
       "smooth": "added",
       "hover": "added",
       "energy": "same",
-      "keypress": "changed",
       "note": "changed"
      },
      "log": {
-      "iters": 63,
-      "steps": 193536,
-      "minutes": 2.2
+      "iters": 48,
+      "steps": 147456,
+      "minutes": 1.8
      },
      "outcome": []
     }

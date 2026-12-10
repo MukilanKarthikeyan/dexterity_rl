@@ -50,6 +50,7 @@ def train(a):
     if a.init: ac.load_state_dict(torch.load(a.init, map_location=dev, weights_only=False)["model"])
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr); lr = a.lr; N, T = venv.n, a.horizon
     lvl = a.level; venv.set_attr(level=lvl, seconds=a.seconds)
+    if a.p_corpus: venv.set_attr(p_corpus=a.p_corpus, p_scale=a.p_scale)       # real-music excerpts in practice
     if a.piece:                                                     # one piece only (RoboPianist-style), no curriculum
         import piano_music as PM
         venv.set_attr(piece=PM.pieces()[a.piece]); a.max_level = lvl
@@ -113,5 +114,5 @@ if __name__ == "__main__":
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
     ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--kl", type=float, default=0.01); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--init", default=None); ap.add_argument("--level", type=int, default=0); ap.add_argument("--max_level", type=int, default=4)
-    ap.add_argument("--seconds", type=float, default=8.0); ap.add_argument("--piece", default=None); ap.add_argument("--adv_at", type=float, default=0.7)
+    ap.add_argument("--seconds", type=float, default=8.0); ap.add_argument("--piece", default=None); ap.add_argument("--p_corpus", type=float, default=0.0); ap.add_argument("--p_scale", type=float, default=0.3); ap.add_argument("--adv_at", type=float, default=0.7)
     train(ap.parse_args())

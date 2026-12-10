@@ -72,7 +72,7 @@ class PianoEnv:
         self.p4 = reward_v == "p4"
         # p4 (from typing): 50 Hz control; the piano roll lookahead still covers 0.4 s (10 rows, every 2nd step)
         self.dt, self.nsub, self.stride = (0.02, 10, 2) if self.p4 else (DT_CTRL, N_SUB, 1)
-        self.p_scale = 0.3 if self.p4 else 0.0
+        self.p_scale = 0.3 if self.p4 else 0.0; self.p_corpus = 0.0
         self.level = 0; self.seconds = 8.0; self.piece = None; self.on_sub = None
         self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
@@ -113,7 +113,10 @@ class PianoEnv:
         for a in range(m.nu):                     # joints start at their ready targets (wrist joints at 0)
             j = m.actuator_trnid[a, 0]; d.qpos[m.jnt_qposadr[j]] = np.clip(self.c0[a], *m.jnt_range[j]) if m.jnt_limited[j] else self.c0[a]
         d.ctrl[:] = self.c0
-        if piece is None and self.piece is None and self.p_scale and self.rng.random() < self.p_scale: piece = PM.scale_exercise(self.rng, self.seconds)
+        if piece is None and self.piece is None:
+            u = self.rng.random()
+            if u < self.p_corpus: piece = PM.corpus_excerpt(self.rng, self.seconds, self.level)        # real music (held-out split excluded)
+            elif u < self.p_corpus + self.p_scale: piece = PM.scale_exercise(self.rng, self.seconds)
         notes = piece if piece is not None else (self.piece if self.piece is not None else PM.random_exercise(self.rng, self.seconds, self.level))
         self.notes = notes
         self.G, self.F, end = PM.roll(notes, self.dt, lead=LEAD)

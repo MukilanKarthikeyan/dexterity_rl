@@ -282,15 +282,18 @@ P_TERMS.update(hover="Hover", smooth="Smoothness")
 piano[-2]["verdict"] = ("Learned to play from random exercises alone: mean F1 0.33 on RoboPianist's 8 pieces after 8 h (C major right hand "
                         "0.59), still improving; continued for 8 h more as piano_v3_cont. Jerky motion compared with typing.")
 piano[-1]["verdict"] = "Twinkle (right hand) F1 0.77 after 6 h, flat from about 2.5 h: the hands can play a piece."
-piano.append(dict(id="p4", run="piano_v4", started="2026-12-10 12:25", init="random", terms=pack(PV4),
+piano.append(dict(id="p4", run="piano_v4c", started="2026-12-10 12:25 (corpus from 13:20)", init="random", terms=pack(PV4),
                   changes=["Ported from typing: 50 Hz control (was 25), fingers ±1 rad about the ready pose instead of the whole joint range, "
                            "smoothness penalty, sharp proximity reward, clean and on-time note bonuses, per-key held penalty, press "
                            "hysteresis, start-position noise.",
                            "New: idle fingers hover just above the keys; full note bonus only with the score's finger.",
                            "Practice also includes G, A and E major scales with standard fingering (C and D major stay held out for scoring)."],
-                  training=["Random five-finger exercises (70%) and scales (30%), levels 0-4; scored on RoboPianist's 8 pieces every 30 min."],
+                  training=["First 22 min: random five-finger exercises (70%) and scales (30%).",
+                            "Then continued with real music: 30% excerpts from 2,079 auto-fingered pieces (music21 corpus: Bach chorales, "
+                            "piano pieces, quartet reductions, folk tunes; tempo halved at level 0), 20% scales, 50% exercises. Scored "
+                            "every 30 min on RoboPianist's 8 pieces and on 4 held-out corpus excerpts."],
                   verdict=None))
-P_EVAL = dict(p1="piano_v1", p2="piano_v2", p3="piano_v3", p4="piano_v4", **{"p3-twinkle": "piano_v3_twinkle"})
+P_EVAL = dict(p1="piano_v1", p2="piano_v2", p3="piano_v3", p4="piano_v4c", **{"p3-twinkle": "piano_v3_twinkle"})
 
 
 def piano_eval(run):

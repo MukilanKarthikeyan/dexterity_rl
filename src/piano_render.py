@@ -103,7 +103,8 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
     pol = load_policy(ckpt, torch.device("cpu")); ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"), weighted=ck.get("weighted", False))
     r = mujoco.Renderer(env.m, H, W); P = PM.pieces(); res = {}; sheet = []
-    for nm in (names or EVAL):
+    HO = PM.corpus_tests() if not names else {}; P.update(HO)        # held-out real-music excerpts (never trained on)
+    for nm in (names or EVAL + list(HO)):
         if nm not in P: continue
         info, fr = play(env, pol, P[nm], r, os.path.join(out, f"{nm}.webm") if video else None, nm)
         res[nm] = {k: float(v) for k, v in info.items()}
@@ -117,9 +118,11 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
         play(env, pol, P[nm], r, os.path.join(out, f"slow{slow:g}_{nm}.webm"), nm, slow=slow)
     if sheet: cv2.imwrite(os.path.join(out, "sheet.jpg"), cv2.cvtColor(np.concatenate(sheet, 0), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
     summ = dict(ckpt=ckpt, iter=ck.get("iter"), steps=ck.get("steps"), level=ck.get("level"), pieces=res,
-                mean_f1=float(np.mean([v["f1"] for v in res.values()])) if res else 0.0)
+                mean_f1=float(np.mean([v["f1"] for k, v in res.items() if k not in HO])) if res else 0.0,
+                heldout_f1=float(np.mean([res[k]["f1"] for k in HO if k in res])) if HO else None)
     json.dump(summ, open(os.path.join(out, "summary.json"), "w"), indent=1)
-    print(f"rendered iter {summ['iter']}: mean F1 {summ['mean_f1']:.3f} over {len(res)} pieces", flush=True)
+    print(f"rendered iter {summ['iter']}: mean F1 {summ['mean_f1']:.3f} on RoboPianist's pieces"
+          + (f", {summ['heldout_f1']:.3f} on held-out real music" if HO else ""), flush=True)
     return summ
 
 
