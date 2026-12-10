@@ -140,6 +140,31 @@ def random_exercise(rng, seconds=8.0, level=0, hands="both"):
     return sorted(notes, key=lambda n: (n[1], n[0]))
 
 
+TRAIN_SCALE_KEYS = {"G": 7, "A": 9, "E": 4}     # C and D major are RoboPianist's eval scales: held out, like typing's test passages
+
+
+def scale_exercise(rng, seconds=8.0, hands="both"):
+    """major scales (up and down, one octave) in G, A or E major with the standard fingering (right 123-1234 / 4321-321, left
+    54321-321 / 123-12345, the same patterns RoboPianist's C/D major eval scales use): practice for thumb-under crossings"""
+    off = int(rng.choice(list(TRAIN_SCALE_KEYS.values()))); dur = 0.5 * rng.uniform(0.8, 1.2)
+    sc = [0, 2, 4, 5, 7, 9, 11, 12]
+    rf, rb = [0, 1, 2, 0, 1, 2, 3, 4], [3, 2, 1, 0, 2, 1, 0]
+    lf, lb = [9, 8, 7, 6, 5, 7, 6, 5], [6, 7, 5, 6, 7, 8, 9]
+    both = hands == "both" and rng.random() < 0.6; right = both or rng.random() < 0.6
+    ro = 12 * int(rng.integers(5, 7)) + off; lo = 12 * int(rng.integers(3, 5)) + off
+    while ro > 84: ro -= 12
+    while lo > 60: lo -= 12
+    notes, t = [], 0.0
+    while t < seconds - 15 * dur + 1e-6 or not notes:
+        for i in range(15):
+            j = i if i < 8 else 14 - i
+            for side in (("r", "l") if both else (("r",) if right else ("l",))):
+                base, f = (ro, (rf[i] if i < 8 else rb[i - 8])) if side == "r" else (lo, (lf[i] if i < 8 else lb[i - 8]))
+                notes.append((base + sc[j], t + i * dur, t + (i + 1) * dur - 0.06, f))
+        t += 15 * dur + dur
+    return sorted(notes, key=lambda n: (n[1], n[0]))
+
+
 def roll(notes, dt, n_steps=None, lead=0.0):
     """-> goal [T, 88] bool (key should be down), finger_key [T, 10] (key index each finger should hold, -1 none), song length s"""
     end = max([n[2] for n in notes], default=0.0) + lead

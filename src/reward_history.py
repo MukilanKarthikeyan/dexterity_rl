@@ -270,7 +270,27 @@ for nm, run, tr in (("p3", "piano_v3", "Random two-hand five-finger exercises, l
                                "No reward for doing nothing; +2 per note down on time, −1 per wrong key (as typing).",
                                "Fingering looks 0.2 s ahead; ready pose 12 mm lower so a finger bend alone bottoms a key."],
                       training=[tr], verdict=None))
-P_EVAL = dict(p1="piano_v1", p2="piano_v2", p3="piano_v3", **{"p3-twinkle": "piano_v3_twinkle"})
+PV4 = dict(keypress=("mean over goal keys of tol(1 − depression; 0.05, 0.5) − 0.2 per non-goal key held down", "typing's per-key held penalty"),
+           note=("per goal note down: +3 if clean (no wrong key since the last good note) else +2, +1·max(0, 1 − |lateness|/0.1 s); ×0.4 if "
+                 "not pressed by the score's finger; −1 per wrong key going down; keys re-arm above half travel",
+                 "typing t2's clean and speed bonuses; the finger condition makes it play with all ten fingers (typing pecked with two)"),
+           fingering=("fingers due within 0.2 s: tol(tip-to-key; 1 cm, 10 cm) + 0.3·(1 − tanh(d / 2 cm))", "RoboPianist's + typing's sharper proximity"),
+           hover=("idle fingers: 0.1·(1 − tanh(max(0, height above key tops − 1 cm) / 2 cm))", "a pianist's resting hand; keeps fingers ready"),
+           smooth=("−0.01·Σ(a − a_prev)²", "typing's; it looked fluid, the piano did not"),
+           energy=PV1["energy"])
+P_TERMS.update(hover="Hover", smooth="Smoothness")
+piano[-2]["verdict"] = ("Learned to play from random exercises alone: mean F1 0.33 on RoboPianist's 8 pieces after 8 h (C major right hand "
+                        "0.59), still improving; continued for 8 h more as piano_v3_cont. Jerky motion compared with typing.")
+piano[-1]["verdict"] = "Twinkle (right hand) F1 0.77 after 6 h, flat from about 2.5 h: the hands can play a piece."
+piano.append(dict(id="p4", run="piano_v4", started="2026-12-10 12:25", init="random", terms=pack(PV4),
+                  changes=["Ported from typing: 50 Hz control (was 25), fingers ±1 rad about the ready pose instead of the whole joint range, "
+                           "smoothness penalty, sharp proximity reward, clean and on-time note bonuses, per-key held penalty, press "
+                           "hysteresis, start-position noise.",
+                           "New: idle fingers hover just above the keys; full note bonus only with the score's finger.",
+                           "Practice also includes G, A and E major scales with standard fingering (C and D major stay held out for scoring)."],
+                  training=["Random five-finger exercises (70%) and scales (30%), levels 0-4; scored on RoboPianist's 8 pieces every 30 min."],
+                  verdict=None))
+P_EVAL = dict(p1="piano_v1", p2="piano_v2", p3="piano_v3", p4="piano_v4", **{"p3-twinkle": "piano_v3_twinkle"})
 
 
 def piano_eval(run):

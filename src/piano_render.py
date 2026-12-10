@@ -44,7 +44,7 @@ def roll_strip(env, width):
     X = lambda x: int((x - x0) / (x1 - x0) * (width - 1))
     for k in range(PS.NUM_KEYS):                                      # faint key columns, black keys darker
         if not PS.KEY_BLACK[k]: cv2.line(img, (X(PS.KEY_X[k] + PS.WW / 2), 0), (X(PS.KEY_X[k] + PS.WW / 2), ROLL_H), (40, 40, 40), 1)
-    now = env.t * PE.DT_CTRL
+    now = env.t * env.dt
     for p, s, e, f in env.notes:
         s, e = s + PE.LEAD - now, e + PE.LEAD - now
         if e < 0 or s > ROLL_S: continue
@@ -66,7 +66,7 @@ def frame(env, r, title, slow=1):
     g = np.concatenate([np.concatenate(ims[:2], 1), np.concatenate(ims[2:], 1)], 0)
     head = np.full((52, g.shape[1], 3), 16, np.uint8)
     P = env.tp / max(env.tp + env.fp, 1); R = env.tp / max(env.tp + env.fn, 1); F = 2 * P * R / max(P + R, 1e-9)
-    txt = f"{title}   t {env.t * PE.DT_CTRL:5.1f}s   F1 {F:.2f} (precision {P:.2f}, recall {R:.2f})" + (f"   1/{slow:g} speed" if slow > 1 else "")
+    txt = f"{title}   t {env.t * env.dt:5.1f}s   F1 {F:.2f} (precision {P:.2f}, recall {R:.2f})" + (f"   1/{slow:g} speed" if slow > 1 else "")
     cv2.putText(head, txt, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (235, 235, 235), 1, cv2.LINE_AA)
     leg = "keys: green = right note down, blue = should be down, red = wrong key   notes: blue right hand, orange left, number = finger"
     cv2.putText(head, leg, (10, 44), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (170, 170, 170), 1, cv2.LINE_AA)
@@ -77,7 +77,7 @@ def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
     """roll out a piece; with `video`, also write <video>.wav: the sound of the keys the hands actually pressed"""
     import piano_audio as PA
     o = env.reset(piece=piece); frames = []; done = False; info = None; log = PA.make_log(env)
-    every = max(1, int(round(PE.N_SUB / slow))) if slow > 1 else 0
+    every = max(1, int(round(env.nsub / slow))) if slow > 1 else 0
     def sub(k):
         log()
         if video and every and k % every == every - 1: frames.append(frame(env, r, title, slow))
@@ -87,9 +87,9 @@ def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
         o, rew, done, info = env.step(a)
         if video and not every: frames.append(frame(env, r, title))
     env.on_sub = None; events = log.finish(); info = dict(info, played=len(events))
-    if video: PA.synth(events, env.t * PE.DT_CTRL, video.replace(".webm", ".wav"), slow=slow if every else 1.0)
+    if video: PA.synth(events, env.t * env.dt, video.replace(".webm", ".wav"), slow=slow if every else 1.0)
     if video and frames:
-        out_fps = 1 / PE.DT_CTRL if not every else 1 / (PE.DT_CTRL / PE.N_SUB * every) / slow
+        out_fps = 1 / env.dt if not every else 1 / (env.dt / env.nsub * every) / slow
         vw = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
         for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
         vw.release()
@@ -108,7 +108,7 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
         info, fr = play(env, pol, P[nm], r, os.path.join(out, f"{nm}.webm") if video else None, nm)
         res[nm] = {k: float(v) for k, v in info.items()}
         print(f"  {nm:22s} F1 {info['f1']:.3f}  precision {info['precision']:.3f}  recall {info['recall']:.3f}"
-              + (f"  sounded F1 {info['sf1']:.3f}" if 'sf1' in info else ""), flush=True)
+              + (f"  sounded F1 {info['sf1']:.3f}" if 'sf1' in info else "") + (f"  right finger {info['right_finger']:.2f}, {info['fingers_used']:.0f} fingers" if 'right_finger' in info else ""), flush=True)
         if fr:
             idx = np.linspace(0, len(fr) - 1, 4).astype(int)
             sheet.append(np.concatenate([cv2.resize(fr[j], (fr[j].shape[1] // 3, fr[j].shape[0] // 3)) for j in idx], 1))
