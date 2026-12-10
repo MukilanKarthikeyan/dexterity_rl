@@ -112,7 +112,8 @@ def glow(env, cons, hold):
 
 def projector(scn, w, h):
     """world point -> pixel for the scene's (left) camera"""
-    c = scn.camera[0]; P = np.array(c.pos); f = np.array(c.forward); u = np.array(c.up); rt = np.cross(f, u)
+    c = mujoco.mjv_averageCamera(scn.camera[0], scn.camera[1])     # camera[0] alone is the left stereo eye, ~3 cm off to the side
+    P = np.array(c.pos); f = np.array(c.forward); u = np.array(c.up); rt = np.cross(f, u)
     hh = c.frustum_top; hw = hh * w / h; n = c.frustum_near
     def pr(x):
         v = np.asarray(x) - P; z = v @ f
@@ -130,6 +131,9 @@ def draw_contacts(img, pr, cons, glow_, hh):
         rad = int(round(4 + 5 * min(fn, 1.0)))
         if fade >= 1:
             cv2.circle(img, a, rad + 1, (0, 0, 0), -1, cv2.LINE_AA); cv2.circle(img, a, rad, (255, 30, 25), -1, cv2.LINE_AA)
+            lab = f"{sd} {fg}"; (tw, th), _ = cv2.getTextSize(lab, cv2.FONT_HERSHEY_SIMPLEX, 0.4, 1)
+            cv2.rectangle(img, (a[0] + rad + 2, a[1] - th - 3), (a[0] + rad + 6 + tw, a[1] + 3), (255, 255, 255), -1)
+            cv2.putText(img, lab, (a[0] + rad + 4, a[1]), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (180, 20, 15), 1, cv2.LINE_AA)
         else: cv2.circle(img, a, rad, (255, 30, 25), 1 + int(2 * fade), cv2.LINE_AA)       # just lifted: ring that thins out
     return img
 
@@ -148,7 +152,7 @@ def contact_panel(env, r, opt, cons, hold=0.03):
         cv2.putText(img, f"{sd} {fg} {sg} -> {'space' if key == ' ' else key.upper()}  {fn:.2f} N{tag}", (8, y),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.42, col, 1, cv2.LINE_AA); y += 16
     cv2.rectangle(img, (0, 0), (img.shape[1], 38), (20, 18, 16), -1)
-    cv2.putText(img, "red: finger on key, orange arrow = force, ring = just lifted", (8, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 110, 90), 1, cv2.LINE_AA)
+    cv2.putText(img, "red: finger on key (arrow = force, ring = just lifted); orange key = pressed", (8, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 110, 90), 1, cv2.LINE_AA)
     dm = max([x[2] for x in hh], default=0) * 1000
     cv2.putText(img, f"blue: hand touching hand  {len(hh)} now, deepest {dm:.2f} mm", (8, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (90, 160, 255), 1, cv2.LINE_AA)
     return img
@@ -176,8 +180,23 @@ def iso_cam(env):
     return env._icam
 
 
+def tint_keys(env, hold):
+    """pressed keys show an orange cap in every view while registered down and for `hold` s after (travel is only 2-4 mm).
+    Textured materials ignore rgba in MuJoCo, so this swaps each key geom between its normal and its orange material."""
+    m = env.m; t = env.d.time
+    if not hasattr(env, "_kmat"):
+        nm = ["space" if c == " " else c for c in TE.TS.KEY_ORDER]
+        env._kmat = [(m.geom(f"kg_{n}").id, m.material(f"mat_{n}").id, m.material(f"mat_{n}_dn").id) for n in nm]
+        env._kdown = np.full(len(nm), -1e9)
+    env._kdown[env.down] = t
+    for k in env.typed[getattr(env, "_ntyped", 0):]: env._kdown[KEY_IDX[k]] = max(env._kdown[KEY_IDX[k]], t - 0.02)   # presses between frames
+    env._ntyped = len(env.typed)
+    for i, (g, up, dn) in enumerate(env._kmat): m.geom_matid[g] = dn if (env.down[i] or t - env._kdown[i] < hold) else up
+
+
 def frame(env, r, opt, prompt, cons, slow, hold=0.03):
     """2x2: top | front / isometric | contacts"""
+    tint_keys(env, max(hold, 0.06 if slow > 1 else 0.15))
     top, front = env.render_frame(r)
     r.update_scene(env.d, camera=iso_cam(env)); iso = np.ascontiguousarray(r.render())
     cv2.putText(iso, "isometric (orthographic)", (8, H - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (40, 40, 40), 1, cv2.LINE_AA)
@@ -193,7 +212,7 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, 
     substeps of 2 ms (1/10 speed at 50 fps = every substep). Real-time videos are 50 fps (every control step)."""
     o = env.reset(prompt=prompt); frames = []; done = False; info = None; by = []
     opt = mujoco.MjvOption(); opt.flags[mujoco.mjtVisFlag.mjVIS_TRANSPARENT] = 1
-    max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None; env.__dict__.pop('_glow', None)
+    max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None; env.__dict__.pop('_glow', None); env._ntyped = 0; env.__dict__.pop('_kdown', None); env.__dict__.pop('_kmat', None)
     for t in range(max_steps):
         with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32, device=dev)[None])[0].clamp(-1, 1).cpu().numpy()
         every = max(1, int(round(500 / (slow * fps)))) if (video_path and slow > 1) else 0

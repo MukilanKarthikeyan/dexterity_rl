@@ -109,9 +109,9 @@ def add_keyboard(spec, letters=False):
     if letters:        # printed legends (render only): data/key_textures/<key>.png, made by make_key_textures()
         make_key_textures()
         for c in KEY_ORDER:
-            n = "space" if c == " " else c
-            spec.add_texture(name=f"tex_{n}", type=mujoco.mjtTexture.mjTEXTURE_2D, file=os.path.join(ROOT, f"data/key_textures/{n}.png"))
-            mt = spec.add_material(name=f"mat_{n}"); mt.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = f"tex_{n}"; mt.rgba = [1, 1, 1, 1]
+            for n in ("space" if c == " " else c, ("space" if c == " " else c) + "_dn"):
+                spec.add_texture(name=f"tex_{n}", type=mujoco.mjtTexture.mjTEXTURE_2D, file=os.path.join(ROOT, f"data/key_textures/{n}.png"))
+                mt = spec.add_material(name=f"mat_{n}"); mt.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = f"tex_{n}"; mt.rgba = [1, 1, 1, 1]
     x0, x1 = -0.6 * PITCH, 10.6 * PITCH; y0, y1 = SPACE_Y - 0.7 * PITCH, 1.7 * PITCH
     wb.add_geom(name="kb_base", type=mujoco.mjtGeom.mjGEOM_BOX, size=[(x1 - x0) / 2, (y1 - y0) / 2, 0.006],
                 pos=[(x0 + x1) / 2, (y0 + y1) / 2, KB_Z - TRAVEL - 0.008], rgba=[0.16, 0.16, 0.18, 1])
@@ -131,9 +131,11 @@ def make_key_textures():
     import cv2
     d = os.path.join(ROOT, "data/key_textures"); os.makedirs(d, exist_ok=True)
     for c in KEY_ORDER:
-        n = "space" if c == " " else c; p = os.path.join(d, f"{n}.png")
+      for dn in (False, True):                        # normal cap, and an orange "pressed" cap for renders
+        n = ("space" if c == " " else c) + ("_dn" if dn else ""); p = os.path.join(d, f"{n}.png")
         if os.path.exists(p): continue
         W = 512 if c == " " else 128; im = np.full((128, W, 3), 236, np.uint8)
+        if dn: im[:] = (40, 140, 255)                 # BGR orange
         if c != " ":
             t = c.upper(); (w, h), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, 2.6, 6)
             cv2.putText(im, t, ((W - w) // 2, (128 + h) // 2), cv2.FONT_HERSHEY_SIMPLEX, 2.6, (30, 30, 34), 6, cv2.LINE_AA)

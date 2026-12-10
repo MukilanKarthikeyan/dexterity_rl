@@ -273,6 +273,72 @@
    "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min"
   },
   {
+   "task": "chopsticks",
+   "tag": "teacher-v6-best",
+   "file": "checkpoints/chopsticks/teacher-v6-best.pt",
+   "source": "runs/teacher_v6/teacher_best.pt",
+   "sha256": "c6f101cbc249ccadb3747b002929bd866aef8164cb18080a1cc5fc84c2d7eaa7",
+   "bytes": 1921833,
+   "registered": "2026-12-09T18:20:09-08:00",
+   "steps": 863616,
+   "iter": 172,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v6_best/eval.json",
+    "episodes": 100,
+    "success": 0.42,
+    "drop_chopstick": 0.01,
+    "drop_object": 0.11,
+    "per_object": {
+     "cylinder": 0.24,
+     "cube": 0.44,
+     "sphere": 0.36,
+     "pill": 0.64
+    }
+   },
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (best checkpoint)"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v6-last",
+   "file": "checkpoints/chopsticks/teacher-v6-last.pt",
+   "source": "runs/teacher_v6/teacher_last.pt",
+   "sha256": "c0e89f19d8a6055ccf3e3f70cce8851a4b20df0abdb051a52f23c10034aa722a",
+   "bytes": 1921833,
+   "registered": "2026-12-09T18:20:48-08:00",
+   "steps": 18705024,
+   "iter": 3746,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v6_last/eval.json",
+    "episodes": 100,
+    "success": 0.9,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.06,
+    "per_object": {
+     "cylinder": 0.96,
+     "cube": 1.0,
+     "sphere": 0.96,
+     "pill": 0.68
+    }
+   },
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (last checkpoint)"
+  },
+  {
    "task": "flicking",
    "tag": "flick-v0-4min",
    "file": "checkpoints/flicking/flick-v0-4min.pt",
