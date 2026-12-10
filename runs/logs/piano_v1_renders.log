@@ -23,3 +23,18 @@ cone: parent has 0 (default), child has 1, keeping parent value
 OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
   c-major-scale-right    F1 0.000  precision 0.000  recall 0.000
 OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.000  precision 0.000  recall 0.000
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 200: mean F1 0.000 over 8 pieces
