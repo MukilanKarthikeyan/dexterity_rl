@@ -403,6 +403,24 @@
    "params": 629225,
    "eval": null,
    "notes": "reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2."
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t2",
+   "file": "checkpoints/typing/typing-t2.pt",
+   "source": "runs/typing_v2/typing_last.pt",
+   "sha256": "9f3125261f40f66913c76e5bd9422a2b5c4e15c0b67b637d98f88347c7202a72",
+   "bytes": 2526351,
+   "registered": "2026-12-09T16:50:37-08:00",
+   "steps": 3867648,
+   "iter": 1258,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t2 (accuracy-weighted), continued from typing-t1-mash"
   }
  ]
 }

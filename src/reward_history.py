@@ -198,7 +198,18 @@ typing.append(dict(id="t2", run="typing_v2", started="2026-12-09 16:17", init="t
     verdict=None))
 typing[0]["verdict"] = ("Loophole: within 20 minutes it completed every 6-token prompt at about 105 words per minute by drumming on "
                         "several keys at once; only 47% of its presses were the right key (\"the\" came out as \"rthew\").")
-T_EVAL = dict(t1="typing_v1", t2="typing_v2")
+typing[1]["verdict"] = ("Worked: from the first render on it typed the test prompts with no wrong keys, and on the held-out 2000-character "
+                        "typing test it reached about 110 wpm at 99% accuracy although it trained only on two-token prompts. It types with "
+                        "two fingers (left middle, right index); some passages stall partway.")
+typing[1]["stopped"] = "after about 36 min, for t3"
+typing.append(dict(id="t3", run="typing_v3", started="2026-12-09 16:55", init="t2 at 36 min", terms=pack(TV2),
+    changes=["Reward unchanged from t2."],
+    training=["Prompts: half are runs of 4–40 consecutive words from 25 typing-test passages (about 4,400 characters); the rest random "
+              "common words and random 2–5 letter strings (20%).",
+              "Prompt length advances above 60% completion and 85% accuracy (was 90%).",
+              "Every render also takes the held-out 2000-character typing test (12 passages not used in training)."],
+    verdict=None))
+T_EVAL = dict(t1="typing_v1", t2="typing_v2", t3="typing_v3")
 
 
 def typing_eval(run):
@@ -209,7 +220,8 @@ def typing_eval(run):
     if not p: return None
     e = json.load(open(p))
     return dict(eval=os.path.relpath(os.path.dirname(p), R("runs")), iter=e.get("iter"), tokens=e.get("tokens"), complete=e["complete"],
-                accuracy=e["accuracy"], correct_chars=e["correct_chars"], total_chars=e["total_chars"])
+                accuracy=e["accuracy"], correct_chars=e["correct_chars"], total_chars=e["total_chars"], test2000=(
+                    {k: e["test2000"][k] for k in ("chars", "correct", "wpm", "accuracy", "passages_completed", "passages")} if e.get("test2000") else None))
 
 
 def status(prev, cur):

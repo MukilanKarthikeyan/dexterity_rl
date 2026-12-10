@@ -59,6 +59,10 @@ weight suddenly discover candidate top production treat trip evening affect insi
 rather far deep front edge individual specific writer trouble necessary throughout challenge fear shoulder institution middle sea dream bar
 beautiful property instead improve stuff""".split()
 WORDS = sorted({w for w in WORDS if w.isalpha() and 2 <= len(w) <= 7})
+# typing-test passages (lowercase letters and spaces only): train set for prompts, a separate held-out set for the 2000-character test
+_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+PASSAGES = [l.split() for l in open(os.path.join(_D, "typing_corpus_train.txt")).read().splitlines() if l.strip()]
+TEST_TEXT = " ".join(open(os.path.join(_D, "typing_corpus_test.txt")).read().split())
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 REWARD_VERSIONS = {
@@ -84,11 +88,12 @@ REWARD_VERSIONS = {
 
 class TypingEnv:
     def __init__(self, seed=0, render=False, reward_v="t1"):
-        self.rng = np.random.default_rng(seed)
+        self.rng = np.random.default_rng(seed); self.on_sub = None; self.on_press = None
         self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.reward_v = reward_v
         self.n_tokens = 1                      # curriculum: tokens per prompt, raised by the trainer
         self.p_letters = 0.3                   # share of tokens that are random letter strings instead of words
+        self.p_passage = 0.0                   # share of prompts that are a run of words from a typing-test passage
         self.sides = "lr"
         self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
         self.wrist_a = {s: [m.actuator(f"a_{s}_{j}").id for j in ("wx", "wy", "wz", "wr1", "wr2", "wr3")] for s in "lr"}
@@ -122,6 +127,10 @@ class TypingEnv:
 
     # ---------- prompts ----------
     def make_prompt(self):
+        if self.p_passage and self.rng.random() < self.p_passage:       # consecutive words from a passage, wrapping into the next
+            P = PASSAGES[self.rng.integers(len(PASSAGES))]; w = [x for q in PASSAGES for x in q]
+            i = sum(len(q) for q in PASSAGES[:PASSAGES.index(P)]) + self.rng.integers(len(P))
+            return " ".join((w * 2)[i:i + self.n_tokens])
         toks = []
         for _ in range(self.n_tokens):
             if self.rng.random() < self.p_letters: toks.append("".join(self.rng.choice(list(LETTERS), self.rng.integers(2, 6))))
@@ -152,11 +161,14 @@ class TypingEnv:
         tgt = self.c0.copy(); tgt[self.act_ids] = self.c0[self.act_ids] + self.sc[self.act_ids] * a
         d.ctrl[:] = np.clip(tgt, self.lo, self.hi)
         presses = []
-        for _ in range(N_SUB):
+        for k in range(N_SUB):
             mujoco.mj_step(self.m, d)
+            if self.on_sub: self.on_sub(k)          # renderer hook (slow-motion video)
             q = self.depress()
             new = (~self.down) & (q > TS.PRESS_AT)
-            for i in np.flatnonzero(new): presses.append(TS.KEY_ORDER[i])
+            for i in np.flatnonzero(new):
+                presses.append(TS.KEY_ORDER[i])
+                if self.on_press: self.on_press(TS.KEY_ORDER[i])      # renderer hook: which finger is on the key right now
             self.down = (self.down | new) & ~(q < TS.RELEASE_AT)
         self.t += 1
         unstable = not np.isfinite(d.qpos).all()
