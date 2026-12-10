@@ -34,14 +34,20 @@ REWARD_VERSIONS = {
         terms=[("Key press", "0.5·mean over goal keys of tol(1 − depression, 0.05, 0.5) + 0.5·(1 if no non-goal key is on)", "RoboPianist"),
                ("Fingering", "mean over assigned fingers of tol(fingertip-to-key distance, 1 cm, 10 cm)", "RoboPianist"),
                ("Energy", "−0.005·Σ|actuator force × joint speed|", "RoboPianist")]),
+    "p2": dict(
+        summary="On the weighted piano: RoboPianist's terms plus a strike term. A note only sounds if the key is pressed hard and fast "
+                "enough for its hammer to reach the string, so the policy has to learn how much force to use.",
+        terms=[("Key press", "as p1", "RoboPianist"), ("Fingering", "as p1", "RoboPianist"), ("Energy", "as p1", "RoboPianist"),
+               ("Strike", "+1 for each goal note whose hammer hits its string (once per note), −0.5 for each hammer strike on a key "
+                          "that should be silent", "ours")]),
 }
 
 
 class PianoEnv:
-    def __init__(self, seed=0, render=False, reward_v="p1"):
-        self.rng = np.random.default_rng(seed); self.reward_v = reward_v
+    def __init__(self, seed=0, render=False, reward_v="p1", weighted=False):
+        self.rng = np.random.default_rng(seed); self.reward_v = reward_v; self.weighted = weighted
         self.level = 0; self.seconds = 8.0; self.piece = None; self.on_sub = None
-        self.m = PS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+        self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
         self.wrist_a = {s: [m.actuator(f"a_{s}_{j}").id for j in ("wx", "wy", "wz", "wr1", "wr2", "wr3")] for s in "lr"}
         self.act_ids = np.array(self.fing_a["l"] + self.wrist_a["l"] + self.fing_a["r"] + self.wrist_a["r"]); self.act_dim = len(self.act_ids)
@@ -62,6 +68,10 @@ class PianoEnv:
         self.hq = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.hv = np.array([m.jnt_dofadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.hand_act = self.act_ids
+        if weighted:
+            self.ham_q = np.array([m.joint(f"hj_{k}").qposadr[0] for k in range(PS.NUM_KEYS)])
+            self.ham_v = np.array([m.joint(f"hj_{k}").dofadr[0] for k in range(PS.NUM_KEYS)])
+            self.ham_top = np.array([m.jnt_range[m.joint(f"hj_{k}").id][1] for k in range(PS.NUM_KEYS)])
         self.reset(); self.obs_dim = len(self.obs())
 
     # ---------- music ----------
@@ -84,6 +94,8 @@ class PianoEnv:
                 d.qpos[m.joint(f"{s}_wx").qposadr[0]] = x; d.ctrl[self.wrist_a[s][0]] = x
         mujoco.mj_forward(m, d)
         self.t = 0; self.prev_a = np.zeros(self.act_dim); self.xcmd = np.array([d.ctrl[self.wrist_a["l"][0]], d.ctrl[self.wrist_a["r"][0]]])
+        self.struck = np.zeros(PS.NUM_KEYS, bool); self.strike_v = np.zeros(PS.NUM_KEYS); self.armed = np.ones(PS.NUM_KEYS, bool)
+        self.ham_pv = np.zeros(PS.NUM_KEYS); self.credited = np.zeros(PS.NUM_KEYS, bool); self.stp = self.sfp = self.son = 0
         self.tp = self.fp = self.fn = 0; self.ep = dict(ret=0.0, energy=0.0); self.on = np.zeros(PS.NUM_KEYS, bool)
         return self.obs()
 
@@ -97,10 +109,12 @@ class PianoEnv:
         self.xcmd = np.clip(self.xcmd + X_RATE * DT_CTRL * a[self.x_act], -PS.WRIST_RANGE[0], PS.WRIST_RANGE[0])
         tgt[[self.wrist_a["l"][0], self.wrist_a["r"][0]]] = self.xcmd
         d.ctrl[:] = tgt
+        self.struck[:] = False
         for k in range(N_SUB):
             mujoco.mj_step(m, d)
+            if self.weighted: self.hammers()
             if self.on_sub: self.on_sub(k)
-        q = d.qpos[self.key_q]; self.on = np.abs(q - self.key_max) <= PS.ON_THRESHOLD
+        q = d.qpos[self.key_q]; self.on = q >= self.key_max - PS.ON_THRESHOLD     # at or past the bottom (the stop is soft: hard presses overshoot)
         unstable = not np.isfinite(d.qpos).all()
         r = self.reward(a)
         self.t += 1; done = self.t >= self.T or unstable
@@ -111,7 +125,25 @@ class PianoEnv:
             P = self.tp / max(self.tp + self.fp, 1); R = self.tp / max(self.tp + self.fn, 1)
             info = dict(ret=self.ep["ret"], precision=P, recall=R, f1=2 * P * R / max(P + R, 1e-9), level=self.level, notes=len(self.notes),
                         energy=self.ep["energy"] / self.t, unstable=float(unstable))
+            if self.weighted:                                   # sounded notes: struck hard enough to hit the string
+                sP = self.stp / max(self.stp + self.sfp, 1); sR = self.stp / max(self.son, 1)
+                info.update(sf1=2 * sP * sR / max(sP + sR, 1e-9), sprecision=sP, srecall=sR)
         return self.obs(safe=unstable), r, done, info
+
+    def hammers(self):
+        """per physics step: which hammers hit their string (top of the slide while moving up), and how fast"""
+        hq = self.d.qpos[self.ham_q]; hit = self.armed & (hq >= self.ham_top - 0.0003) & (self.ham_pv > 0)
+        if hit.any(): self.struck |= hit; self.strike_v[hit] = self.ham_pv[hit]; self.armed &= ~hit
+        self.armed |= hq < self.ham_top - 0.003; self.ham_pv = self.d.qvel[self.ham_v].copy()
+
+    def strikes(self, g):
+        """note-level score of the sound: a goal note is sounded once its hammer strikes while the key should be down"""
+        onset = g & ~(self.G[self.t - 1] if self.t > 0 else np.zeros_like(g))
+        gw = g | (self.G[self.t + 1] if self.t + 1 < self.T else False)         # one step (40 ms) early still counts
+        self.credited &= gw; self.son += int(onset.sum())
+        good = self.struck & gw & ~self.credited; bad = self.struck & ~gw
+        self.credited |= good; self.stp += int(good.sum()); self.sfp += int(bad.sum())
+        return float(good.sum()), float(bad.sum())
 
     def reward(self, a):
         d, m = self.d, self.m; g = self.G[self.t]; on = self.on
@@ -126,7 +158,11 @@ class PianoEnv:
         jd = m.actuator_trnid[self.act_ids, 0]
         power = np.abs(d.actuator_force[self.act_ids] * d.qvel[m.jnt_dofadr[jd]])
         en = 0.005 * float(np.sum(power)); self.ep["energy"] += en
-        return kp + fing - en
+        r = kp + fing - en
+        if self.weighted:
+            good, bad = self.strikes(g)
+            if self.reward_v == "p2": r += 1.0 * good - 0.5 * bad
+        return r
 
     # ---------- observations ----------
     def obs(self, safe=False):

@@ -76,7 +76,7 @@ def frame(env, r, title, slow=1):
 def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
     """roll out a piece; with `video`, also write <video>.wav: the sound of the keys the hands actually pressed"""
     import piano_audio as PA
-    o = env.reset(piece=piece); frames = []; done = False; info = None; log = PA.KeyLog(env)
+    o = env.reset(piece=piece); frames = []; done = False; info = None; log = PA.make_log(env)
     every = max(1, int(round(PE.N_SUB / slow))) if slow > 1 else 0
     def sub(k):
         log()
@@ -93,6 +93,7 @@ def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
         vw = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
         for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
         vw.release()
+        PA.mux(video, video.replace(".webm", ".wav"))          # one file with picture and sound (the .wav stays alongside)
     return info, frames
 
 
@@ -100,13 +101,14 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
     os.makedirs(out, exist_ok=True)
     from flick_games import load_policy
     pol = load_policy(ckpt, torch.device("cpu")); ck = torch.load(ckpt, map_location="cpu", weights_only=False)
-    env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"))
+    env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"), weighted=ck.get("weighted", False))
     r = mujoco.Renderer(env.m, H, W); P = PM.pieces(); res = {}; sheet = []
     for nm in (names or EVAL):
         if nm not in P: continue
         info, fr = play(env, pol, P[nm], r, os.path.join(out, f"{nm}.webm") if video else None, nm)
         res[nm] = {k: float(v) for k, v in info.items()}
-        print(f"  {nm:22s} F1 {info['f1']:.3f}  precision {info['precision']:.3f}  recall {info['recall']:.3f}", flush=True)
+        print(f"  {nm:22s} F1 {info['f1']:.3f}  precision {info['precision']:.3f}  recall {info['recall']:.3f}"
+              + (f"  sounded F1 {info['sf1']:.3f}" if 'sf1' in info else ""), flush=True)
         if fr:
             idx = np.linspace(0, len(fr) - 1, 4).astype(int)
             sheet.append(np.concatenate([cv2.resize(fr[j], (fr[j].shape[1] // 3, fr[j].shape[0] // 3)) for j in idx], 1))

@@ -5,35 +5,66 @@ KeyLog records, every 2 ms physics substep, when each key reaches "on" (within 0
 when it comes back up, plus the key's angular speed at the moment it went down, which sets the loudness (a faster strike is
 louder, as on a real piano). synth() turns the events into a 44.1 kHz WAV.
 """
-import wave, numpy as np
+import os, wave, numpy as np
 import piano_scene as PS
 
 SR = 44100
 
 
-class KeyLog:
+class KeyLogKeys:
+    """for the unweighted piano (no hammers): a note starts when a key reaches RoboPianist's bottom zone, ends once it rises
+    above half travel; loudness from the key's fastest speed on the way down"""
     def __init__(self, env):
-        self.env = env; self.on = np.zeros(PS.NUM_KEYS, bool); self.start = {}; self.events = []     # (key, t_on, t_off, speed)
-        self.vq = np.array([env.m.joint(f"kj_{k}").dofadr[0] for k in range(PS.NUM_KEYS)]); self.peak = {}
+        self.env = env; self.on = np.zeros(PS.NUM_KEYS, bool); self.start = {}; self.events = []; self.peak = {}
+        self.vq = np.array([env.m.joint(f"kj_{k}").dofadr[0] for k in range(PS.NUM_KEYS)])
 
     def __call__(self, *_):
-        d = self.env.d; q = d.qpos[self.env.key_q]; t = d.time
-        # sounding: starts when a key reaches the bottom zone (RoboPianist's "on"), ends only once it rises back above half its
-        # travel (a piano's damper/repetition point), so a key bouncing off its bottom stop is one note, not two
-        on = (np.abs(q - self.env.key_max) <= PS.ON_THRESHOLD) | (self.on & (q > 0.5 * self.env.key_max))
-        for k in np.flatnonzero(on & ~self.on): self.start[k] = (t, float(np.max([abs(d.qvel[self.vq[k]]), self.peak.get(k, 0.0)])))
+        d = self.env.d; q = d.qpos[self.env.key_q]; t = d.time; km = self.env.key_max
+        on = (q >= km - PS.ON_THRESHOLD) | (self.on & (q > 0.5 * km))
+        for k in np.flatnonzero(on & ~self.on): self.start[k] = (t, self.peak.get(k, 0.0) / 4.0)    # ~4 rad/s = loudest
         for k in np.flatnonzero(~on & self.on):
             t0, v = self.start.pop(k); self.events.append((int(k), t0, t, v))
-        self.on = on
-        # remember each key's fastest downward speed on its way down (the speed at the bottom is ~0: it hits the stop)
-        v = d.qvel[self.vq]; down = (q > 0.2 * self.env.key_max) & ~on
-        for k in np.flatnonzero(down): self.peak[k] = max(self.peak.get(k, 0.0), abs(v[k]))
-        for k in np.flatnonzero(q < 0.1 * self.env.key_max): self.peak.pop(k, None)
+        self.on = on; v = np.abs(d.qvel[self.vq])
+        for k in np.flatnonzero((q > 0.2 * km) & ~on): self.peak[k] = max(self.peak.get(k, 0.0), v[k])
+        for k in np.flatnonzero(q < 0.1 * km): self.peak.pop(k, None)
 
     def finish(self):
         t = self.env.d.time
         for k, (t0, v) in list(self.start.items()): self.events.append((int(k), t0, t, v))
         self.start = {}
+        return sorted(self.events, key=lambda e: e[1])
+
+
+def make_log(env):
+    return KeyLog(env) if getattr(env, "weighted", False) else KeyLogKeys(env)
+
+
+class KeyLog:
+    """note events from the hammer action: a note starts when a key's hammer hits its string (the top of its slide), as loud
+    as the hammer was fast, and stops when the key comes back above half its travel (the damper). A key pressed too gently for
+    its hammer to reach the string makes no sound, as on a real piano."""
+    def __init__(self, env):
+        m = env.m; self.env = env; self.events = []; self.sounding = {}                  # key -> (t_on, hammer speed)
+        self.hq = np.array([m.joint(f"hj_{k}").qposadr[0] for k in range(PS.NUM_KEYS)])
+        self.hv = np.array([m.joint(f"hj_{k}").dofadr[0] for k in range(PS.NUM_KEYS)])
+        self.top = np.array([m.jnt_range[m.joint(f"hj_{k}").id][1] for k in range(PS.NUM_KEYS)])
+        self.prev_v = np.zeros(PS.NUM_KEYS); self.armed = np.ones(PS.NUM_KEYS, bool)
+
+    def __call__(self, *_):
+        d = self.env.d; t = d.time; hq = d.qpos[self.hq]; hv = d.qvel[self.hv]; kq = d.qpos[self.env.key_q]
+        hit = self.armed & (hq >= self.top - 0.0003) & (self.prev_v > 0)
+        for k in np.flatnonzero(hit):
+            if k in self.sounding: t0, v = self.sounding.pop(k); self.events.append((int(k), t0, t, v))      # re-strike
+            self.sounding[k] = (t, float(self.prev_v[k])); self.armed[k] = False
+        self.armed |= hq < self.top - 0.003                                             # hammer has fallen back: can strike again
+        for k in [k for k in self.sounding if kq[k] < 0.5 * self.env.key_max[k]]:       # damper back on the string
+            t0, v = self.sounding.pop(k); self.events.append((int(k), t0, t, v))
+        self.prev_v = hv.copy()
+
+    def finish(self):
+        t = self.env.d.time
+        for k, (t0, v) in list(self.sounding.items()): self.events.append((int(k), t0, t, v))
+        self.sounding = {}
         return sorted(self.events, key=lambda e: e[1])
 
 
@@ -52,11 +83,11 @@ def note_wave(midi, dur, amp, sr=SR):
     return amp * y * env
 
 
-def synth(events, seconds, path, slow=1.0, vmax=4.0):
-    """events (key, t_on, t_off, speed rad/s) -> WAV at `path`; slow > 1 stretches time (same pitch) for slow-motion clips"""
+def synth(events, seconds, path, slow=1.0, vmax=1.0):
+    """events (key, t_on, t_off, hammer speed m/s; ~1 m/s = fortissimo here) -> WAV at `path`; slow > 1 stretches time (same pitch) for slow-motion clips"""
     n = int((seconds * slow + 0.5) * SR); out = np.zeros(n)
     for k, t0, t1, v in events:
-        amp = 0.12 + 0.88 * min(1.0, v / vmax) ** 0.7                     # strike speed -> loudness
+        amp = 0.05 + 0.95 * min(1.0, v / vmax) ** 1.3                     # hammer speed -> loudness
         w = note_wave(PS.LOWEST_MIDI + k, max(0.03, (t1 - t0)) * slow, 0.25 * amp)
         i = int(t0 * slow * SR); j = min(n, i + len(w))
         if i < n: out[i:j] += w[:j - i]
@@ -65,3 +96,18 @@ def synth(events, seconds, path, slow=1.0, vmax=4.0):
     with wave.open(path, "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((out * 32767).astype(np.int16).tobytes())
     return path
+
+
+FFMPEG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "third_party_dl", "ffmpeg", "ffmpeg")
+
+
+def mux(video, wav, crf=34):
+    """replace `video` with a VP9 + Opus WebM carrying the sound; keeps the silent original if ffmpeg is missing or fails"""
+    import subprocess
+    if not (os.path.exists(FFMPEG) and os.path.exists(video) and os.path.exists(wav)): return False
+    tmp = video[:-5] + ".av.webm"
+    r = subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "libvpx-vp9", "-crf", str(crf), "-b:v", "0", "-row-mt", "1", "-deadline", "realtime", "-cpu-used", "8",
+                        "-c:a", "libopus", "-b:a", "96k", "-shortest", tmp], capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(tmp): print("mux failed:", r.stderr[-300:], flush=True); return False
+    os.replace(tmp, video); return True

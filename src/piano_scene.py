@@ -71,10 +71,27 @@ WRIST_RANGE = (0.30, 0.08, 0.06)
 FINGERS = ["thumb", "index", "middle", "ring", "pinky"]            # RoboPianist fingering: 0-4 right thumb..pinky, 5-9 left
 
 
-def add_piano(spec):
+# ---- weighted key action (ours, not RoboPianist's): a hidden tail behind each key's pivot lifts a hammer ----
+# The hammer is a weighted block on a vertical slide resting on the tail; its weight holds the key up (like a piano's action).
+# Pressing the key lifts the hammer; the key bottoms out LET_OFF short of the string, and the hammer flies the rest on its
+# own momentum and strikes (the top of its slide). Hammer speed at the strike = loudness; a slow press does not reach the
+# string at all. The force a finger puts into the key, against the hammer's inertia, sets how loud the note is.
+TAIL = 0.15                    # hidden key tail behind the pivot
+HAM_R = TAIL - 0.008           # hammer rests this far behind the pivot
+HAM_MASS = {False: 0.040, True: 0.030}
+LET_OFF = 0.002                # hammer free flight to the string after the key bottoms out
+HAM_H = 0.005                  # hammer half height
+
+
+def strike_height(black):
+    """hammer rise (m) at which it hits the string: tail rise at full key travel + let-off"""
+    return HAM_R * np.sin(B_MAX if black else W_MAX) + LET_OFF
+
+
+def add_piano(spec, weighted=False):
     wb = spec.worldbody
-    wb.add_geom(name="piano_base", type=mujoco.mjtGeom.mjGEOM_BOX, size=[PIANO_LEN / 2 + 0.01, 0.05, 0.02],
-                pos=[0, WL + 0.05 + 0.002, 0.02], rgba=[0.15, 0.15, 0.15, 1], contype=4, conaffinity=1)
+    wb.add_geom(name="piano_base", type=mujoco.mjtGeom.mjGEOM_BOX, size=[PIANO_LEN / 2 + 0.01, (TAIL + 0.012) / 2, 0.02],
+                pos=[0, WL + 0.002 + (TAIL + 0.012) / 2, 0.02], rgba=[0.15, 0.15, 0.15, 1], contype=4, conaffinity=1)
     wb.add_geom(name="piano_bed", type=mujoco.mjtGeom.mjGEOM_BOX, size=[PIANO_LEN / 2 + 0.01, WL / 2, 0.004],
                 pos=[0, WL / 2, -0.014], rgba=[0.1, 0.1, 0.1, 1], contype=0, conaffinity=0)
     for k in range(NUM_KEYS):
@@ -83,15 +100,28 @@ def add_piano(spec):
         yc = WL - BL / 2 if b else WL / 2                              # both key types are hinged on the same back line
         kb = wb.add_body(name=f"key_{k}", pos=[KEY_X[k], yc, zc])
         kb.add_joint(name=f"kj_{k}", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[1, 0, 0], pos=[0, L / 2, 0],
-                     range=[0, B_MAX if b else W_MAX], stiffness=KEY_STIFF, springref=KEY_SPRINGREF, damping=KEY_DAMP, armature=KEY_ARM)
+                     range=[0, B_MAX if b else W_MAX], stiffness=KEY_STIFF, springref=KEY_SPRINGREF, damping=KEY_DAMP, armature=KEY_ARM,
+                     solref_limit=[0.004, 1])                                   # firmer key bed than MuJoCo's default
         kb.add_geom(name=f"kg_{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[Wd / 2, L / 2, H / 2], mass=B_MASS if b else W_MASS,
                     rgba=[0.08, 0.08, 0.09, 1] if b else [0.92, 0.92, 0.9, 1], contype=2, conaffinity=1,
                     friction=[0.6, 0.005, 0.0001], condim=3, solref=[0.004, 1])
         t = key_target(k)
         kb.add_site(name=f"ks_{k}", pos=(t - np.array([KEY_X[k], yc, zc])).tolist(), size=[0.002, 0, 0], rgba=[0, 0, 0, 0])
+        if not weighted: continue
+        # hidden tail (contacts only its own hammer: contype/conaffinity 8, nothing else uses bit 8) and the hammer on it
+        kb.add_geom(name=f"kt_{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.004, TAIL / 2, 0.003], pos=[0, L / 2 + TAIL / 2, 0],
+                    mass=0.002, contype=8, conaffinity=8, condim=1, rgba=[0.3, 0.3, 0.3, 1], group=3)
+        hb = wb.add_body(name=f"hammer_{k}", pos=[KEY_X[k], WL + HAM_R, zc + 0.003 + HAM_H])
+        hb.add_joint(name=f"hj_{k}", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], range=[-0.003, strike_height(b)], damping=0.002,
+                     armature=0.0005, solref_limit=[0.002, 0.3])                  # stiff, slightly bouncy "string"
+        hb.add_geom(name=f"hg_{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.004, 0.006, HAM_H], mass=HAM_MASS[bool(b)],
+                    contype=0, conaffinity=0, rgba=[0.55, 0.4, 0.3, 1], group=3)
+        # contact: one frictionless sphere on the tail (box-on-box would be 4 contacts x 4 friction rows per key)
+        hb.add_geom(name=f"hc_{k}", type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[HAM_H, 0, 0], pos=[0, 0, 0], mass=0.0001,
+                    contype=8, conaffinity=8, condim=1, rgba=[0.55, 0.4, 0.3, 1], group=3, solref=[0.002, 1])
 
 
-def build(timestep=0.002, cams=True):
+def build(timestep=0.002, cams=True, weighted=False):
     spec = mujoco.MjSpec()
     spec.compiler.degree = False
     spec.option.timestep = timestep
@@ -103,7 +133,7 @@ def build(timestep=0.002, cams=True):
     wb.add_light(pos=[0, 0.6, 0.8], dir=[0, -0.4, -1], diffuse=[0.35, 0.35, 0.35], castshadow=False)
     wb.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[1.2, 1.0, 0.01], pos=[0, 0, -0.02], rgba=[0.5, 0.4, 0.32, 1],
                 contype=0, conaffinity=0)
-    add_piano(spec)
+    add_piano(spec, weighted)
     for s in "lr": TS.add_wrist(spec, s, home=HOME[s], ranges=WRIST_RANGE)
     if cams:
         c = np.array([0.0, 0.06, WH])

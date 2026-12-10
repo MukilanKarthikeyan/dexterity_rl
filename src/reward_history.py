@@ -237,8 +237,23 @@ piano = [dict(id="p1", run="piano_v1", started="2026-12-09 21:20", init="random"
                         "tempo, black keys, chords and position shifts (advance at F1 > 0.7).",
                         "Observation: the next 0.4 s of the piano roll (10 steps × 88 keys) and each finger's next key, as in RoboPianist.",
                         "Scored every 30 min on RoboPianist's 8 pieces (scales, Twinkle, chord progression, Rousseau Twinkle and Nocturne)."],
-              verdict=None)]
-P_EVAL = dict(p1="piano_v1")
+              verdict="Stopped after about 45 minutes (F1 0.02, still early) to move to the weighted piano: the user wants loudness "
+                      "to come from the force the hands put into the keys, learned implicitly.")]
+PV2 = dict(PV1, strike=("+1 for each goal note whose hammer hits its string (once per note, up to one step early), "
+                        "−0.5 for each strike on a key that should be silent",
+                        "On the weighted piano a key pressed too slowly goes down without a sound; this rewards notes that actually sound."))
+P_TERMS["strike"] = "Strike"
+piano.append(dict(id="p2", run="piano_v2", started="2026-12-09 22:05", init="random", terms=pack(PV2),
+                  changes=["Weighted piano: a hidden key tail behind each pivot lifts a 30-40 g hammer (about 45 g of down-weight at "
+                           "the finger, close to a real piano). The key bottoms out 2 mm short of the string and the hammer flies the "
+                           "rest on its own momentum: a gentle press is silent, a fast one is loud (hammer speed = loudness).",
+                           "New strike term (above); the curriculum now advances on sounded-note F1.",
+                           "A key counts as down at or past its bottom (RoboPianist's ±0.5° rule read hard presses that overshoot the "
+                           "soft stop as up); firmer key stop."],
+                  training=["As p1: random two-hand five-finger exercises, levels 0-4, scored on RoboPianist's 8 pieces every 30 min, "
+                            "now with sound."],
+                  verdict=None))
+P_EVAL = dict(p1="piano_v1", p2="piano_v2")
 
 
 def piano_eval(run):
