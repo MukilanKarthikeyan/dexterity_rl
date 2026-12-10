@@ -2,6 +2,8 @@
 
   python src/typing_render.py --ckpt runs/typing_v1/typing_last.pt --out runs/typing_v1/renders/latest
   python src/typing_render.py --loop runs/typing_v1 --every 20      # re-render the newest checkpoint every 20 minutes
+  python src/typing_render.py --ckpt checkpoints/typing/typing-t2.pt --out renders/mine --no_test --prompt "Any sentence, any length."
+      # -> real-time video + 1/4-speed video (--slow 4, --slow 1 for none) of your text
 """
 import os, sys, json, time, glob, argparse, numpy as np, cv2, torch, mujoco
 sys.path.insert(0, os.path.dirname(__file__))
@@ -262,14 +264,14 @@ def render(ckpt, out, slow=4.0, test=True, fps=50):
     env = TE.TypingEnv(seed=123, render=True, reward_v=ck.get("reward_v", "t1")); r = mujoco.Renderer(env.m, H, W)
     res = []; sheet = []
     for i, p in enumerate(PROMPTS):
-        info, frames = run_prompt(env, pol, dev, p, r, os.path.join(out, f"p{i}_{p.replace(' ', '_')}.webm"))
+        info, frames = run_prompt(env, pol, dev, p, r, os.path.join(out, f"p{i}_{p.replace(' ', '_')[:40]}.webm"))
         res.append(dict(prompt=p, **{k: (float(v) if isinstance(v, (float, np.floating, int)) else v) for k, v in info.items()}))
         print(f"  {p!r} -> {info['typed']!r}  fingers: " + ", ".join(f"{x['key'].replace(' ', '_')}:{x['finger']}" for x in info["fingers"]), flush=True)
         if frames:
             idx = np.linspace(0, len(frames) - 1, 4).astype(int)
             sheet.append(np.concatenate([cv2.resize(frames[j], (frames[j].shape[1] // 3, frames[j].shape[0] // 3)) for j in idx], 1))
     if slow > 1:        # the last prompt again, slowed down so each finger motion is visible
-        p = PROMPTS[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{p.replace(' ', '_')}.webm"), slow=slow, fps=fps)
+        p = PROMPTS[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{p.replace(' ', '_')[:40]}.webm"), slow=slow, fps=fps)
     if sheet:
         wmax = max(s.shape[1] for s in sheet)
         sheet = [np.pad(s, ((0, 0), (0, wmax - s.shape[1]), (0, 0))) for s in sheet]
@@ -291,9 +293,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ckpt"); ap.add_argument("--out"); ap.add_argument("--loop"); ap.add_argument("--every", type=float, default=20)
     ap.add_argument("--slow", type=float, default=4.0, help="also write the last prompt at 1/slow speed (1 = off)")
     ap.add_argument("--fps", type=float, default=50, help="target frame rate of the slow clip; frames are whole 2 ms physics steps, the exact rate keeps the slow-down")
-    ap.add_argument("--prompt", action="append", help="type these prompts instead of the fixed test set (repeatable)")
+    ap.add_argument("--prompt", action="append", help="type these prompts instead of the fixed test set (repeatable, any length)")
+    ap.add_argument("--no_test", action="store_true", help="skip the 2000-character typing test")
     a = ap.parse_args()
-    if a.prompt: PROMPTS[:] = a.prompt
+    if a.prompt:      # any text: capitals lowered, characters the keyboard does not have (digits, punctuation) dropped
+        PROMPTS[:] = [" ".join("".join(c for c in t.lower() if c in "abcdefghijklmnopqrstuvwxyz ").split()) for t in a.prompt]
     if a.loop:      # periodic renders while training runs: newest typing_XXXXX.pt every N minutes, until the run stops writing
         done = set()
         while True:
@@ -305,4 +309,4 @@ if __name__ == "__main__":
             last = os.path.join(a.loop, "typing_last.pt")
             if os.path.exists(last) and time.time() - os.path.getmtime(last) > 600: break
             time.sleep(a.every * 60)
-    else: render(a.ckpt, a.out, a.slow, fps=a.fps)
+    else: render(a.ckpt, a.out, a.slow, test=not a.no_test, fps=a.fps)
