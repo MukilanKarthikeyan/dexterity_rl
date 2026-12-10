@@ -4,7 +4,8 @@
   python src/piano_render.py --loop runs/piano_v1 --every 20                 # newest checkpoint every 20 minutes
   python src/piano_render.py --ckpt ... --out ... --piece twinkle-right       # one piece (repeatable)
 
-Frame: falling-notes roll on top (one column per key, notes fall onto the keyboard; colour = hand), then 2x2 views:
+Frame: falling-notes roll on top (one column per key, notes fall onto a flat keyboard drawn under it whose keys show what is
+actually pressed, in the colours below; colour of a falling note = hand), then 2x2 views:
 player's seat and isometric (both follow the hands), close top view, whole keyboard. Keys are coloured as in RoboPianist:
 green = should be down and is, red = down but should not be, blue = should be down but is not.
 """
@@ -15,6 +16,8 @@ import piano_env as PE, piano_scene as PS, piano_music as PM
 
 W, H = 640, 400                     # each view
 ROLL_H, ROLL_S = 150, 2.0           # roll strip height (px) and seconds shown
+KB_H = 44                           # flat keyboard under the roll (px)
+KEY_RGB = dict(ok=(50, 215, 80), wrong=(240, 50, 40), missed=(90, 150, 255))
 EVAL = ["c-major-scale-right", "d-major-scale-right", "twinkle-right", "c-major-scale-both", "d-major-scale-both",
         "chord-progression", "twinkle-rousseau", "nocturne-rousseau"]
 HAND_COL = {"r": (90, 170, 255), "l": (255, 170, 80)}     # RGB: right hand blue, left orange
@@ -57,6 +60,33 @@ def roll_strip(env, width):
     return img
 
 
+def keyboard_strip(env, width):
+    """flat keyboard aligned with the roll's columns: the notes land on it, and each key shows its state (same colours as in 3D);
+    a key partly down is shaded grey by how far it has travelled"""
+    img = np.full((KB_H, width, 3), 16, np.uint8); x0, x1 = -PS.PIANO_LEN / 2, PS.PIANO_LEN / 2
+    X = lambda x: int(round((x - x0) / (x1 - x0) * (width - 1)))
+    g = env.G[min(env.t, len(env.G) - 1)]; on = env.on; q = np.clip(env.key_state(), 0, 1)
+    def col(k, base):
+        if on[k] and g[k]: return KEY_RGB["ok"]
+        if on[k]: return KEY_RGB["wrong"]
+        if g[k]: return KEY_RGB["missed"]
+        return tuple(int(c * (1 - 0.45 * q[k])) for c in base)        # partly pressed: darker
+    for k in range(PS.NUM_KEYS):
+        if PS.KEY_BLACK[k]: continue
+        xa, xb = X(PS.KEY_X[k] - PS.WW / 2), X(PS.KEY_X[k] + PS.WW / 2)
+        cv2.rectangle(img, (xa, 0), (xb, KB_H - 1), col(k, (235, 235, 235)), -1)
+        cv2.line(img, (xb, 0), (xb, KB_H - 1), (90, 90, 90), 1)
+    for k in range(PS.NUM_KEYS):
+        if not PS.KEY_BLACK[k]: continue
+        xa, xb = X(PS.KEY_X[k] - PS.BW / 2), X(PS.KEY_X[k] + PS.BW / 2)
+        cv2.rectangle(img, (xa, 0), (xb, int(KB_H * 0.6)), col(k, (40, 40, 40)), -1)
+        cv2.rectangle(img, (xa, 0), (xb, int(KB_H * 0.6)), (10, 10, 10), 1)
+    for k in range(PS.NUM_KEYS):                                      # C labels for orientation
+        if (k + PS.LOWEST_MIDI) % 12 == 0:
+            cv2.putText(img, f"C{(k + PS.LOWEST_MIDI) // 12 - 1}", (X(PS.KEY_X[k]) - 7, KB_H - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.28, (110, 110, 110), 1, cv2.LINE_AA)
+    return img
+
+
 def frame(env, r, title, slow=1):
     colour_keys(env); ims = []
     for c in follow_cams(env):
@@ -68,9 +98,9 @@ def frame(env, r, title, slow=1):
     P = env.tp / max(env.tp + env.fp, 1); R = env.tp / max(env.tp + env.fn, 1); F = 2 * P * R / max(P + R, 1e-9)
     txt = f"{title}   t {env.t * env.dt:5.1f}s   F1 {F:.2f} (precision {P:.2f}, recall {R:.2f})" + (f"   1/{slow:g} speed" if slow > 1 else "")
     cv2.putText(head, txt, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (235, 235, 235), 1, cv2.LINE_AA)
-    leg = "keys: green = right note down, blue = should be down, red = wrong key   notes: blue right hand, orange left, number = finger"
+    leg = "keys (3D and the strip under the notes): green = right note down, blue = should be down, red = wrong key   notes: blue right, orange left, number = finger"
     cv2.putText(head, leg, (10, 44), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (170, 170, 170), 1, cv2.LINE_AA)
-    return np.concatenate([head, roll_strip(env, g.shape[1]), g], 0)
+    return np.concatenate([head, roll_strip(env, g.shape[1]), keyboard_strip(env, g.shape[1]), g], 0)
 
 
 def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
