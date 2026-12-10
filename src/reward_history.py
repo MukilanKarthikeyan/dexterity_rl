@@ -181,14 +181,24 @@ TV1 = dict(
     stall=("ends the episode after 1.5 s without a correct character", "keeps episodes short while the policy is still random"),
     smooth=("−0.01·‖Δa‖²", ""))
 typing = [
-    dict(id="t1", run="typing_v1", started="2026-12-09 15:51", init="random", terms=pack(TV1),
+    dict(id="t1", run="typing_v1", started="2026-12-09 15:56", init="random", terms=pack(TV1),
          changes=["First typing reward: reach shaping per hand, a payment per correct key that grows with speed, wrong-key and held-key penalties."],
          training=["PPO on simulator state, 48 envs, 50 Hz control, two hands on 6-DoF wrists, 52 actions.",
                    "Prompts: random common words and random 2–5 letter strings (30%) separated by spaces; prompt length 1 → 6 tokens, "
-                   "advancing when 60% of prompts are completed."],
+                   "advancing when 60% of prompts are completed."], stopped="after 21 min",
          verdict=None),
 ]
-T_EVAL = dict(t1="typing_v1")
+TV2 = dict(TV1,
+    correct=("+5 if clean, +2 after a wrong press; + 2·max(0, 1 − t / 0.8 s)", "clean: no wrong key since the previous correct one"),
+    wrong=("−6 per press of any other key", "t1's −2 made drumming on several keys profitable"),
+    held=("−0.1 per wrong key held down, per step", "doubled"))
+typing.append(dict(id="t2", run="typing_v2", started="2026-12-09 16:17", init="t1 at 21 min", terms=pack(TV2),
+    changes=["A wrong key now costs more than a correct one earns; the full payment needs a clean character.", "Held-key penalty doubled."],
+    training=["Prompts restart at 2 tokens and lengthen only when over 60% are completed and accuracy is above 90%."],
+    verdict=None))
+typing[0]["verdict"] = ("Loophole: within 20 minutes it completed every 6-token prompt at about 105 words per minute by drumming on "
+                        "several keys at once; only 47% of its presses were the right key (\"the\" came out as \"rthew\").")
+T_EVAL = dict(t1="typing_v1", t2="typing_v2")
 
 
 def typing_eval(run):

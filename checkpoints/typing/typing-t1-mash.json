@@ -1,0 +1,18 @@
+{
+ "task": "typing",
+ "tag": "typing-t1-mash",
+ "file": "checkpoints/typing/typing-t1-mash.pt",
+ "source": "runs/typing_v1/typing_t1_final.pt",
+ "sha256": "be945ea3d7f801d6c0e491d54db52e1066aff032f0e9208ab0735a6aee588660",
+ "bytes": 2526351,
+ "registered": "2026-12-09T16:13:22-08:00",
+ "steps": 2383872,
+ "iter": 775,
+ "obs_dim": 286,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (286)",
+ "params": 629225,
+ "eval": null,
+ "notes": "reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2."
+}
