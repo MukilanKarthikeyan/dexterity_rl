@@ -13,7 +13,6 @@ F_MIN, F_MAX = 0.05, 4.0
 
 GRIPS = {"current": "data/prior/grip_state.npz",             # video-prior CEM grip: sticks cross the palm (grip_search.py)
          "textbook": "data/prior/grip_textbook_state.npz"}    # ablation: textbook / demo-video hold (grip_textbook.py)
-OPEN_JOINTS = ("index_finger_mcp_flex", "index_finger_pip", "middle_finger_mcp_flex", "middle_finger_pip")
 
 
 def settled_grip(grip="current"):
@@ -30,8 +29,8 @@ class ChopstickEnv:
     def __init__(self, seed=0, render=False, img=64, obj_types=None, grip="current", hand="open", obj_set="small"):
         """Ablation options (defaults = the main line):
           grip:    "current" (palm-crossing CEM grip) | "textbook" (demo-video hold, data/prior/grip_textbook*.npz)
-          hand:    "open" (26-D: wrist 6 + all 20 finger targets) | "fixed" (7-D: wrist 6 + one open/close synergy that extends
-                   index+middle; every other finger target stays at the grip)
+          hand:    "open" (26-D: wrist 6 + all 20 finger targets) | "fixed" (7-D: wrist 6 + one open/close synergy, a line
+                   inside the open hand's action box chosen per grip by src/synergy.py; no other finger motion)
           obj_set: "small" (0.6-2.4 cm, the task) | "medium" (3-5 cm, irregular proportions, like the demo video's objects)"""
         assert grip in GRIPS and hand in ("open", "fixed") and obj_set in ("small", "medium")
         self.grip, self.hand, self.obj_set = grip, hand, obj_set
@@ -48,7 +47,9 @@ class ChopstickEnv:
         self.wu = np.array([m.actuator("a_" + n).id for n in wn])
         self.G = settled_grip(grip)
         self.names = list(P["names"])
-        self.open_vec = np.array([-0.35 if any(j in n for j in OPEN_JOINTS) else 0.0 for n in self.names])   # a = +1 opens the upper stick
+        self.syn = None
+        if hand == "fixed":    # one DoF: a straight line inside the open hand's action box, chosen per grip by src/synergy.py
+            self.syn = 1.2 * self.prior_sd * np.load(os.path.join(scene.ROOT, f"data/prior/synergy_{grip}.npy"))
         self.cs = {n: (m.body(n).id, m.joint(n + "_free").qposadr[0], m.joint(n + "_free").dofadr[0], m.geom(n + "_geom").id) for n in ["cs_upper", "cs_lower"]}
         self.objs = {t: (m.body("obj_" + t).id, m.joint("obj_" + t + "_free").qposadr[0], m.joint("obj_" + t + "_free").dofadr[0], m.geom("obj_" + t + "_geom").id) for t in scene.OBJ_TYPES}
         self.obj_types = obj_types or scene.OBJ_TYPES
@@ -238,7 +239,7 @@ class ChopstickEnv:
         d.ctrl[self.wu] = self.wrist_tgt
         # fingers: absolute targets around the synthesised grip, scaled by the human prior's per-joint spread
         if self.hand == "open": qf = self.G["ctrl_hand"] + 1.2 * self.prior_sd * a[6:]
-        else: qf = self.G["ctrl_hand"] + a[6] * self.open_vec        # fixed fingers: one synergy, +1 opens, -1 squeezes
+        else: qf = self.G["ctrl_hand"] + a[6] * self.syn             # fixed fingers: one open/close synergy
         d.ctrl[self.hu] = np.clip(qf, m.actuator_ctrlrange[self.hu, 0], m.actuator_ctrlrange[self.hu, 1])
         for _ in range(self.n_sub): mujoco.mj_step(m, d)
         self.t += 1
