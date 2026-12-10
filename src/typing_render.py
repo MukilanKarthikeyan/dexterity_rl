@@ -190,7 +190,7 @@ def frame(env, r, opt, prompt, cons, slow, hold=0.03):
 
 def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, fps=50):
     """slow > 1 plays the video slowed down at `fps`: frames are taken inside the control step, one every 500/(slow*fps) physics
-    substeps of 2 ms (1/10 speed at 50 fps = every substep). Real-time videos are 25 fps."""
+    substeps of 2 ms (1/10 speed at 50 fps = every substep). Real-time videos are 50 fps (every control step)."""
     o = env.reset(prompt=prompt); frames = []; done = False; info = None; by = []
     opt = mujoco.MjvOption(); opt.flags[mujoco.mjtVisFlag.mjVIS_TRANSPARENT] = 1
     max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None; env.__dict__.pop('_glow', None)
@@ -206,7 +206,7 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, 
         env.on_sub = sub
         env.on_press = lambda k: by.append(dict(key=k, finger=finger_on(env, k)))
         o, rew, done, info = env.step(a); cons = contacts(env); env.on_sub = None; env.on_press = None
-        if video_path and slow <= 1 and t % 2 == 0: frames.append(frame(env, r, opt, prompt, cons, 1, hold=0.12))
+        if video_path and slow <= 1: frames.append(frame(env, r, opt, prompt, cons, 1, hold=0.12))      # real time: every 20 ms step
         if done: break
     if info is None:
         T = env.t * TE.DT_CTRL
@@ -214,7 +214,7 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, 
                     accuracy=env.pos / env.n_press if env.n_press else 0.0, wpm=12 * env.pos / T, typed="".join(env.typed))
     info = dict(info, fingers=by)
     if video_path and frames:
-        out_fps = 500 / (slow * max(1, int(round(500 / (slow * fps))))) if slow > 1 else 25      # 1/4 speed: a frame per 4 ms, 62.5 fps
+        out_fps = 500 / (slow * max(1, int(round(500 / (slow * fps))))) if slow > 1 else 50      # 1/4 speed: a frame per 4 ms, 62.5 fps
         vw = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
         for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
         vw.release()
