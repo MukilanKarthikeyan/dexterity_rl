@@ -82,34 +82,75 @@ def mark_hand_hand(scn, hh):
                             np.array([0.1, 0.45, 1, 1], np.float32)); scn.ngeom += 1
 
 
-def mark_contacts(scn, cons):
-    """red dot at each finger-key contact, orange arrow for the force on the key (3 cm per 0.5 N)"""
-    for sd, fg, sg, key, fn, pos, nd in cons:
+def mark_contacts(scn, cons, glow=()):
+    """red dot at each finger-key contact, orange arrow for the force on the key (3 cm per 0.5 N); glow: (contact, fade 0..1) for
+    contacts that just ended, drawn fading so taps of a few ms stay visible for a few frames"""
+    for (sd, fg, sg, key, fn, pos, nd), fade in [(c, 1.0) for c in cons] + list(glow):
         if scn.ngeom + 2 > scn.maxgeom: break
-        g = scn.geoms[scn.ngeom]; mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_SPHERE, np.array([0.003 + 0.003 * min(fn, 1.0), 0, 0]), pos, np.eye(3).ravel(),
-                                                      np.array([1, 0.1, 0.08, 1], np.float32)); scn.ngeom += 1
+        al = np.float32(0.25 + 0.75 * fade) if fade < 1 else np.float32(1)
+        mujoco.mjv_initGeom(scn.geoms[scn.ngeom], mujoco.mjtGeom.mjGEOM_SPHERE, np.array([0.003 + 0.003 * min(fn, 1.0), 0, 0]), pos,
+                            np.eye(3).ravel(), np.array([1, 0.1, 0.08, al], np.float32)); scn.ngeom += 1
         L = min(0.06, 0.03 * fn / 0.5)
         if L > 1e-3:
             g = scn.geoms[scn.ngeom]; mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_ARROW, np.zeros(3), np.zeros(3), np.eye(3).ravel(),
-                                                          np.array([1, 0.6, 0.1, 1], np.float32))
+                                                          np.array([1, 0.6, 0.1, al], np.float32))
             mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_ARROW, 0.0015, pos - nd * L, pos); scn.ngeom += 1
 
 
-def contact_panel(env, r, opt, cons):
-    hh = hand_hand(env)
-    r.update_scene(env.d, camera=contact_cam(env), scene_option=opt); mark_contacts(r.scene, cons); mark_hand_hand(r.scene, hh)
-    img = np.ascontiguousarray(r.render())
-    cv2.rectangle(img, (0, img.shape[0] - 18 - 16 * max(1, len(cons))), (215, img.shape[0]), (20, 18, 16), -1)
-    y = img.shape[0] - 8 - 16 * (max(1, len(cons)) - 1)
-    if not cons: cv2.putText(img, "no finger-key contact", (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (150, 150, 150), 1, cv2.LINE_AA)
-    for sd, fg, sg, key, fn, _, _ in sorted(cons, key=lambda c: -c[4])[:8]:
-        col = (255, 140, 90) if env.down[KEY_IDX[key]] else (225, 225, 225)      # orange: that key is registered as down
-        cv2.putText(img, f"{sd} {fg:6s} {sg:4s} -> {'space' if key == ' ' else key.upper():5s} {fn:4.2f} N", (8, y),
+def glow(env, cons, hold):
+    """remember each contact at its strongest; return the ones not touching now that ended less than `hold` s ago, with a fade"""
+    G = env.__dict__.setdefault("_glow", {}); t = env.d.time
+    for c in cons:                         # same touch if seen within the last 3 ms: keep its strongest moment
+        k = (c[0], c[1], c[2], c[3]); old = G.get(k)
+        G[k] = (t, old[1] if old and t - old[0] <= 0.003 and old[1][4] > c[4] else c)
+    now = {(c[0], c[1], c[2], c[3]) for c in cons}; out = []
+    for k, (t0, c) in list(G.items()):
+        if t - t0 > hold: del G[k]
+        elif k not in now: out.append((c, 1 - (t - t0) / hold))
+    return out
+
+
+def projector(scn, w, h):
+    """world point -> pixel for the scene's (left) camera"""
+    c = scn.camera[0]; P = np.array(c.pos); f = np.array(c.forward); u = np.array(c.up); rt = np.cross(f, u)
+    hh = c.frustum_top; hw = hh * w / h; n = c.frustum_near
+    def pr(x):
+        v = np.asarray(x) - P; z = v @ f
+        return (int(round(w / 2 + (v @ rt) / z * n / hw * w / 2)), int(round(h / 2 - (v @ u) / z * n / hh * h / 2)))
+    return pr
+
+
+def draw_contacts(img, pr, cons, glow_, hh):
+    """2D markers on top of the image (3D markers get hidden inside the see-through fingers): blue = hand on hand,
+    red dot + orange arrow = finger on key (arrow 3 cm per 0.5 N, drawn where the finger pushes), fading = just lifted"""
+    for *_, pos in hh: cv2.circle(img, pr(pos), 4, (60, 140, 255), -1, cv2.LINE_AA)
+    for (sd, fg, sg, key, fn, pos, nd), fade in sorted([(c, 1.0) for c in cons] + list(glow_), key=lambda x: x[1]):
+        a = pr(pos); L = min(0.06, 0.03 * fn / 0.5); b = pr(pos - nd * L)
+        if L > 1e-3: cv2.arrowedLine(img, b, a, (255, 150, 30), 2 if fade >= 1 else 1, cv2.LINE_AA, tipLength=0.3)
+        rad = int(round(4 + 5 * min(fn, 1.0)))
+        if fade >= 1:
+            cv2.circle(img, a, rad + 1, (0, 0, 0), -1, cv2.LINE_AA); cv2.circle(img, a, rad, (255, 30, 25), -1, cv2.LINE_AA)
+        else: cv2.circle(img, a, rad, (255, 30, 25), 1 + int(2 * fade), cv2.LINE_AA)       # just lifted: ring that thins out
+    return img
+
+
+def contact_panel(env, r, opt, cons, hold=0.03):
+    hh = hand_hand(env); gl = glow(env, cons, hold)
+    r.update_scene(env.d, camera=contact_cam(env), scene_option=opt)
+    img = draw_contacts(np.ascontiguousarray(r.render()), projector(r.scene, W, H), cons, gl, hh)
+    rows = [(c, "") for c in sorted(cons, key=lambda c: -c[4])] + [(c, " lifted") for c, f in sorted(gl, key=lambda x: -x[1])]
+    rows = rows[:6]; n = max(1, len(rows))
+    cv2.rectangle(img, (0, img.shape[0] - 10 - 16 * n), (250, img.shape[0]), (20, 18, 16), -1)
+    y = img.shape[0] - 8 - 16 * (n - 1)
+    if not rows: cv2.putText(img, "no finger-key contact", (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (150, 150, 150), 1, cv2.LINE_AA)
+    for (sd, fg, sg, key, fn, _, _), tag in rows:
+        col = (150, 150, 150) if tag else ((255, 140, 90) if env.down[KEY_IDX[key]] else (225, 225, 225))   # orange: key registered down
+        cv2.putText(img, f"{sd} {fg} {sg} -> {'space' if key == ' ' else key.upper()}  {fn:.2f} N{tag}", (8, y),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.42, col, 1, cv2.LINE_AA); y += 16
-    cv2.rectangle(img, (0, 62), (img.shape[1], 100), (20, 18, 16), -1)
-    cv2.putText(img, "red: finger on key (orange arrow = force)", (8, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 110, 90), 1, cv2.LINE_AA)
+    cv2.rectangle(img, (0, 0), (img.shape[1], 38), (20, 18, 16), -1)
+    cv2.putText(img, "red: finger on key, orange arrow = force, ring = just lifted", (8, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 110, 90), 1, cv2.LINE_AA)
     dm = max([x[2] for x in hh], default=0) * 1000
-    cv2.putText(img, f"blue: hand touching hand  {len(hh)} now, deepest {dm:.2f} mm", (8, 95), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (90, 160, 255), 1, cv2.LINE_AA)
+    cv2.putText(img, f"blue: hand touching hand  {len(hh)} now, deepest {dm:.2f} mm", (8, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (90, 160, 255), 1, cv2.LINE_AA)
     return img
 
 
@@ -126,28 +167,46 @@ def overlay(img, prompt, pos, typed, info_line):
     return img
 
 
-def frame(env, r, opt, prompt, cons, slow):
-    ims = env.render_frame(r) + [contact_panel(env, r, opt, cons)]
+def iso_cam(env):
+    """orthographic isometric view from across the desk, front-right (azimuth -45°, 35.3° down): fingertips meet the keys in view"""
+    if not hasattr(env, "_icam"):
+        import typing_scene as TS
+        c = mujoco.MjvCamera(); c.lookat[:] = [TS.SPACE_X, -0.04, TS.KB_Z + 0.03]; c.distance = 0.30
+        c.elevation = -35.264; c.azimuth = -45; c.orthographic = 1; env._icam = c
+    return env._icam
+
+
+def frame(env, r, opt, prompt, cons, slow, hold=0.03):
+    """2x2: top | front / isometric | contacts"""
+    top, front = env.render_frame(r)
+    r.update_scene(env.d, camera=iso_cam(env)); iso = np.ascontiguousarray(r.render())
+    cv2.putText(iso, "isometric (orthographic)", (8, H - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (40, 40, 40), 1, cv2.LINE_AA)
+    ims = [cv2.resize(i, (W, H)) for i in (top, front, iso, contact_panel(env, r, opt, cons, hold))]
+    g = np.concatenate([np.concatenate(ims[:2], 1), np.concatenate(ims[2:], 1)], 0)
     T = env.t * TE.DT_CTRL; line = f"t {T:4.1f}s  wpm {12 * env.pos / max(T, 1e-6):4.1f}  wrong {env.n_wrong}"
     if slow > 1: line = f"1/{slow:g} speed  " + line
-    return overlay(np.concatenate([cv2.resize(i, (W, H)) for i in ims], 1), prompt, env.pos, "".join(env.typed), line)
+    return overlay(g, prompt, env.pos, "".join(env.typed), line)
 
 
-def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0):
-    """slow > 1 plays the video slowed down: frames are taken inside the control step (every 20/slow physics substeps of 2 ms)"""
+def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, fps=50):
+    """slow > 1 plays the video slowed down at `fps`: frames are taken inside the control step, one every 500/(slow*fps) physics
+    substeps of 2 ms (1/10 speed at 50 fps = every substep). Real-time videos are 25 fps."""
     o = env.reset(prompt=prompt); frames = []; done = False; info = None; by = []
     opt = mujoco.MjvOption(); opt.flags[mujoco.mjtVisFlag.mjVIS_TRANSPARENT] = 1
-    max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None
+    max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None; env.__dict__.pop('_glow', None)
     for t in range(max_steps):
         with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32, device=dev)[None])[0].clamp(-1, 1).cpu().numpy()
-        every = max(1, int(round(20 / slow))) if (video_path and slow > 1) else 0
-        def sub(k):
+        every = max(1, int(round(500 / (slow * fps)))) if (video_path and slow > 1) else 0
+        hold = max(0.03, 3 * every * 0.002)                      # contacts stay drawn (fading) for a few frames
+        def sub(k):                        # every 2 ms substep: finger attribution, contact afterglow, slow-motion frames
             track_touch(env)
-            if every and k % every == every - 1: frames.append(frame(env, r, opt, prompt, contacts(env), slow))
+            if not video_path: return
+            if every and k % every == every - 1: frames.append(frame(env, r, opt, prompt, contacts(env), slow, hold))
+            else: glow(env, contacts(env), hold if every else 0.12)
         env.on_sub = sub
         env.on_press = lambda k: by.append(dict(key=k, finger=finger_on(env, k)))
         o, rew, done, info = env.step(a); cons = contacts(env); env.on_sub = None; env.on_press = None
-        if video_path and slow <= 1 and t % 2 == 0: frames.append(frame(env, r, opt, prompt, cons, 1))
+        if video_path and slow <= 1 and t % 2 == 0: frames.append(frame(env, r, opt, prompt, cons, 1, hold=0.12))
         if done: break
     if info is None:
         T = env.t * TE.DT_CTRL
@@ -155,7 +214,8 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0):
                     accuracy=env.pos / env.n_press if env.n_press else 0.0, wpm=12 * env.pos / T, typed="".join(env.typed))
     info = dict(info, fingers=by)
     if video_path and frames:
-        vw = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*"VP80"), 25, (frames[0].shape[1], frames[0].shape[0]))
+        out_fps = 500 / (slow * max(1, int(round(500 / (slow * fps))))) if slow > 1 else 25      # 1/4 speed: a frame per 4 ms, 62.5 fps
+        vw = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
         for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
         vw.release()
     return info, frames
@@ -176,7 +236,7 @@ def typing_test(env, pol, dev, r):
                 wpm=12 * C / max(S, 1e-6), passages_completed=int(sum(x["complete"] for x in per)), passages=len(per), per_passage=per)
 
 
-def render(ckpt, out, slow=4.0, test=True):
+def render(ckpt, out, slow=4.0, test=True, fps=50):
     os.makedirs(out, exist_ok=True); dev = torch.device("cpu")
     from flick_games import load_policy
     pol = load_policy(ckpt, dev); ck = torch.load(ckpt, map_location="cpu", weights_only=False)
@@ -190,7 +250,7 @@ def render(ckpt, out, slow=4.0, test=True):
             idx = np.linspace(0, len(frames) - 1, 4).astype(int)
             sheet.append(np.concatenate([cv2.resize(frames[j], (frames[j].shape[1] // 3, frames[j].shape[0] // 3)) for j in idx], 1))
     if slow > 1:        # the last prompt again, slowed down so each finger motion is visible
-        p = PROMPTS[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{p.replace(' ', '_')}.webm"), slow=slow)
+        p = PROMPTS[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{p.replace(' ', '_')}.webm"), slow=slow, fps=fps)
     if sheet:
         wmax = max(s.shape[1] for s in sheet)
         sheet = [np.pad(s, ((0, 0), (0, wmax - s.shape[1]), (0, 0))) for s in sheet]
@@ -211,6 +271,7 @@ def render(ckpt, out, slow=4.0, test=True):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ckpt"); ap.add_argument("--out"); ap.add_argument("--loop"); ap.add_argument("--every", type=float, default=20)
     ap.add_argument("--slow", type=float, default=4.0, help="also write the last prompt at 1/slow speed (1 = off)")
+    ap.add_argument("--fps", type=float, default=50, help="target frame rate of the slow clip; frames are whole 2 ms physics steps, the exact rate keeps the slow-down")
     ap.add_argument("--prompt", action="append", help="type these prompts instead of the fixed test set (repeatable)")
     a = ap.parse_args()
     if a.prompt: PROMPTS[:] = a.prompt
@@ -220,9 +281,9 @@ if __name__ == "__main__":
             cks = sorted(glob.glob(os.path.join(a.loop, "typing_[0-9]*.pt")))
             if cks and cks[-1] not in done:
                 ck = cks[-1]; done.add(ck); it = os.path.basename(ck)[7:12]
-                try: render(ck, os.path.join(a.loop, "renders", f"it{it}"), a.slow)
+                try: render(ck, os.path.join(a.loop, "renders", f"it{it}"), a.slow, fps=a.fps)
                 except Exception as e: print("render failed", ck, e, flush=True)
             last = os.path.join(a.loop, "typing_last.pt")
             if os.path.exists(last) and time.time() - os.path.getmtime(last) > 600: break
             time.sleep(a.every * 60)
-    else: render(a.ckpt, a.out, a.slow)
+    else: render(a.ckpt, a.out, a.slow, fps=a.fps)
