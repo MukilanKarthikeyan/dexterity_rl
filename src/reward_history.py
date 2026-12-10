@@ -224,6 +224,34 @@ def typing_eval(run):
                     {k: e["test2000"][k] for k in ("chars", "correct", "wpm", "accuracy", "passages_completed", "passages")} if e.get("test2000") else None))
 
 
+P_TERMS = dict(keypress="Key press", fingering="Fingering", energy="Energy")
+PV1 = dict(
+    keypress=("0.5·mean over goal keys of tol(1 − depression; 0.05, margin 0.5) + 0.5·[no non-goal key down]",
+              "RoboPianist's: reward the keys that should sound, and all-or-nothing for silence elsewhere"),
+    fingering=("mean over fingers with a note now of tol(fingertip-to-key distance; 1 cm, margin 10 cm)",
+               "RoboPianist's: the annotated finger, not just any finger, should be on the key"),
+    energy=("−0.005·Σ |actuator force × joint speed|", "RoboPianist's"))
+piano = [dict(id="p1", run="piano_v1", started="2026-12-09 21:20", init="random", terms=pack(PV1),
+              changes=["First reward: RoboPianist's own (key press + fingering + energy), unchanged."],
+              training=["One policy for all music: random two-hand five-finger exercises with fingering, 8 s each; level 0 → 4 adds "
+                        "tempo, black keys, chords and position shifts (advance at F1 > 0.7).",
+                        "Observation: the next 0.4 s of the piano roll (10 steps × 88 keys) and each finger's next key, as in RoboPianist.",
+                        "Scored every 30 min on RoboPianist's 8 pieces (scales, Twinkle, chord progression, Rousseau Twinkle and Nocturne)."],
+              verdict=None)]
+P_EVAL = dict(p1="piano_v1")
+
+
+def piano_eval(run):
+    import glob
+    S = sorted(glob.glob(R("runs", run, "renders", "it*", "summary.json")))
+    fin = R("runs", run, "renders", "final", "summary.json")
+    p = fin if os.path.exists(fin) else (S[-1] if S else None)
+    if not p: return None
+    e = json.load(open(p))
+    return dict(eval=os.path.relpath(os.path.dirname(p), R("runs")), iter=e.get("iter"), level=e.get("level"), mean_f1=e["mean_f1"],
+                pieces={k: round(v["f1"], 3) for k, v in e["pieces"].items()})
+
+
 def status(prev, cur):
     out = {}
     for k in set(prev or {}) | set(cur):
@@ -239,12 +267,15 @@ def finish(versions, ev, kind):
         v["status"] = status(prev, v["terms"]); prev = v["terms"]
         v["log"] = log_summary(v["run"])
         e = ev.get(v["id"]); es = e if isinstance(e, list) else [e]
-        fn = dict(chop=chop_eval, flick=flick_eval, typing=typing_eval)[kind]
+        fn = dict(chop=chop_eval, flick=flick_eval, typing=typing_eval, piano=piano_eval)[kind]
         v["outcome"] = [x for x in (fn(d) for d in es if d) if x]
         if v["verdict"] is None and kind == "typing":
             o = v["outcome"]
             v["verdict"] = "Running." if not o else (f"Running; at iteration {o[-1]['iter']} it types {o[-1]['correct_chars']} of the "
                                                     f"{o[-1]['total_chars']} test-prompt characters, accuracy {o[-1]['accuracy']:.0%}.")
+        if v["verdict"] is None and kind == "piano":
+            o = v["outcome"]
+            v["verdict"] = "Running." if not o else f"Running; at iteration {o[-1]['iter']} mean F1 {o[-1]['mean_f1']:.2f} on RoboPianist's pieces."
         if v["verdict"] is None:
             o = v["outcome"]
             v["verdict"] = ("Running." if not o else "; ".join(f"{x['eval'].split('_')[-1]}: {x['success']:.0%} success, {x['drop_object']:.0%} drops" for x in o))
@@ -258,7 +289,9 @@ def build():
         flicking=dict(title="Flick skill (carrom and paper football)", per="per control step (100 Hz); the launch is scored once, at separation",
                       terms=F_TERMS, versions=finish(flick, F_EVAL, "flick")),
         typing=dict(title="Two-hand typing (PPO on simulator state)", per="per control step (50 Hz) unless it ends the episode",
-                    terms=T_TERMS, versions=finish(typing, T_EVAL, "typing"))))
+                    terms=T_TERMS, versions=finish(typing, T_EVAL, "typing")),
+        pianist=dict(title="Robot pianist (PPO on simulator state, RoboPianist's piano)", per="per control step (25 Hz)",
+                     terms=P_TERMS, versions=finish(piano, P_EVAL, "piano"))))
     p = R("data/reward_history.json"); json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
     return p, out
 

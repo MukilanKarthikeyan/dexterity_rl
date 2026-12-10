@@ -88,9 +88,10 @@ def add_hand(spec, parent, side):
     parent.add_frame(name=f"{side}_hand_frame", quat=q.tolist()).attach_body(hand.body(f"{side}_mount"), "", "")
 
 
-def add_wrist(spec, side):
-    base = spec.worldbody.add_body(name=f"{side}_wrist_base", pos=HOME[side].tolist())
-    for nm, ax, rg in [("x", [1, 0, 0], 0.14), ("y", [0, 1, 0], 0.08), ("z", [0, 0, 1], 0.06)]:
+def add_wrist(spec, side, home=None, ranges=(0.14, 0.08, 0.06)):
+    """6-DoF wrist (x/y/z slides, then three hinges) carrying a hand; home and slide ranges default to the typing scene's"""
+    base = spec.worldbody.add_body(name=f"{side}_wrist_base", pos=(HOME[side] if home is None else np.asarray(home)).tolist())
+    for nm, ax, rg in zip("xyz", ([1, 0, 0], [0, 1, 0], [0, 0, 1]), ranges):
         base.add_joint(name=f"{side}_w{nm}", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=ax, range=[-rg, rg], damping=20, armature=0.5)
     r1 = base.add_body(name=f"{side}_wrist_r1"); r1.add_joint(name=f"{side}_wr1", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 0, 1], range=[-0.5, 0.5], damping=2, armature=0.02)
     r2 = r1.add_body(name=f"{side}_wrist_r2"); r2.add_joint(name=f"{side}_wr2", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[1, 0, 0], range=[-0.5, 0.5], damping=2, armature=0.02)

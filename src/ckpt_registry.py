@@ -12,7 +12,7 @@ import os, sys, json, shutil, hashlib, argparse, datetime, stat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, "checkpoints")
-TASKS = ["chopsticks", "flicking", "typing", "pianist", "scissors", "nut-bolt"]   # roadmap order
+TASKS = ["chopsticks", "flicking", "typing", "pianist", "scissors", "nut-bolt", "juggling"]   # roadmap order
 
 
 def sha256(p):
