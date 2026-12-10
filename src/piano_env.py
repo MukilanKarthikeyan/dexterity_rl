@@ -40,7 +40,16 @@ REWARD_VERSIONS = {
         terms=[("Key press", "as p1", "RoboPianist"), ("Fingering", "as p1", "RoboPianist"), ("Energy", "as p1", "RoboPianist"),
                ("Strike", "+1 for each goal note whose hammer hits its string (once per note), −0.5 for each hammer strike on a key "
                           "that should be silent", "ours")]),
+    "p3": dict(
+        summary="Unweighted piano (dynamics come later). Like the typing reward that worked: no reward for doing nothing, a bonus for "
+                "each note that goes down on time, a penalty for each wrong key; fingers are steered to their next key before it is due.",
+        terms=[("Key press", "mean over goal keys of tol(1 − depression, 0.05, 0.5) − 0.5·[any non-goal key down]", "RoboPianist's, minus the free 0.5 for silence"),
+               ("Note", "+2 for each goal note whose key reaches the bottom (once per note, one step early allowed); −1 for each "
+                        "non-goal key that goes down", "ours, as typing t2"),
+               ("Fingering", "mean over fingers with a note now or within 0.2 s of tol(fingertip-to-key distance, 1 cm, 10 cm)", "RoboPianist's, plus lookahead"),
+               ("Energy", "as p1", "RoboPianist")]),
 }
+WRIST_DOWN = 0.012          # p3: ready pose 12 mm lower, so a modest finger bend reaches the bottom of a key
 
 
 class PianoEnv:
@@ -60,6 +69,8 @@ class PianoEnv:
                     lo[a], hi[a] = m.actuator_ctrlrange[a]
             for j, a in zip(("wx", "wy", "wz", "wr1", "wr2", "wr3"), self.wrist_a[s]):
                 r = m.jnt_range[m.joint(f"{s}_{j}").id]; lo[a], hi[a] = r * (1.0 if j[1] in "xyz" else 0.7)
+        if reward_v == "p3":
+            for s_ in "lr": c0[self.wrist_a[s_][2]] -= WRIST_DOWN
         self.c0, self.lo, self.hi = c0, lo, hi
         self.key_q = np.array([m.joint(f"kj_{k}").qposadr[0] for k in range(PS.NUM_KEYS)])
         self.key_max = np.array([m.jnt_range[m.joint(f"kj_{k}").id][1] for k in range(PS.NUM_KEYS)])
@@ -96,6 +107,7 @@ class PianoEnv:
         self.t = 0; self.prev_a = np.zeros(self.act_dim); self.xcmd = np.array([d.ctrl[self.wrist_a["l"][0]], d.ctrl[self.wrist_a["r"][0]]])
         self.struck = np.zeros(PS.NUM_KEYS, bool); self.strike_v = np.zeros(PS.NUM_KEYS); self.armed = np.ones(PS.NUM_KEYS, bool)
         self.ham_pv = np.zeros(PS.NUM_KEYS); self.credited = np.zeros(PS.NUM_KEYS, bool); self.stp = self.sfp = self.son = 0
+        self.was_on = np.zeros(PS.NUM_KEYS, bool); self.ncred = np.zeros(PS.NUM_KEYS, bool)
         self.tp = self.fp = self.fn = 0; self.ep = dict(ret=0.0, energy=0.0); self.on = np.zeros(PS.NUM_KEYS, bool)
         return self.obs()
 
@@ -158,6 +170,21 @@ class PianoEnv:
         jd = m.actuator_trnid[self.act_ids, 0]
         power = np.abs(d.actuator_force[self.act_ids] * d.qvel[m.jnt_dofadr[jd]])
         en = 0.005 * float(np.sum(power)); self.ep["energy"] += en
+        if self.reward_v == "p3":
+            gw = g | (self.G[self.t + 1] if self.t + 1 < self.T else False)
+            new = on & ~self.was_on; self.ncred &= gw
+            good = new & gw & ~self.ncred; bad = new & ~gw; self.ncred |= good | (on & gw); self.was_on = on.copy()
+            kp = (float(np.mean(tolerance(1 - ks[g], 0.05, 0.5))) if g.any() else 0.0) - 0.5 * float(np.any(on & ~g))
+            kp += 2.0 * float(good.sum()) - 1.0 * float(bad.sum())
+            F2 = self.F[self.t:self.t + 6]; f = np.full(10, -1)                  # each finger's current or next key within 0.2 s
+            for j in range(10):
+                nz = F2[:, j][F2[:, j] >= 0]
+                if len(nz): f[j] = nz[0]
+            act = f >= 0
+            if act.any():
+                dist = np.linalg.norm(d.site_xpos[self.tips[act]] - d.site_xpos[self.key_site[f[act]]], axis=1)
+                fing = float(np.mean(tolerance(dist, 0.01, 0.1)))
+            else: fing = 0.0
         r = kp + fing - en
         if self.weighted:
             good, bad = self.strikes(g)

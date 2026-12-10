@@ -252,8 +252,25 @@ piano.append(dict(id="p2", run="piano_v2", started="2026-12-09 22:05", init="ran
                            "soft stop as up); firmer key stop."],
                   training=["As p1: random two-hand five-finger exercises, levels 0-4, scored on RoboPianist's 8 pieces every 30 min, "
                             "now with sound."],
-                  verdict=None))
-P_EVAL = dict(p1="piano_v1", p2="piano_v2")
+                  verdict="Stopped at 4.5 h: sounded F1 plateaued at 0.15 on level-0 exercises, 0 notes sounded on the real pieces. "
+                          "Doing nothing already earned 235 per piece under RoboPianist's reward (0.5 per step for 'no wrong key'), and "
+                          "training returns were 232: the policy had learned to hover. Dynamics are postponed until notes are reliable."))
+PV3 = dict(keypress=("mean over goal keys of tol(1 − depression; 0.05, 0.5) − 0.5·[any non-goal key down]",
+                     "RoboPianist's without the free 0.5 for silence, which made hovering pay"),
+           note=("+2 per goal note whose key reaches the bottom (once per note, one step early allowed), −1 per non-goal key going down",
+                 "the discrete per-press bonus that made typing work"),
+           fingering=("mean over fingers with a note now or within 0.2 s of tol(fingertip-to-key distance; 1 cm, 10 cm)",
+                      "RoboPianist's, plus lookahead so fingers get to the key before it is due"),
+           energy=PV1["energy"])
+P_TERMS["note"] = "Note"
+for nm, run, tr in (("p3", "piano_v3", "Random two-hand five-finger exercises, levels 0-4, as p1."),
+                    ("p3-twinkle", "piano_v3_twinkle", "Twinkle (right hand) only, RoboPianist-style: a check that the hands can play a piece at all.")):
+    piano.append(dict(id=nm, run=run, started="2026-12-10 02:20", init="random", terms=pack(PV3),
+                      changes=["Unweighted keys again: right keys at the right time first; weighted keys and dynamics come after.",
+                               "No reward for doing nothing; +2 per note down on time, −1 per wrong key (as typing).",
+                               "Fingering looks 0.2 s ahead; ready pose 12 mm lower so a finger bend alone bottoms a key."],
+                      training=[tr], verdict=None))
+P_EVAL = dict(p1="piano_v1", p2="piano_v2", p3="piano_v3", **{"p3-twinkle": "piano_v3_twinkle"})
 
 
 def piano_eval(run):

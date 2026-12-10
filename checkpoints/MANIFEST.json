@@ -5,7 +5,8 @@
   "typing",
   "pianist",
   "scissors",
-  "nut-bolt"
+  "nut-bolt",
+  "juggling"
  ],
  "checkpoints": [
   {
@@ -487,6 +488,24 @@
    "params": 629225,
    "eval": null,
    "notes": "reward t2 (accuracy-weighted), continued from typing-t1-mash"
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t3-corpus",
+   "file": "checkpoints/typing/typing-t3-corpus.pt",
+   "source": "runs/typing_v3/typing_last.pt",
+   "sha256": "c6cbad95d9129373ca253d9f2d2258416fcc4f4124dff7f09d45435a33b3c02d",
+   "bytes": 2526351,
+   "registered": "2026-12-09T21:51:38-08:00",
+   "steps": 40172544,
+   "iter": 13076,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2"
   }
  ]
 }

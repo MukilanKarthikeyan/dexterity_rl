@@ -50,6 +50,9 @@ def train(a):
     if a.init: ac.load_state_dict(torch.load(a.init, map_location=dev, weights_only=False)["model"])
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr); lr = a.lr; N, T = venv.n, a.horizon
     lvl = a.level; venv.set_attr(level=lvl, seconds=a.seconds)
+    if a.piece:                                                     # one piece only (RoboPianist-style), no curriculum
+        import piano_music as PM
+        venv.set_attr(piece=PM.pieces()[a.piece]); a.max_level = lvl
     obs = torch.tensor(venv.obs, dtype=torch.float32, device=dev); hist = []; t0 = time.time(); total = 0; W = None
     logf = open(os.path.join(a.out, "train_log.csv"), "w", newline="")
     for it in range(10 ** 9):
@@ -94,7 +97,7 @@ def train(a):
         if W is None: W = csv.DictWriter(logf, fieldnames=list(row)); W.writeheader()
         W.writerow(row); logf.flush(); hist = hist[-2000:]
         if it % 10 == 0: print(" ".join(f"{k}={v:.3g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items() if k not in ("policy_loss", "entropy", "lr")), flush=True)
-        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, level=lvl, reward_v=a.reward_v, weighted=a.weighted, task="piano")
+        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, level=lvl, reward_v=a.reward_v, weighted=a.weighted, piece=a.piece, task="piano")
         if it % 100 == 0: torch.save(ck, os.path.join(a.out, f"piano_{it:05d}.pt"))
         torch.save(ck, os.path.join(a.out, "piano_last.pt"))
         if a.max_minutes and row["time_min"] > a.max_minutes: break
@@ -110,5 +113,5 @@ if __name__ == "__main__":
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
     ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--kl", type=float, default=0.01); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--init", default=None); ap.add_argument("--level", type=int, default=0); ap.add_argument("--max_level", type=int, default=4)
-    ap.add_argument("--seconds", type=float, default=8.0); ap.add_argument("--adv_at", type=float, default=0.7)
+    ap.add_argument("--seconds", type=float, default=8.0); ap.add_argument("--piece", default=None); ap.add_argument("--adv_at", type=float, default=0.7)
     train(ap.parse_args())

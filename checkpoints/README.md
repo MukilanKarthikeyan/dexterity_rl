@@ -1,6 +1,6 @@
 # Checkpoints
 
-Tagged, read-only copies of trained policies, one folder per task in roadmap order: chopsticks → flicking → typing → pianist → scissors → nut-bolt.
+Tagged, read-only copies of trained policies, one folder per task in roadmap order: chopsticks → flicking → typing → pianist → scissors → nut-bolt → juggling.
 Tags are never overwritten. Each `.pt` has a `.json` beside it with its source run, SHA-256, step count, inputs and evaluation.
 
 | Task | Tag | Inputs | Steps | Params | Evaluation | Notes |
@@ -22,3 +22,4 @@ Tags are never overwritten. Each `.pt` has a `.json` beside it with its source r
 | flicking | `flick-v2` | privileged state + velocity command (109) | 34870272 | 446,645 | carrom 26%; football 55% | flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals |
 | typing | `typing-t1-mash` | privileged state (286) | 2383872 | 629,225 | – | reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2. |
 | typing | `typing-t2` | privileged state (286) | 3867648 | 629,225 | – | reward t2 (accuracy-weighted), continued from typing-t1-mash |
+| typing | `typing-t3-corpus` | privileged state (286) | 40172544 | 629,225 | – | reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2 |
