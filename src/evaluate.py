@@ -20,7 +20,10 @@ def main(a):
     else:
         pol = ActorCritic(ck["obs_dim"], ck["act_dim"]).to(dev)
     pol.load_state_dict(ck["model"]); pol.eval()
-    e = E.ChopstickEnv(seed=a.seed, render=True, img=IMG); e.spawn_r = a.spawn_r
+    env_kw = dict(ck.get("env_kw") or {})          # ablation arms record grip/hand/obj_set; older checkpoints = defaults
+    if a.obj_set: env_kw["obj_set"] = a.obj_set
+    print("env options", env_kw or "defaults", flush=True)
+    e = E.ChopstickEnv(seed=a.seed, render=True, img=IMG, **env_kw); e.spawn_r = a.spawn_r
     if a.from_pinch:
         import pickle; e.start_pool = pickle.load(open(os.path.join(scene.ROOT, "data/pinch_states.pkl"), "rb")); e.p_start_pool = 1.0
     vr = mujoco.Renderer(e.m, 360, 480)
@@ -62,7 +65,7 @@ def main(a):
         sub = [r for r in results if r["obj"] == t]
         print(f"{t:9s} success {np.mean([r['success'] for r in sub]):.2f}  drop_cs {np.mean([r['drop_cs'] for r in sub]):.2f}  drop_obj {np.mean([r['drop_obj'] for r in sub]):.2f}"
               f"  lift {100 * np.mean([r['max_lift'] for r in sub]):.1f}cm  pinch {np.mean([r['f_pinch'] for r in sub]):.2f}N  peak {np.mean([r['fmax'] for r in sub]):.2f}N", flush=True)
-    summary = dict(ckpt=a.ckpt, kind="student" if is_student else "teacher", episodes=len(results),
+    summary = dict(ckpt=a.ckpt, env_kw=env_kw, kind="student" if is_student else "teacher", episodes=len(results),
                    success=float(np.mean([r["success"] for r in results])), drop_chopstick=float(np.mean([r["drop_cs"] for r in results])),
                    drop_object=float(np.mean([r["drop_obj"] for r in results])),
                    per_object={t: dict(success=float(np.mean([r["success"] for r in results if r["obj"] == t])),
@@ -78,4 +81,5 @@ def main(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--episodes", type=int, default=25); ap.add_argument("--videos", type=int, default=2); ap.add_argument("--seed", type=int, default=7); ap.add_argument("--objs", default=",".join(scene.OBJ_TYPES)); ap.add_argument("--from_pinch", action="store_true"); ap.add_argument("--spawn_r", type=float, default=0.02)
+    ap.add_argument("--obj_set", default="", choices=["", "small", "medium"], help="override the checkpoint's object set")
     main(ap.parse_args())
