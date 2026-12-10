@@ -234,3 +234,40 @@ OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and for
 OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
 typing test: 2052/2052 chars, 214.8 wpm, accuracy 0.988, 12/12 passages finished
 rendered iter 6100: 40/40 chars, complete 1.00, accuracy 0.95
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/typing_env.py:92: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/typing_env.py:92: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/typing_env.py:92: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'the' -> 'the'  fingers: t:L middle tip, h:R index tip, e:L middle tip
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'and you' -> 'and you'  fingers: a:L middle tip (after bounce), n:R index tip (after bounce), d:L middle tip (after bounce), _:R thumb tip (after bounce), y:R index tip, o:R index tip, u:R index tip
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'fjdk' -> 'fjdk'  fingers: f:L middle tip (after bounce), j:R index tip (after bounce), d:L middle tip, k:R index tip
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'time sky' -> 'time sky'  fingers: t:L middle tip, i:R index tip, m:R index tip (after bounce), e:L middle tip, _:R thumb tip, s:L middle tip, k:R index tip (after bounce), y:R index tip
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'qzx pal' -> 'qzx pal'  fingers: q:L middle tip, z:L middle tip, x:L middle tip, _:R index tip (after bounce), p:R index tip, a:L middle tip (after bounce), l:R index tip (after bounce)
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  'hello world' -> 'hello world'  fingers: h:R index tip, e:L middle tip (after bounce), l:R index tip, l:R index tip (after bounce), o:R index tip, _:R thumb tip (after bounce), w:L middle tip, o:R index tip, r:L middle tip (after bounce), l:R index tip, d:L middle tip (after bounce)
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+typing test: 2052/2052 chars, 213.0 wpm, accuracy 0.994, 12/12 passages finished
+rendered iter 6200: 40/40 chars, complete 1.00, accuracy 1.00
