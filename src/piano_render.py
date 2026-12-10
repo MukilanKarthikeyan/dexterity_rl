@@ -74,14 +74,20 @@ def frame(env, r, title, slow=1):
 
 
 def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
-    o = env.reset(piece=piece); frames = []; done = False; info = None
+    """roll out a piece; with `video`, also write <video>.wav: the sound of the keys the hands actually pressed"""
+    import piano_audio as PA
+    o = env.reset(piece=piece); frames = []; done = False; info = None; log = PA.KeyLog(env)
     every = max(1, int(round(PE.N_SUB / slow))) if slow > 1 else 0
-    if video and every: env.on_sub = lambda k: frames.append(frame(env, r, title, slow)) if k % every == every - 1 else None
+    def sub(k):
+        log()
+        if video and every and k % every == every - 1: frames.append(frame(env, r, title, slow))
+    env.on_sub = sub
     while not done:
         with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).numpy()
         o, rew, done, info = env.step(a)
         if video and not every: frames.append(frame(env, r, title))
-    env.on_sub = None
+    env.on_sub = None; events = log.finish(); info = dict(info, played=len(events))
+    if video: PA.synth(events, env.t * PE.DT_CTRL, video.replace(".webm", ".wav"), slow=slow if every else 1.0)
     if video and frames:
         out_fps = 1 / PE.DT_CTRL if not every else 1 / (PE.DT_CTRL / PE.N_SUB * every) / slow
         vw = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
