@@ -1,3 +1,6 @@
 distill start Wed Dec  9 01:27:03 PM PST 2026
 registered checkpoints/chopsticks/student-v5-cams.pt 839e0587df37
 distill done Wed Dec  9 02:18:49 PM PST 2026
+registered checkpoints/chopsticks/teacher-v6-best.pt c6f101cbc249
+registered checkpoints/chopsticks/teacher-v6-last.pt c0e89f19d8a6
+v6 done Wed Dec  9 06:20:48 PM PST 2026
