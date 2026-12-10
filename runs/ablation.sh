@@ -8,7 +8,7 @@ STEPS=${STEPS:-10000000}
 mkdir -p runs/logs
 declare -A GRIP=([A]=current [B]=textbook [C]=textbook [D]=current) HAND=([A]=open [B]=open [C]=fixed [D]=fixed)
 for arm in "$@"; do
-  W=12; pgrep -f "piano_ppo" > /dev/null && W=6
+  np=$(pgrep -fc "piano_ppo.py --out"); W=12; [ "$np" -gt 0 ] && W=6; [ "$np" -gt 8 ] && W=4   # piano trainers own most cores: stay small
   name=abl_${arm}_${GRIP[$arm]}_${HAND[$arm]}
   echo "$name start $(date) workers=$W"
   $C 24G $P src/ppo.py --out runs/$name --grip ${GRIP[$arm]} --hand ${HAND[$arm]} --drop_pen 60 --slip_pen 2 \
