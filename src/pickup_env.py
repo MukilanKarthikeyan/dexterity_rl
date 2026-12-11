@@ -136,6 +136,8 @@ class PickupEnv(E.ChopstickEnv):
         r = float(np.sum(1.5 * np.exp(-err / 0.02) + 1.0 * np.exp(-err / 0.005)))           # dense: approach the grip pose; precise: seat it
         r += 0.3 * sum((1 - tb) * (tc > 0) for tb, tc in zip(on_table, touched))             # sticks carried by the fingers, off the table
         r += 0.05 * sum(min(tc, 3) for tc in touched)                                         # finger contact with each stick
+        r -= 1.0 * sum(tb * (e < 0.02) for tb, e in zip(on_table, err))                      # v2: a seated stick may not lean on the table
+                                                                                              # (v1 seated to ~1 mm but rested a tip on it)
         r -= 0.02 * float(np.sum((a - self.prev_a) ** 2))
         lift = min(d.xpos[self.cs[n][0]][2] for n in self.cs) - scene.TABLE_Z; self.ep["lift"] = max(self.ep["lift"], lift)
         self.best_err = min(self.best_err, float(err.max()))
