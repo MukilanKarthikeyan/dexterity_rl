@@ -104,27 +104,34 @@ def frame(env, r, title, slow=1):
 
 
 def play(env, pol, piece, r=None, video=None, title="", slow=1.0, fps=25):
-    """roll out a piece; with `video`, also write <video>.wav: the sound of the keys the hands actually pressed"""
+    """roll out a piece; with `video`, also write <video>.wav: the sound of the keys the hands actually pressed.
+    Frames are written to disk as they are made (a long piece at 50 Hz no longer fits in memory); returns 4 thumbnails."""
     import piano_audio as PA
-    o = env.reset(piece=piece); frames = []; done = False; info = None; log = PA.make_log(env)
+    o = env.reset(piece=piece); done = False; info = None; log = PA.make_log(env)
     every = max(1, int(round(env.nsub / slow))) if slow > 1 else 0
+    out_fps = 1 / env.dt if not every else 1 / (env.dt / env.nsub * every) / slow
+    st = dict(vw=None, n=0, thumbs=[])
+    def emit():
+        f = frame(env, r, title, slow if every else 1)
+        if st["vw"] is None: st["vw"] = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (f.shape[1], f.shape[0]))
+        st["vw"].write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
+        if st["n"] % 25 == 0: st["thumbs"].append(cv2.resize(f, (f.shape[1] // 3, f.shape[0] // 3)))
+        st["n"] += 1
     def sub(k):
         log()
-        if video and every and k % every == every - 1: frames.append(frame(env, r, title, slow))
+        if video and every and k % every == every - 1: emit()
     env.on_sub = sub
     while not done:
         with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).numpy()
         o, rew, done, info = env.step(a)
-        if video and not every: frames.append(frame(env, r, title))
+        if video and not every: emit()
     env.on_sub = None; events = log.finish(); info = dict(info, played=len(events))
     if video: PA.synth(events, env.t * env.dt, video.replace(".webm", ".wav"), slow=slow if every else 1.0)
-    if video and frames:
-        out_fps = 1 / env.dt if not every else 1 / (env.dt / env.nsub * every) / slow
-        vw = cv2.VideoWriter(video, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
-        for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
-        vw.release()
+    if st["vw"] is not None:
+        st["vw"].release()
         PA.mux(video, video.replace(".webm", ".wav"))          # one file with picture and sound (the .wav stays alongside)
-    return info, frames
+    th = st["thumbs"]
+    return info, [th[j] for j in np.linspace(0, len(th) - 1, 4).astype(int)] if th else []
 
 
 def render(ckpt, out, names=None, slow=4.0, video=True):
@@ -141,8 +148,7 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
         print(f"  {nm:22s} F1 {info['f1']:.3f}  precision {info['precision']:.3f}  recall {info['recall']:.3f}"
               + (f"  sounded F1 {info['sf1']:.3f}" if 'sf1' in info else "") + (f"  right finger {info['right_finger']:.2f}, {info['fingers_used']:.0f} fingers" if 'right_finger' in info else ""), flush=True)
         if fr:
-            idx = np.linspace(0, len(fr) - 1, 4).astype(int)
-            sheet.append(np.concatenate([cv2.resize(fr[j], (fr[j].shape[1] // 3, fr[j].shape[0] // 3)) for j in idx], 1))
+            sheet.append(np.concatenate(fr, 1))
     if video and slow > 1:
         nm = (names or ["twinkle-right"])[0] if names else "twinkle-right"
         play(env, pol, P[nm], r, os.path.join(out, f"slow{slow:g}_{nm}.webm"), nm, slow=slow)
