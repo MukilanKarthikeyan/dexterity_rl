@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3/piano_05400.pt",
+ "iter": 5400,
+ "steps": 16591872,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 296.35097786817835,
+   "precision": 0.7125,
+   "recall": 0.6063829787234043,
+   "f1": 0.6551724137931034,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.02119429780241271,
+   "unstable": 0.0,
+   "played": 13.0
+  },
+  "d-major-scale-right": {
+   "ret": 253.3073229541418,
+   "precision": 0.7070707070707071,
+   "recall": 0.3723404255319149,
+   "f1": 0.4878048780487805,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.01724958959630981,
+   "unstable": 0.0,
+   "played": 12.0
+  },
+  "twinkle-right": {
+   "ret": 104.86911512380743,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.023939230453255946,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "c-major-scale-both": {
+   "ret": 202.7956215135689,
+   "precision": 0.78125,
+   "recall": 0.13297872340425532,
+   "f1": 0.22727272727272727,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.03119579629001203,
+   "unstable": 0.0,
+   "played": 16.0
+  },
+  "d-major-scale-both": {
+   "ret": 186.3706971651073,
+   "precision": 0.5614035087719298,
+   "recall": 0.0851063829787234,
+   "f1": 0.14780600461893764,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.04311816575946701,
+   "unstable": 0.0,
+   "played": 16.0
+  },
+  "chord-progression": {
+   "ret": 25.529818114056507,
+   "precision": 0.039473684210526314,
+   "recall": 0.0075,
+   "f1": 0.012605042016806721,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.0314399751055106,
+   "unstable": 0.0,
+   "played": 11.0
+  },
+  "twinkle-rousseau": {
+   "ret": 148.63002231595772,
+   "precision": 0.3333333333333333,
+   "recall": 0.058823529411764705,
+   "f1": 0.1,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.017705816115402385,
+   "unstable": 0.0,
+   "played": 17.0
+  },
+  "nocturne-rousseau": {
+   "ret": 438.1009473546439,
+   "precision": 0.5308219178082192,
+   "recall": 0.09117647058823529,
+   "f1": 0.15562248995983935,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.02967356369855271,
+   "unstable": 0.0,
+   "played": 53.0
+  }
+ },
+ "mean_f1": 0.22328544446377435
+}

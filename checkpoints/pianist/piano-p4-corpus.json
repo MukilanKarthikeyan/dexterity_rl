@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p4-corpus",
+ "file": "checkpoints/pianist/piano-p4-corpus.pt",
+ "source": "runs/piano_v4c/piano_last.pt",
+ "sha256": "c77c3a446ed394c12b4f2f556593a4f30397a55156a541dfb81fc9df7e63a0c8",
+ "bytes": 6712501,
+ "registered": "2026-12-10T20:54:20-08:00",
+ "steps": 37699584,
+ "iter": 12271,
+ "obs_dim": 1306,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (1306)",
+ "params": 1673705,
+ "eval": null,
+ "notes": "reward p4, exercises + scales + real-music corpus (auto-fingered)"
+}

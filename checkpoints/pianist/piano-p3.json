@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p3",
+ "file": "checkpoints/pianist/piano-p3.pt",
+ "source": "runs/piano_v3/piano_last.pt",
+ "sha256": "e7392e926b9cfa4eba849663f732f4e457578cd06191d2b36f350fa1dce4555a",
+ "bytes": 6712501,
+ "registered": "2026-12-10T11:04:42-08:00",
+ "steps": 30068736,
+ "iter": 9787,
+ "obs_dim": 1306,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (1306)",
+ "params": 1673705,
+ "eval": null,
+ "notes": "reward p3, random five-finger exercises"
+}

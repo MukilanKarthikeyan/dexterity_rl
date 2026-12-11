@@ -1,0 +1,696 @@
+WARNINGWARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent vimpratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+alue
+
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNINGWARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent vimpratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+alue
+
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+iter=0 steps=3072 time_min=0.0415 fps=1.23e+03 episodes=2 ret=-2.45 value_loss=32.6 kl=0.017 std=0.301 f1=0 precision=0 recall=0 energy=0.0624 notes=0 right_finger=0 fingers_used=0 level=0 n_cur=2 unstable=0
+iter=10 steps=33792 time_min=0.382 fps=1.48e+03 episodes=51 ret=180 value_loss=23.9 kl=0.0106 std=0.301 f1=0.000465 precision=0.0379 recall=0.000234 energy=0.0619 notes=12.9 right_finger=0 fingers_used=0.137 level=0 n_cur=51 unstable=0
+iter=20 steps=64512 time_min=0.726 fps=1.48e+03 episodes=126 ret=163 value_loss=29.1 kl=0.0119 std=0.301 f1=0.000644 precision=0.0379 recall=0.000326 energy=0.0619 notes=14 right_finger=0.0317 fingers_used=0.151 level=0 n_cur=126 unstable=0
+iter=30 steps=95232 time_min=1.07 fps=1.48e+03 episodes=199 ret=159 value_loss=25.4 kl=0.0119 std=0.301 f1=0.00144 precision=0.0566 recall=0.000738 energy=0.0621 notes=14 right_finger=0.0389 fingers_used=0.231 level=0 n_cur=199 unstable=0
+iter=40 steps=125952 time_min=1.42 fps=1.48e+03 episodes=270 ret=160 value_loss=33.2 kl=0.0176 std=0.301 f1=0.00158 precision=0.0623 recall=0.000807 energy=0.0623 notes=14.3 right_finger=0.0435 fingers_used=0.252 level=0 n_cur=270 unstable=0
+iter=50 steps=156672 time_min=1.76 fps=1.48e+03 episodes=344 ret=163 value_loss=30.4 kl=0.0194 std=0.3 f1=0.0019 precision=0.0631 recall=0.000975 energy=0.0624 notes=14.1 right_finger=0.0448 fingers_used=0.279 level=0 n_cur=344 unstable=0
+iter=60 steps=187392 time_min=2.11 fps=1.48e+03 episodes=410 ret=164 value_loss=26.5 kl=0.0134 std=0.3 f1=0.00216 precision=0.0641 recall=0.00111 energy=0.0625 notes=14.3 right_finger=0.0547 fingers_used=0.32 level=0 n_cur=410 unstable=0
+iter=70 steps=218112 time_min=2.47 fps=1.47e+03 episodes=487 ret=164 value_loss=28 kl=0.00866 std=0.3 f1=0.00253 precision=0.0661 recall=0.00131 energy=0.0626 notes=14.3 right_finger=0.058 fingers_used=0.355 level=0 n_cur=487 unstable=0
+iter=80 steps=248832 time_min=2.82 fps=1.47e+03 episodes=557 ret=164 value_loss=34.7 kl=0.00669 std=0.3 f1=0.00288 precision=0.0672 recall=0.00149 energy=0.0626 notes=14.3 right_finger=0.0615 fingers_used=0.399 level=0 n_cur=557 unstable=0
+iter=90 steps=279552 time_min=3.18 fps=1.47e+03 episodes=627 ret=167 value_loss=21 kl=0.00907 std=0.3 f1=0.00323 precision=0.0679 recall=0.00168 energy=0.0627 notes=14.4 right_finger=0.0674 fingers_used=0.435 level=0 n_cur=627 unstable=0
+iter=100 steps=310272 time_min=3.53 fps=1.47e+03 episodes=698 ret=169 value_loss=27.9 kl=0.0243 std=0.3 f1=0.00374 precision=0.0697 recall=0.00195 energy=0.0628 notes=14.4 right_finger=0.0627 fingers_used=0.476 level=0 n_cur=698 unstable=0
+iter=110 steps=340992 time_min=3.88 fps=1.46e+03 episodes=773 ret=170 value_loss=32.5 kl=0.00772 std=0.299 f1=0.00386 precision=0.0701 recall=0.00202 energy=0.0629 notes=14.2 right_finger=0.0633 fingers_used=0.488 level=0 n_cur=773 unstable=0
+iter=120 steps=371712 time_min=4.24 fps=1.46e+03 episodes=800 ret=171 value_loss=36.3 kl=0.0073 std=0.299 f1=0.00434 precision=0.0747 recall=0.00227 energy=0.0631 notes=14.5 right_finger=0.0737 fingers_used=0.539 level=0 n_cur=800 unstable=0
+iter=130 steps=402432 time_min=4.59 fps=1.46e+03 episodes=800 ret=174 value_loss=29.4 kl=0.0143 std=0.299 f1=0.00493 precision=0.0806 recall=0.00258 energy=0.0633 notes=14.3 right_finger=0.0819 fingers_used=0.604 level=0 n_cur=800 unstable=0
+iter=140 steps=433152 time_min=4.94 fps=1.46e+03 episodes=800 ret=179 value_loss=27.4 kl=0.0165 std=0.299 f1=0.00535 precision=0.0827 recall=0.0028 energy=0.0635 notes=14.4 right_finger=0.0899 fingers_used=0.657 level=0 n_cur=800 unstable=0
+iter=150 steps=463872 time_min=5.3 fps=1.46e+03 episodes=800 ret=184 value_loss=35.5 kl=0.0169 std=0.299 f1=0.00555 precision=0.0842 recall=0.00291 energy=0.0637 notes=14.5 right_finger=0.0951 fingers_used=0.679 level=0 n_cur=800 unstable=0
+iter=160 steps=494592 time_min=5.66 fps=1.46e+03 episodes=800 ret=188 value_loss=42 kl=0.0113 std=0.299 f1=0.00585 precision=0.0857 recall=0.00307 energy=0.0638 notes=14.3 right_finger=0.11 fingers_used=0.711 level=0 n_cur=800 unstable=0
+iter=170 steps=525312 time_min=6.01 fps=1.46e+03 episodes=800 ret=189 value_loss=23.4 kl=0.0125 std=0.299 f1=0.00617 precision=0.0868 recall=0.00324 energy=0.064 notes=14.1 right_finger=0.114 fingers_used=0.749 level=0 n_cur=800 unstable=0
+iter=180 steps=556032 time_min=6.37 fps=1.46e+03 episodes=800 ret=194 value_loss=30.9 kl=0.0116 std=0.299 f1=0.00639 precision=0.0893 recall=0.00336 energy=0.0642 notes=13.9 right_finger=0.12 fingers_used=0.78 level=0 n_cur=800 unstable=0
+iter=190 steps=586752 time_min=6.73 fps=1.45e+03 episodes=800 ret=198 value_loss=40.6 kl=0.018 std=0.298 f1=0.00675 precision=0.092 recall=0.00355 energy=0.0644 notes=13.8 right_finger=0.129 fingers_used=0.804 level=0 n_cur=800 unstable=0
+iter=200 steps=617472 time_min=7.08 fps=1.45e+03 episodes=800 ret=202 value_loss=32.9 kl=0.0146 std=0.298 f1=0.00691 precision=0.0936 recall=0.00364 energy=0.0646 notes=13.8 right_finger=0.138 fingers_used=0.809 level=0 n_cur=800 unstable=0
+iter=210 steps=648192 time_min=7.44 fps=1.45e+03 episodes=800 ret=207 value_loss=37.1 kl=0.0122 std=0.298 f1=0.00772 precision=0.101 recall=0.00407 energy=0.0648 notes=13.7 right_finger=0.155 fingers_used=0.869 level=0 n_cur=800 unstable=0
+iter=220 steps=678912 time_min=7.8 fps=1.45e+03 episodes=800 ret=211 value_loss=45.9 kl=0.0159 std=0.298 f1=0.00853 precision=0.104 recall=0.00453 energy=0.065 notes=13.8 right_finger=0.166 fingers_used=0.926 level=0 n_cur=800 unstable=0
+iter=230 steps=709632 time_min=8.17 fps=1.45e+03 episodes=800 ret=219 value_loss=46.5 kl=0.011 std=0.298 f1=0.00962 precision=0.109 recall=0.00515 energy=0.0651 notes=13.5 right_finger=0.177 fingers_used=0.986 level=0 n_cur=800 unstable=0
+iter=240 steps=740352 time_min=8.52 fps=1.45e+03 episodes=800 ret=223 value_loss=38.7 kl=0.00614 std=0.298 f1=0.0106 precision=0.114 recall=0.00571 energy=0.0653 notes=13.6 right_finger=0.189 fingers_used=1.04 level=0 n_cur=800 unstable=0
+iter=250 steps=771072 time_min=8.88 fps=1.45e+03 episodes=800 ret=227 value_loss=34.1 kl=0.0112 std=0.298 f1=0.0117 precision=0.114 recall=0.00633 energy=0.0655 notes=13.5 right_finger=0.2 fingers_used=1.09 level=0 n_cur=800 unstable=0
+iter=260 steps=801792 time_min=9.24 fps=1.45e+03 episodes=800 ret=230 value_loss=30.2 kl=0.0178 std=0.298 f1=0.0136 precision=0.118 recall=0.00745 energy=0.0656 notes=13.3 right_finger=0.209 fingers_used=1.17 level=0 n_cur=800 unstable=0
+iter=270 steps=832512 time_min=9.6 fps=1.45e+03 episodes=800 ret=234 value_loss=41 kl=0.0183 std=0.298 f1=0.0147 precision=0.121 recall=0.00813 energy=0.0656 notes=13.3 right_finger=0.214 fingers_used=1.24 level=0 n_cur=800 unstable=0
+iter=280 steps=863232 time_min=9.96 fps=1.44e+03 episodes=800 ret=241 value_loss=40.1 kl=0.0127 std=0.297 f1=0.0167 precision=0.125 recall=0.00934 energy=0.0658 notes=13.4 right_finger=0.226 fingers_used=1.33 level=0 n_cur=800 unstable=0
+iter=290 steps=893952 time_min=10.3 fps=1.44e+03 episodes=800 ret=246 value_loss=31 kl=0.0115 std=0.297 f1=0.0176 precision=0.128 recall=0.00988 energy=0.066 notes=13.6 right_finger=0.244 fingers_used=1.38 level=0 n_cur=800 unstable=0
+iter=300 steps=924672 time_min=10.7 fps=1.44e+03 episodes=800 ret=249 value_loss=33.5 kl=0.0118 std=0.297 f1=0.0181 precision=0.128 recall=0.0101 energy=0.0661 notes=13.7 right_finger=0.248 fingers_used=1.4 level=0 n_cur=800 unstable=0
+iter=310 steps=955392 time_min=11 fps=1.44e+03 episodes=800 ret=252 value_loss=35 kl=0.0173 std=0.297 f1=0.0192 precision=0.132 recall=0.0108 energy=0.0662 notes=13.7 right_finger=0.256 fingers_used=1.45 level=0 n_cur=800 unstable=0
+iter=320 steps=986112 time_min=11.4 fps=1.44e+03 episodes=800 ret=254 value_loss=51.8 kl=0.012 std=0.297 f1=0.0197 precision=0.132 recall=0.0111 energy=0.0664 notes=13.7 right_finger=0.258 fingers_used=1.46 level=0 n_cur=800 unstable=0
+iter=330 steps=1016832 time_min=11.8 fps=1.44e+03 episodes=800 ret=259 value_loss=44.2 kl=0.0126 std=0.297 f1=0.0204 precision=0.137 recall=0.0115 energy=0.0666 notes=13.8 right_finger=0.268 fingers_used=1.5 level=0 n_cur=800 unstable=0
+iter=340 steps=1047552 time_min=12.1 fps=1.44e+03 episodes=800 ret=262 value_loss=49.5 kl=0.0145 std=0.297 f1=0.021 precision=0.14 recall=0.0119 energy=0.0668 notes=13.8 right_finger=0.275 fingers_used=1.53 level=0 n_cur=800 unstable=0
+iter=350 steps=1078272 time_min=12.5 fps=1.44e+03 episodes=800 ret=267 value_loss=57.7 kl=0.00545 std=0.297 f1=0.022 precision=0.143 recall=0.0124 energy=0.067 notes=13.7 right_finger=0.282 fingers_used=1.55 level=0 n_cur=800 unstable=0
+iter=360 steps=1108992 time_min=12.9 fps=1.44e+03 episodes=800 ret=270 value_loss=40.4 kl=0.00665 std=0.297 f1=0.0236 precision=0.148 recall=0.0134 energy=0.0672 notes=13.8 right_finger=0.278 fingers_used=1.61 level=0 n_cur=800 unstable=0
+iter=370 steps=1139712 time_min=13.3 fps=1.43e+03 episodes=800 ret=274 value_loss=61.5 kl=0.0106 std=0.296 f1=0.0243 precision=0.149 recall=0.0139 energy=0.0673 notes=13.8 right_finger=0.287 fingers_used=1.65 level=0 n_cur=800 unstable=0
+iter=380 steps=1170432 time_min=13.6 fps=1.43e+03 episodes=800 ret=277 value_loss=43.6 kl=0.0168 std=0.296 f1=0.0259 precision=0.154 recall=0.0149 energy=0.0675 notes=13.8 right_finger=0.289 fingers_used=1.69 level=0 n_cur=800 unstable=0
+iter=390 steps=1201152 time_min=14.1 fps=1.42e+03 episodes=800 ret=279 value_loss=56.4 kl=0.00754 std=0.296 f1=0.0263 precision=0.156 recall=0.0152 energy=0.0677 notes=14 right_finger=0.292 fingers_used=1.7 level=0 n_cur=800 unstable=0
+iter=400 steps=1231872 time_min=14.5 fps=1.42e+03 episodes=800 ret=283 value_loss=52 kl=0.00567 std=0.296 f1=0.0287 precision=0.161 recall=0.0166 energy=0.0678 notes=13.9 right_finger=0.296 fingers_used=1.73 level=0 n_cur=800 unstable=0
+iter=410 steps=1262592 time_min=14.9 fps=1.42e+03 episodes=800 ret=288 value_loss=65.9 kl=0.015 std=0.296 f1=0.0324 precision=0.17 recall=0.019 energy=0.0679 notes=13.9 right_finger=0.316 fingers_used=1.85 level=0 n_cur=800 unstable=0
+iter=420 steps=1293312 time_min=15.2 fps=1.41e+03 episodes=800 ret=292 value_loss=42.7 kl=0.0306 std=0.296 f1=0.0342 precision=0.174 recall=0.0201 energy=0.068 notes=13.9 right_finger=0.32 fingers_used=1.92 level=0 n_cur=800 unstable=0
+iter=430 steps=1324032 time_min=15.6 fps=1.41e+03 episodes=800 ret=295 value_loss=61.5 kl=0.0166 std=0.296 f1=0.0368 precision=0.176 recall=0.0219 energy=0.068 notes=13.7 right_finger=0.331 fingers_used=2 level=0 n_cur=800 unstable=0
+iter=440 steps=1354752 time_min=16 fps=1.41e+03 episodes=800 ret=298 value_loss=50.5 kl=0.0119 std=0.296 f1=0.0398 precision=0.178 recall=0.0239 energy=0.068 notes=13.8 right_finger=0.336 fingers_used=2.08 level=0 n_cur=800 unstable=0
+iter=450 steps=1385472 time_min=16.4 fps=1.41e+03 episodes=800 ret=299 value_loss=57.7 kl=0.0209 std=0.296 f1=0.0428 precision=0.178 recall=0.026 energy=0.068 notes=13.7 right_finger=0.337 fingers_used=2.12 level=0 n_cur=800 unstable=0
+iter=460 steps=1416192 time_min=16.8 fps=1.41e+03 episodes=800 ret=300 value_loss=57.5 kl=0.00701 std=0.296 f1=0.0463 precision=0.182 recall=0.0285 energy=0.068 notes=13.7 right_finger=0.341 fingers_used=2.16 level=0 n_cur=800 unstable=0
+iter=470 steps=1446912 time_min=17.2 fps=1.41e+03 episodes=800 ret=303 value_loss=49.3 kl=0.00695 std=0.295 f1=0.0503 precision=0.187 recall=0.0312 energy=0.0679 notes=13.6 right_finger=0.35 fingers_used=2.24 level=0 n_cur=800 unstable=0
+iter=480 steps=1477632 time_min=17.5 fps=1.4e+03 episodes=800 ret=304 value_loss=38.6 kl=0.0141 std=0.295 f1=0.0523 precision=0.19 recall=0.0328 energy=0.0679 notes=13.8 right_finger=0.354 fingers_used=2.27 level=0 n_cur=800 unstable=0
+iter=490 steps=1508352 time_min=17.9 fps=1.4e+03 episodes=800 ret=306 value_loss=61 kl=0.037 std=0.295 f1=0.0537 precision=0.192 recall=0.0338 energy=0.068 notes=13.7 right_finger=0.361 fingers_used=2.29 level=0 n_cur=800 unstable=0
+iter=500 steps=1539072 time_min=18.3 fps=1.4e+03 episodes=800 ret=307 value_loss=42.1 kl=0.016 std=0.295 f1=0.0564 precision=0.199 recall=0.0355 energy=0.068 notes=13.6 right_finger=0.37 fingers_used=2.34 level=0 n_cur=800 unstable=0
+iter=510 steps=1569792 time_min=18.7 fps=1.4e+03 episodes=800 ret=309 value_loss=54.1 kl=0.0279 std=0.295 f1=0.0575 precision=0.203 recall=0.0361 energy=0.068 notes=13.6 right_finger=0.372 fingers_used=2.4 level=0 n_cur=800 unstable=0
+iter=520 steps=1600512 time_min=19.1 fps=1.4e+03 episodes=800 ret=311 value_loss=72.7 kl=0.013 std=0.295 f1=0.0595 precision=0.202 recall=0.0377 energy=0.068 notes=13.6 right_finger=0.361 fingers_used=2.47 level=0 n_cur=800 unstable=0
+iter=530 steps=1631232 time_min=19.5 fps=1.4e+03 episodes=800 ret=313 value_loss=56.1 kl=0.00933 std=0.295 f1=0.0618 precision=0.206 recall=0.0394 energy=0.068 notes=13.6 right_finger=0.367 fingers_used=2.51 level=0 n_cur=800 unstable=0
+iter=540 steps=1661952 time_min=19.9 fps=1.39e+03 episodes=800 ret=315 value_loss=78.1 kl=0.00351 std=0.295 f1=0.0672 precision=0.216 recall=0.0431 energy=0.0681 notes=13.6 right_finger=0.371 fingers_used=2.58 level=0 n_cur=800 unstable=0
+iter=550 steps=1692672 time_min=20.3 fps=1.39e+03 episodes=800 ret=316 value_loss=48.6 kl=0.00918 std=0.295 f1=0.0679 precision=0.217 recall=0.0436 energy=0.0682 notes=13.6 right_finger=0.373 fingers_used=2.58 level=0 n_cur=800 unstable=0
+iter=560 steps=1723392 time_min=20.6 fps=1.39e+03 episodes=800 ret=321 value_loss=41 kl=0.0307 std=0.295 f1=0.072 precision=0.225 recall=0.0465 energy=0.0682 notes=13.4 right_finger=0.384 fingers_used=2.65 level=0 n_cur=800 unstable=0
+iter=570 steps=1754112 time_min=21 fps=1.39e+03 episodes=800 ret=323 value_loss=52 kl=0.0111 std=0.295 f1=0.0735 precision=0.23 recall=0.0473 energy=0.0683 notes=13.4 right_finger=0.377 fingers_used=2.67 level=0 n_cur=800 unstable=0
+iter=580 steps=1784832 time_min=21.4 fps=1.39e+03 episodes=800 ret=323 value_loss=60.5 kl=0.0127 std=0.294 f1=0.0727 precision=0.23 recall=0.0467 energy=0.0684 notes=13.6 right_finger=0.38 fingers_used=2.7 level=0 n_cur=800 unstable=0
+iter=590 steps=1815552 time_min=21.8 fps=1.39e+03 episodes=800 ret=325 value_loss=49.5 kl=0.00985 std=0.294 f1=0.0742 precision=0.234 recall=0.0476 energy=0.0685 notes=13.5 right_finger=0.385 fingers_used=2.71 level=0 n_cur=800 unstable=0

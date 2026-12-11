@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_03300.pt",
+ "iter": 3300,
+ "steps": 6760448,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 11.405050111807489,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.020182173319041593,
+   "unstable": 0.0,
+   "played": 3.0
+  },
+  "d-major-scale-right": {
+   "ret": -0.5631144804046482,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.021659259546286905,
+   "unstable": 0.0,
+   "played": 2.0
+  },
+  "twinkle-right": {
+   "ret": 331.7136290820221,
+   "precision": 0.9254658385093167,
+   "recall": 0.745,
+   "f1": 0.8254847645429363,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.02576262026596081,
+   "unstable": 0.0,
+   "played": 7.0
+  },
+  "c-major-scale-both": {
+   "ret": 8.75037207913413,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.01805841234731457,
+   "unstable": 0.0,
+   "played": 3.0
+  },
+  "d-major-scale-both": {
+   "ret": 5.045576536647992,
+   "precision": 0.125,
+   "recall": 0.007978723404255319,
+   "f1": 0.015,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.024650878492555227,
+   "unstable": 0.0,
+   "played": 7.0
+  },
+  "chord-progression": {
+   "ret": 15.213967055969587,
+   "precision": 0.9230769230769231,
+   "recall": 0.06,
+   "f1": 0.11267605633802816,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.024197047369482166,
+   "unstable": 0.0,
+   "played": 5.0
+  },
+  "twinkle-rousseau": {
+   "ret": 20.530734711654908,
+   "precision": 0.16666666666666666,
+   "recall": 0.0030959752321981426,
+   "f1": 0.0060790273556231,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.013206694187394135,
+   "unstable": 0.0,
+   "played": 8.0
+  },
+  "nocturne-rousseau": {
+   "ret": 35.84003706537819,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.023827034915884747,
+   "unstable": 0.0,
+   "played": 9.0
+  }
+ },
+ "mean_f1": 0.11990498102957345
+}

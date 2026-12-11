@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3/piano_01300.pt",
+ "iter": 1300,
+ "steps": 3996672,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 207.20261995669352,
+   "precision": 0.45,
+   "recall": 0.09574468085106383,
+   "f1": 0.15789473684210525,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.006914349573581783,
+   "unstable": 0.0,
+   "played": 2.0
+  },
+  "d-major-scale-right": {
+   "ret": 201.62071057774838,
+   "precision": 1.0,
+   "recall": 0.047872340425531915,
+   "f1": 0.09137055837563451,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.006177342503182013,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "twinkle-right": {
+   "ret": 167.46399007254982,
+   "precision": 1.0,
+   "recall": 0.085,
+   "f1": 0.1566820276497696,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.006494695474318911,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "c-major-scale-both": {
+   "ret": 176.30765657100778,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.011157093635580045,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "d-major-scale-both": {
+   "ret": 173.0448989611113,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.00984637406063871,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "chord-progression": {
+   "ret": 59.14692648733081,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.0091689739294064,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "twinkle-rousseau": {
+   "ret": 159.09208208614834,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.011831499010127592,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "nocturne-rousseau": {
+   "ret": 411.1488682399656,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.012667490905443253,
+   "unstable": 0.0,
+   "played": 0.0
+  }
+ },
+ "mean_f1": 0.05074341535843867
+}

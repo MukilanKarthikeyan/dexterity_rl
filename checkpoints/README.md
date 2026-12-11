@@ -23,3 +23,7 @@ Tags are never overwritten. Each `.pt` has a `.json` beside it with its source r
 | typing | `typing-t1-mash` | privileged state (286) | 2383872 | 629,225 | – | reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2. |
 | typing | `typing-t2` | privileged state (286) | 3867648 | 629,225 | – | reward t2 (accuracy-weighted), continued from typing-t1-mash |
 | typing | `typing-t3-corpus` | privileged state (286) | 40172544 | 629,225 | – | reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2 |
+| pianist | `piano-p3-16h` | privileged state (1306) | 25474560 | 1,673,705 | – | reward p3, continued 8 h from piano-p3 |
+| pianist | `piano-p3-twinkle` | privileged state (1306) | 16416768 | 1,673,705 | – | reward p3, Twinkle (right hand) only |
+| pianist | `piano-p3` | privileged state (1306) | 30068736 | 1,673,705 | – | reward p3, random five-finger exercises |
+| pianist | `piano-p4-corpus` | privileged state (1306) | 37699584 | 1,673,705 | – | reward p4, exercises + scales + real-music corpus (auto-fingered) |

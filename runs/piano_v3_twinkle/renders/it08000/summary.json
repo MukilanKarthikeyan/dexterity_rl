@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_08000.pt",
+ "iter": 8000,
+ "steps": 16386048,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 9.575889267766485,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.03080910354800002,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "d-major-scale-right": {
+   "ret": -36.78392536246374,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.07097925255875122,
+   "unstable": 0.0,
+   "played": 13.0
+  },
+  "twinkle-right": {
+   "ret": 325.0812971137695,
+   "precision": 0.8654970760233918,
+   "recall": 0.74,
+   "f1": 0.797843665768194,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.035273369901740716,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "c-major-scale-both": {
+   "ret": -2.6926665900563416,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.017008717601916006,
+   "unstable": 0.0,
+   "played": 7.0
+  },
+  "d-major-scale-both": {
+   "ret": -14.944151041072438,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.02780449976619772,
+   "unstable": 0.0,
+   "played": 8.0
+  },
+  "chord-progression": {
+   "ret": -18.037730722584634,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.01823476373353472,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "twinkle-rousseau": {
+   "ret": -258.43523782207063,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.02324821418050393,
+   "unstable": 0.0,
+   "played": 11.0
+  },
+  "nocturne-rousseau": {
+   "ret": -52.09968439195669,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.01883773361718891,
+   "unstable": 0.0,
+   "played": 17.0
+  }
+ },
+ "mean_f1": 0.09973045822102425
+}

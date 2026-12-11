@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_00700.pt",
+ "iter": 700,
+ "steps": 1435648,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 0.12443118698771857,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.007310415506191225,
+   "unstable": 0.0,
+   "played": 2.0
+  },
+  "d-major-scale-right": {
+   "ret": -7.3929535282784515,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.008393928543722886,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "twinkle-right": {
+   "ret": 352.8192663177884,
+   "precision": 0.9657534246575342,
+   "recall": 0.705,
+   "f1": 0.815028901734104,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.005517581926128214,
+   "unstable": 0.0,
+   "played": 5.0
+  },
+  "c-major-scale-both": {
+   "ret": -16.265923061678464,
+   "precision": 0.05405405405405406,
+   "recall": 0.005319148936170213,
+   "f1": 0.009685230024213074,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.0073154392273512715,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "d-major-scale-both": {
+   "ret": -17.044026784212246,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.010780684290826488,
+   "unstable": 0.0,
+   "played": 8.0
+  },
+  "chord-progression": {
+   "ret": 37.953287615827236,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.007591075025213119,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "twinkle-rousseau": {
+   "ret": 10.678716571297956,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.0034763617757944004,
+   "unstable": 0.0,
+   "played": 3.0
+  },
+  "nocturne-rousseau": {
+   "ret": -23.575598763828957,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.004498382091001478,
+   "unstable": 0.0,
+   "played": 10.0
+  }
+ },
+ "mean_f1": 0.10308926646978964
+}
