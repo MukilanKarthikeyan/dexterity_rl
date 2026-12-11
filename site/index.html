@@ -122,7 +122,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
  <div class="herov box"><h3 id="heroh">Evaluation rollout</h3><video id="herovid" controls muted loop playsinline autoplay preload="metadata"></video><div class="cap">Top: orbit view with live tip forces and lift. Bottom: the four cameras the deployable student sees (wrist, front, side, top).</div></div>
 </div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#results">Results</a><a href="#progress">Progress</a><a href="#typing">Typing</a><a href="#training">Training curves</a><a href="#videos">Videos</a><a href="#forces">Contact forces</a><a href="#student">Camera student</a><a href="#arch">Architecture</a><a href="#reward">Reward</a><a href="#rewards">Reward iterations</a><a href="#prior">Video prior</a><a href="#model">Physics model</a><a href="#history">What failed</a><a href="#checkpoints">Checkpoints</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#results">Results</a><a href="#progress">Progress</a><a href="#ablation">Grip ablation</a><a href="#typing">Typing</a><a href="#training">Training curves</a><a href="#videos">Videos</a><a href="#forces">Contact forces</a><a href="#student">Camera student</a><a href="#arch">Architecture</a><a href="#reward">Reward</a><a href="#rewards">Reward iterations</a><a href="#prior">Video prior</a><a href="#model">Physics model</a><a href="#history">What failed</a><a href="#checkpoints">Checkpoints</a></nav>
 
 <section class="band" id="results"><div class="wrap">
 <h2>Every shape now clears the bar some of the time; pills succeed three times in four</h2>
@@ -164,6 +164,28 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 <p class="cap" id="pgnote"></p>
 </div></section>
 
+
+<section class="band" id="ablation"><div class="wrap">
+<h2>Grip × hand ablation: the demo video's textbook grip wins on small objects only when the fingers are locked to one motion</h2>
+<p>Does the demo video's 95% come from its textbook grip, from its barely-moving fingers, or from both? Four arms, each trained from scratch with the same budget (10M steps, 48 envs, PPO seed 0, v6 reward and curriculum), crossing two grips with two hands. The open hand drives all 26 joints. The fixed hand is the wrist (6-D) plus one finger synergy. Each arm's last checkpoint was evaluated on 200 episodes per cell (25 episodes × 4 objects × 2 seeds). The medium objects (3–5 cm, uneven proportions) were never trained on.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Arm</th><th>Grip</th><th>Hand</th><th>Small (trained)</th><th>Medium (unseen)</th><th>Object drops, small</th></tr></thead>
+<tbody>
+<tr><td data-l="Arm"><b>A</b></td><td data-l="Grip">current (palm-crossing)</td><td data-l="Hand">open, 26-D</td><td data-l="Small">82% <span class="cap">[76–86]</span></td><td data-l="Medium">52% <span class="cap">[45–58]</span></td><td data-l="Drops">12.5%</td></tr>
+<tr><td data-l="Arm"><b>B</b></td><td data-l="Grip">textbook (as in the video)</td><td data-l="Hand">open, 26-D</td><td data-l="Small"><b>0%</b> <span class="cap">[0–2]</span></td><td data-l="Medium">0% <span class="cap">[0–2]</span></td><td data-l="Drops">0%</td></tr>
+<tr><td data-l="Arm"><b>C</b></td><td data-l="Grip">textbook (as in the video)</td><td data-l="Hand">fixed, 7-D</td><td data-l="Small"><b>88%</b> <span class="cap">[83–92]</span></td><td data-l="Medium">25% <span class="cap">[20–31]</span></td><td data-l="Drops">2.5%</td></tr>
+<tr><td data-l="Arm"><b>D</b></td><td data-l="Grip">current (palm-crossing)</td><td data-l="Hand">fixed, 7-D</td><td data-l="Small">80% <span class="cap">[73–85]</span></td><td data-l="Medium">18% <span class="cap">[14–24]</span></td><td data-l="Drops">5.0%</td></tr>
+<tr><td data-l="Arm">v6-last (reference)</td><td data-l="Grip">current</td><td data-l="Hand">open, 26-D</td><td data-l="Small">90% <span class="cap">[86–94]</span></td><td data-l="Medium">54% <span class="cap">[47–61]</span></td><td data-l="Drops">5.5%</td></tr>
+</tbody></table></div>
+<p class="cap">Brackets: 95% Wilson intervals. v6-last trained longer (from teacher v5 plus 4 h with a pinch-state pool), so it is a reference, not a step-matched arm.</p>
+<ul>
+<li><b>The video's recipe (C) is the best arm on small objects:</b> 88%, with the fewest drops. That is 6 points above A (the intervals overlap slightly), and it drops the object 5× less often.</li>
+<li><b>Neither factor alone explains it.</b> With all fingers free, the textbook grip (B) never learned to pinch. Random finger exploration keeps breaking the fragile thumb–index pinch. The palm-crossing grip learns with either hand (A ≈ D).</li>
+<li><b>Locking the fingers hurts on larger objects:</b> 52% (A) against 18% (D) and 25% (C). Part of the cause is mechanical: one synergy opens the tips only about 30–37 mm.</li>
+<li><b>Caveat:</b> each arm was trained once. B's failure is an exploration failure, so it may depend on the seed; two more seeds and smaller initial finger noise would settle it.</li>
+</ul>
+<p><a href="https://claude.ai/artifact/VPuoLxRKZai7aUZ8wRTWR4">Open the grip ablation viewer</a>: clips of every arm × training stage × object.</p>
+</div></section>
 
 <section class="band" id="typing"><div class="wrap">
 <h2 id="tyh">Two-hand typing on a standard keyboard</h2>
