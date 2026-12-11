@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wuji dexterity technical report</title>
+<meta name="claude:search" content="An internal technical report, laid out like a research preprint, on training a simulated five-finger robot hand with reinforcement learning for chopsticks, flicking, typing and piano. It lists every model trained, each network architecture, what was reused across tasks, how the grip-by-fingers ablation was controlled, and the evaluation protocol. Serif paper typography with numbered sections, tables, a lineage figure of all training runs and a results chart with confidence intervals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a draft preprint for the team; dense, exact, honest about what was and wasn't controlled
+   IDEA an arXiv-style paper: title block, abstract, numbered sections, booktabs tables, numbered figures
+   PICTURE Figure 1, the lineage of all 28 training runs by task (warm starts, distillation); Figure 2, the 2x2 ablation with intervals
+   COLOUR white paper, black ink, one ink-blue for links and figure marks; ablation arms keep the viewer's four colours
+   TYPE Source Serif 4 for text, Inter for figure labels and tables
+   LAYOUT single 760px column like a one-column preprint; figures and tables may widen to 1080px; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--ink:light-dark(#141414,#e7e7ea);--mut:light-dark(#5d6066,#a1a4ad);--rule:light-dark(#1d1d1d,#c9cbd1);--hair:light-dark(#d8d9dd,#30323a);--blue:light-dark(#1b4fbf,#8fb0ff);--tint:light-dark(#f3f5fa,#181b23);
+--A:#3a91e8;--B:#c45ac8;--C:#5aa83a;--D:#e3823e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.col{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.wide{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:48px 0 8px;text-align:center}
+.draft{font:500 13px/1.4 Inter,sans-serif;color:var(--mut);margin:0 0 18px}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 auto;max-width:22ch;text-wrap:balance;font-weight:700}
+.meta{font:15px/1.5 "Source Serif 4",serif;color:var(--mut);margin-top:14px}
+.abs{margin:30px auto 0;max-width:660px;font-size:16px;text-align:left}
+.abs b{font-variant:small-caps;letter-spacing:.03em}
+nav{margin:26px 0 6px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:8px 0;overflow-x:auto;white-space:nowrap;font:14px Inter,sans-serif}
+nav a{color:var(--blue);text-decoration:none;margin-right:16px}
+h2{font-size:23px;line-height:1.25;margin:40px 0 10px;font-weight:700}
+h3{font-size:18px;margin:24px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--tint);padding:0 3px;border-radius:3px}
+ul,ol{padding-left:22px;margin:0 0 12px}li{margin-bottom:4px}
+figure{margin:26px 0 30px}
+figcaption{font:15px/1.5 "Source Serif 4",serif;color:var(--ink);margin-top:10px}
+figcaption b{font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Inter,sans-serif;font-variant-numeric:tabular-nums}
+thead th{border-top:1.5px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600;text-align:left;padding:7px 8px;vertical-align:bottom}
+tbody td{padding:5px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tbody tr:last-child td{border-bottom:1.5px solid var(--rule)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.grp{font-weight:600;background:var(--tint)}
+.lane{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--hair);font:14px/1.3 Inter,sans-serif}
+.lane:first-child{border-top:1.5px solid var(--rule)}.lane:last-child{border-bottom:1.5px solid var(--rule)}
+.ln{font-weight:600}.ln span{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.run{border:1.5px solid var(--ink);border-radius:5px;padding:3px 7px;background:var(--bg);white-space:nowrap}
+.run small{color:var(--mut);margin-left:4px;font-size:12px}
+.run.x{border-style:dashed;color:var(--mut)}
+.run.best{background:var(--ink);color:var(--bg)}.run.best small{color:var(--bg);opacity:.75}
+.arr{color:var(--mut);padding:0 2px}
+.key{font:13px Inter,sans-serif;color:var(--mut);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.bars{font:14px/1.3 Inter,sans-serif}
+.bh{display:grid;grid-template-columns:12em minmax(0,1fr) minmax(0,1fr);gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.br{display:grid;grid-template-columns:12em minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair)}
+.br:last-child{border-bottom:1.5px solid var(--rule)}
+.trk{position:relative;height:22px;background:var(--tint);border-radius:3px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;opacity:.9}
+.ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.ci::before,.ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--ink)}.ci::before{left:0}.ci::after{right:0}
+.val{position:absolute;top:2px;font-weight:600;white-space:nowrap}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr)}.bh{display:none}.br{grid-template-columns:minmax(0,1fr)}.br .trk::before{content:attr(data-l);position:absolute;right:4px;top:3px;font-size:12px;color:var(--mut)}table{font-size:13px}}
+.eq{font-style:italic;text-align:center;margin:8px 0 14px}
+footer{margin:46px 0 60px;padding-top:12px;border-top:1px solid var(--hair);font:13px/1.5 Inter,sans-serif;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="col">
+  <p class="draft">Internal technical report · working draft, not for publication · 11 December 2026</p>
+  <h1>Learning dexterous tool use with a five-finger hand from video priors: chopsticks, flicking, typing and piano</h1>
+  <p class="meta">Simulation study with the Wuji hand in MuJoCo · privileged PPO teachers, a vision student, and a controlled grip ablation</p>
+  <div class="abs"><p><b>Abstract.</b> We train a simulated 20-joint Wuji hand on a 6-DoF wrist to pick up 0.6–2.4 cm objects with two free, pointed chopsticks, using human video as the only prior, and then reuse the same training stack for three more skills: flicking (carrom and paper football), two-hand typing and two-hand piano. Across four tasks plus two chopstick side studies we trained 28 policy runs: 24 PPO runs on privileged simulator state, 2 vision students distilled by DAgger, and 2 runs of a chopstick pick-up stage, all with one shared actor-critic design. The best chopstick teacher succeeds in 90% of 200 episodes (95% CI 86–94%); its vision student reaches 21%. A step-matched 2×2 ablation of grip (palm-crossing vs. textbook) and fingers (free 26-D vs. one-synergy 7-D) shows the textbook grip only works with fixed fingers (88% vs. 0%), while the palm-crossing grip learns either way (82% vs. 80%). We describe the procedure, every model and how comparisons were controlled, and list what is not yet controlled.</p></div>
+  <nav class="scroll" aria-label="Sections"><a href="#s1">1 Setup</a><a href="#s2">2 Procedure</a><a href="#s3">3 Models</a><a href="#s4">4 Architectures</a><a href="#s5">5 Reuse</a><a href="#s6">6 Ablations</a><a href="#s7">7 Evaluation</a><a href="#s8">8 Results</a><a href="#s9">9 Limitations</a><a href="#s10">10 Artifacts</a></nav>
+</header>
+
+<main>
+<section class="col" id="s1">
+  <h2>1 Platform and tasks</h2>
+  <p><b>Simulator and hand.</b> MuJoCo with 2 ms physics. The Wuji hand2 model (MIT licence) has 20 position-servoed finger joints (4 per finger) on a 6-DoF wrist (3 translations, 3 rotations), also position-servoed. Its finger actuators are weak: 0.3 N·m at the middle and end joints, 2 N·m at the knuckles. This shaped several design choices.</p>
+  <p><b>Tasks.</b></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Task</th><th>Hands</th><th class="n">Control</th><th>Episode</th><th>Success</th></tr></thead>
+    <tbody>
+      <tr><td>Chopsticks</td><td>1 (right), two free 23 cm pointed sticks</td><td class="n">25 Hz</td><td>8 s</td><td>object ≥ 6 cm above rest, held 1 s, both sticks still in the hand</td></tr>
+      <tr><td>Chopstick pick-up stage</td><td>1, sticks start loose or on the table</td><td class="n">25 Hz</td><td>6–12 s</td><td>both sticks within 8 mm of the grip pose, off the table, 1 s</td></tr>
+      <tr><td>Flicking</td><td>1, palm down</td><td class="n">100 Hz</td><td>0.6 s</td><td>carrom: coin pocketed; paper football: field goal</td></tr>
+      <tr><td>Typing</td><td>2, ANSI keyboard (19.05 mm pitch)</td><td class="n">50 Hz</td><td>prompt length</td><td>keys pressed in order; accuracy and words per minute</td></tr>
+      <tr><td>Piano</td><td>2, RoboPianist keyboard, weighted keys</td><td class="n">25 Hz</td><td>piece length</td><td>note F1 against the score</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:12px">Chopstick objects are cylinders, cubes, spheres and capsules ("pills"), 0.6–2.4 cm, with density 400–1100 kg/m³ and friction 0.5–1.0 drawn per episode. Pills are sampled twice as often. A medium set (3–5 cm, uneven proportions, 200–600 kg/m³) is used only for out-of-distribution evaluation.</p>
+</section>
+
+<section class="col" id="s2">
+  <h2>2 Experimental procedure</h2>
+  <h3>2.1 Human prior from video</h3>
+  <p>The only human input is video. We ran MediaPipe hand tracking on three CC0 Wikimedia Commons clips of people eating with chopsticks. MediaPipe's world landmarks are left-handed (z is flipped), and its "Left" label is the subject's right hand. We retargeted the landmarks to the 20 Wuji joints and fit a Gaussian over hand poses (mean, covariance, principal components). The prior is used twice: to parameterise the grip search, and as a reward term penalising Mahalanobis distance from the prior mean (weight 0.003).</p>
+  <h3>2.2 Grip synthesis</h3>
+  <p>Policies start each episode already holding the sticks in a synthesised, physically settled grip.</p>
+  <ul>
+    <li><b>Main-line grip ("current", palm-crossing):</b> a cross-entropy method (CEM; population 140, 40 iterations) over the prior's principal-component coefficients and the stick anchor points. Each candidate closes on the sticks, holds, goes through 8 wrist rotations of ±0.7 rad, then opens and closes with index and middle. The score penalises stick slip, tip gap, penetration and prior distance. Result: worst slip 14 mm, tips close to 3 mm.</li>
+    <li><b>Ablation grip ("textbook", demo-video style):</b> thumb up; the lower stick sits in the thumb–index web and rests on the ring finger, and the upper stick is pinched by the thumb pad and index pad. It took a two-stage search:
+      <ol>
+        <li>A geometric CEM over 34 parameters (joint offsets, anchors, overhang, squeeze) making the required finger–stick contacts touch without penetration, with the thumb and index on opposite sides of the upper stick.</li>
+        <li>A physics CEM in which the sticks are heavily damped while the fingers close (a closed-loop, Jacobian-directed squeeze every 50 ms), then released as gravity ramps in.</li>
+      </ol>
+      Result: thumb on the upper stick 99% of the time, worst slip 19 mm under ±0.5 rad shakes.</li>
+  </ul>
+  <h3>2.3 Teachers: PPO on privileged state</h3>
+  <p>Teachers see simulator state: joint angles and velocities, stick and object poses in the hand frame, contact forces, object size and type. They output wrist deltas (8 mm and 0.04 rad per step) and absolute finger targets around the grip: <span class="eq">q<sub>target</sub> = q<sub>grip</sub> + 1.2 σ<sub>prior</sub> · a,  a ∈ [−1, 1]<sup>20</sup></span>.</p>
+  <p>Training is PPO with subprocess MuJoCo workers and a GPU learner. The chopsticks curriculum first raises the success height from 3 to 6 cm, then widens the object spawn disc from 2 to 6 cm, advancing when training success exceeds 0.4.</p>
+  <p>From v4 to v6, 30% of episodes started from a pool of harvested pinch states. These are states where an earlier teacher held an object between the tips.</p>
+  <h3>2.4 Reward iteration</h3>
+  <p>Rewards were revised from failure analysis, one change per version, and each version is logged with its formula and reason in <code>data/reward_history.json</code>.</p>
+  <ul>
+    <li><b>Chopsticks</b> went through 6 versions. v1 pinched sideways for reward and never lifted; v2 laid both sticks flat; v3 carried objects at about 2 cm; v4 added a large success bonus plus the lift curriculum; v5 continued it; v6 added an object-drop penalty (60) and a slip penalty (2 per step).</li>
+    <li><b>Flicking:</b> 3 versions.</li>
+    <li><b>Typing:</b> 3 versions.</li>
+    <li><b>Piano:</b> 4 versions plus a single-piece variant.</li>
+  </ul>
+  <p>These revisions were sequential and warm-started, so they are not ablations (§9).</p>
+  <h3>2.5 Student: DAgger from cameras</h3>
+  <p>The deployable chopstick policy sees four 96 px RGB cameras plus 84 proprioceptive values. It is distilled from a frozen teacher by DAgger:</p>
+  <ul>
+    <li>up to 60 rounds, with the teacher's share of control decaying from 1 to 0 over the first 6 rounds;</li>
+    <li>behaviour cloning on all visited states, labelled by the teacher;</li>
+    <li>colour, brightness and pixel-shift augmentation.</li>
+  </ul>
+</section>
+
+<section class="wide" id="s3">
+  <h2>3 Models trained</h2>
+  <p>We count a model as one training run with its own output directory. There are 28: 24 PPO runs on privileged state, 2 DAgger students and 2 runs of the pick-up stage (also PPO). 22 checkpoints from these runs are frozen in a tagged, read-only registry (<code>checkpoints/</code>, with SHA-256 hashes). Figure 1 shows the lineage of every run.</p>
+  <figure>
+    <div id="lanes"></div>
+    <div class="key"><span><span class="run" style="padding:1px 6px">run</span> trained from scratch or as marked</span><span>→ warm start (weights carried over)</span><span>⇢ distillation (teacher to student)</span><span><span class="run best" style="padding:1px 6px">run</span> best of its lane</span><span><span class="run x" style="padding:1px 6px">run</span> abandoned or stuck</span></div>
+    <figcaption><b>Figure 1.</b> All 28 training runs, by task. Weights carry over only within a lane. No trained policy was ever deployed on a second task. Step counts are environment steps at the registered or last checkpoint.</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll"><table id="inv"></table></div>
+    <figcaption><b>Table 1.</b> Run inventory. "Init" is what the weights started from. Success is from the evaluation protocol in §7 where one exists. Piano details are kept on the results page and summarised here only.</figcaption>
+  </figure>
+</section>
+
+<section class="col" id="s4">
+  <h2>4 Architectures</h2>
+  <p><b>Actor-critic (every PPO run, every task).</b> Separate actor and critic networks: MLPs with hidden layers 512–256–128 and ELU activations. Inputs pass through a running mean/variance normaliser. The Gaussian policy has a state-independent log standard deviation initialised to −1.2 (σ ≈ 0.30), and the actor's last layer is initialised to ±10⁻³ so initial actions sit at the grip. Only the input and output sizes differ between tasks (Table 2).</p>
+  <p><b>Student.</b> A per-camera CNN with shared weights: four conv layers (32-5×5/2, 64-3×3/2, 64-3×3/2, 64-3×3/2), ELU, then a 128-D feature, plus a learned per-camera embedding. A proprioception MLP (128) feeds a fusion layer (256), then a GRU (256), then a head (256 → 26). 1.03 M parameters.</p>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Network</th><th>Used by</th><th class="n">Inputs</th><th class="n">Outputs</th><th class="n">Parameters</th></tr></thead>
+      <tbody>
+        <tr><td>Actor-critic</td><td>chopstick teachers v3–v6, ablation arms A, B</td><td class="n">142</td><td class="n">26</td><td class="n">478,389</td></tr>
+        <tr><td>Actor-critic</td><td>chopstick teachers v1–v2</td><td class="n">139</td><td class="n">26</td><td class="n">475,317</td></tr>
+        <tr><td>Actor-critic</td><td>ablation arms C, D (fixed fingers)</td><td class="n">123</td><td class="n">7</td><td class="n">456,463</td></tr>
+        <tr><td>Actor-critic</td><td>pick-up stage v1–v2</td><td class="n">138</td><td class="n">26</td><td class="n">474,293</td></tr>
+        <tr><td>Actor-critic</td><td>flicking v0–v2</td><td class="n">111</td><td class="n">26</td><td class="n">446,645</td></tr>
+        <tr><td>Actor-critic</td><td>typing t1–t3 (two hands)</td><td class="n">286</td><td class="n">52</td><td class="n">629,225</td></tr>
+        <tr><td>Actor-critic</td><td>piano p1–p4 (two hands)</td><td class="n">1,306</td><td class="n">52</td><td class="n">1,673,705</td></tr>
+        <tr><td>CNN + GRU student</td><td>chopstick students v4, v5</td><td class="n">4×96²×3 + 84</td><td class="n">26</td><td class="n">1,032,538</td></tr>
+      </tbody></table></div>
+    <figcaption><b>Table 2.</b> Every network trained. Parameter counts are trainable weights of actor plus critic (the normaliser's statistics are not trained).</figcaption>
+  </figure>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th>PPO setting</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Learning rate</td><td>3×10⁻⁴, adapted ×1.5 to hold KL near 0.01 (bounds 10⁻⁵ to 10⁻³)</td></tr>
+        <tr><td>Discount, GAE λ</td><td>γ = 0.99 (0.98 in one task's trainer), λ = 0.95</td></tr>
+        <tr><td>Clip, epochs, minibatches</td><td>0.2 (policy and value), 5 epochs, 4 minibatches, gradient norm 1.0</td></tr>
+        <tr><td>Rollout</td><td>horizon 96 (chopsticks) or 64 (other tasks); 48–52 parallel environments</td></tr>
+        <tr><td>Time limits</td><td>bootstrapped through truncation with the critic's value of the final state</td></tr>
+      </tbody></table></div>
+    <figcaption><b>Table 3.</b> PPO hyperparameters, shared by all tasks unless noted.</figcaption>
+  </figure>
+</section>
+
+<section class="col" id="s5">
+  <h2>5 What was reused across tasks</h2>
+  <p><b>Nothing was transferred as weights between tasks.</b> Every task's first policy started from random weights. Transfer happened only within a task: warm starts from the previous version, and distillation from teacher to student.</p>
+  <ul>
+    <li><b>Shared across all four tasks:</b> the actor-critic design and PPO code (Table 2, Table 3), the Wuji hand model and its actuator limits, the "commanded finger targets around a reference pose" action parameterisation, and the evaluation and rendering tooling. Typing and piano also share their two-hand scene layout and reward structure (piano was explicitly built from what made typing work).</li>
+    <li><b>Shared between chopstick studies:</b> the main-line grip, the video prior, the pinch-state pool, the v6 reward and the object generator. They are reused by the ablation arms and the pick-up stage. teacher-v6-last is the only checkpoint evaluated outside its training distribution (medium objects, §8).</li>
+    <li><b>Not shared:</b> grips are per task. Flicking uses a palm-down hand; typing and piano use ready poses over the keys.</li>
+  </ul>
+</section>
+
+<section class="wide" id="s6">
+  <div class="col" style="padding:0">
+  <h2>6 Ablations and how they were controlled</h2>
+  <h3>6.1 Grip × fingers, 2×2 (the one controlled ablation)</h3>
+  <p><b>Question:</b> does a demo video's claimed 95% come from its textbook grip, from its nearly still fingers, or from both? We crossed grip (palm-crossing vs. textbook) with fingers (free 26-D vs. fixed 7-D).</p>
+  <p><b>Fixed fingers.</b> The fixed hand keeps the wrist's 6 DoF and drives one finger synergy: <span class="eq">q<sub>target</sub> = q<sub>grip</sub> + a · 1.2 σ<sub>prior</sub> ⊙ u</span>. That is a line inside the open hand's own action box. The direction u was chosen separately for each grip by the same CEM, maximising the tip-gap range while both sticks stay put: 2.9–30 mm for the palm-crossing grip, 4.7–37 mm for the textbook grip. A hand-picked direction (extend index and middle) spanned only 3–8 mm on one grip and 7–16 mm on the other, which would have confounded the comparison.</p>
+  <p><b>Held equal across all four arms:</b></p>
+  <ul>
+    <li>random initialisation and 10 M environment steps;</li>
+    <li>48 environments with seeds 0–47, PPO seed 0, and the same batch size whatever the worker split;</li>
+    <li>the v6 reward and the same curriculum, starting from 3 cm;</li>
+    <li>no pinch-state pool, because it exists only for one grip;</li>
+    <li>sticks and all joints free.</li>
+  </ul>
+  <p>The textbook arms centre the reward's pose-prior term on their own grip, so they are not penalised for differing from the video mean.</p>
+  </div>
+  <figure>
+    <div class="bars" id="bars"></div>
+    <figcaption><b>Figure 2.</b> Success of each arm (bars) with 95% Wilson intervals (whiskers), 200 episodes per bar: 25 per object × 4 objects × evaluation seeds 7 and 123. Medium objects were never trained on. Grey: teacher-v6-last as a reference. It is not step-matched: it was warm-started from v5 and trained 4 more hours with the pinch-state pool.</figcaption>
+  </figure>
+  <div class="col" style="padding:0">
+  <p><b>Reading.</b></p>
+  <ul>
+    <li><b>Grip and finger restriction interact.</b> The textbook grip with free fingers (B) never learned to pinch: 0 of 200, and a pinch rate below 0.1% throughout training. With fixed fingers (C) it is the best small-object arm at 88% [83–92], with the fewest object drops (2.5%). The likely mechanism is that exploring 20 finger targets keeps breaking the fragile thumb–index pinch, so B's safest policy is to hold still.</li>
+    <li><b>The palm-crossing grip tolerates either action space.</b> A 82%, D 80%.</li>
+    <li><b>Fixed fingers cost generalisation to larger objects.</b> A 52%, C 25%, D 18%, partly because one synergy opens the tips only 30–37 mm.</li>
+  </ul>
+  <h3>6.2 Other comparisons (not controlled ablations)</h3>
+  <ul>
+    <li><b>Reward versions</b> (chopsticks v1–v6, flicking v0–v2, typing t1–t3, piano p1–p4): sequential, each warm-started from the last, differing in more than one way. They show what fixed a failure, not what each term is worth.</li>
+    <li><b>Flicking without vs. with the precision curriculum</b> (v0, 4 min, vs. v1): different lengths. Read it as a diagnostic.</li>
+    <li><b>Flicking against an ideal-flick planner:</b> an upper-bound baseline on the same physics.</li>
+    <li><b>Pick-up stage v1 vs. v2</b> (table-contact penalty added, warm-started): a diagnostic iteration.</li>
+    <li><b>Curriculum bug.</b> In v5 and v6, training-success history was wiped every iteration at the final stage. This biased logged training success upward and froze the "best" checkpoint at its first eligible iteration. Evaluations are unaffected, and the ablation arms ran with the fix.</li>
+  </ul>
+  </div>
+</section>
+
+<section class="col" id="s7">
+  <h2>7 Evaluation protocol</h2>
+  <ul>
+    <li><b>Chopsticks:</b> deterministic policy mean, 25 episodes per object type per evaluation seed, with fixed per-episode environment seeds so every policy faces the same starts. Reported success has 95% Wilson score intervals. Drops of the chopsticks and of the object are counted separately.</li>
+    <li><b>Seeds:</b> ablation arms and v6-last use seeds 7 and 123 (200 episodes). Earlier teachers used one seed (100 episodes) unless noted.</li>
+    <li><b>Checkpoints:</b> ablation arms use the last checkpoint, i.e. equal steps. A "best" checkpoint selected on training success would leak that selection into the comparison.</li>
+    <li><b>Videos:</b> one rendered episode per arm × training stage × object, with the same start for every arm, is published in the ablation viewer for qualitative inspection.</li>
+  </ul>
+</section>
+
+<section class="wide" id="s8">
+  <div class="col" style="padding:0"><h2>8 Results summary</h2></div>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Inputs</th><th class="n">Steps</th><th class="n">Small objects</th><th class="n">Medium objects</th><th class="n">Object drops</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="grp" colspan="7">Chopsticks, privileged teachers (main line)</td></tr>
+        <tr><td>teacher-v3</td><td>state 142</td><td class="n">19.7 M</td><td class="n">0% (40 eps)</td><td class="n">–</td><td class="n">10%</td><td>carried objects at about 2 cm</td></tr>
+        <tr><td>teacher-v4</td><td>state 142</td><td class="n">47.1 M</td><td class="n">18%</td><td class="n">–</td><td class="n">–</td><td>pills 52%</td></tr>
+        <tr><td>teacher-v5 (171 min)</td><td>state 142</td><td class="n">14.4 M</td><td class="n">36%</td><td class="n">–</td><td class="n">8%</td><td>start point of v6</td></tr>
+        <tr><td>teacher-v5-final</td><td>state 142</td><td class="n">19.6 M</td><td class="n">43%</td><td class="n">–</td><td class="n">21%</td><td>dropped objects often</td></tr>
+        <tr><td>teacher-v6-last</td><td>state 142</td><td class="n">+18.7 M</td><td class="n">90% [86–94]</td><td class="n">54% [47–61]</td><td class="n">5.5%</td><td>best overall</td></tr>
+        <tr><td class="grp" colspan="7">Chopsticks, vision students (DAgger)</td></tr>
+        <tr><td>student-v4-cams</td><td>4 cameras + 84</td><td class="n">–</td><td class="n">9%</td><td class="n">–</td><td class="n">9%</td><td>from teacher-v4</td></tr>
+        <tr><td>student-v5-cams</td><td>4 cameras + 84</td><td class="n">–</td><td class="n">21%</td><td class="n">–</td><td class="n">17%</td><td>from teacher-v5</td></tr>
+        <tr><td class="grp" colspan="7">Chopsticks, ablation arms (step-matched, §6.1)</td></tr>
+        <tr><td><span class="sw" style="background:var(--A)"></span>A palm-crossing, free</td><td>state 142</td><td class="n">10 M</td><td class="n">82% [76–86]</td><td class="n">52% [45–58]</td><td class="n">12.5%</td><td></td></tr>
+        <tr><td><span class="sw" style="background:var(--B)"></span>B textbook, free</td><td>state 142</td><td class="n">10 M</td><td class="n">0% [0–2]</td><td class="n">0% [0–2]</td><td class="n">0%</td><td>never pinched</td></tr>
+        <tr><td><span class="sw" style="background:var(--C)"></span>C textbook, fixed</td><td>state 123</td><td class="n">10 M</td><td class="n">88% [83–92]</td><td class="n">25% [20–31]</td><td class="n">2.5%</td><td>demo-video recipe</td></tr>
+        <tr><td><span class="sw" style="background:var(--D)"></span>D palm-crossing, fixed</td><td>state 123</td><td class="n">10 M</td><td class="n">80% [73–85]</td><td class="n">18% [14–24]</td><td class="n">5.0%</td><td></td></tr>
+        <tr><td class="grp" colspan="7">Chopstick pick-up stage</td></tr>
+        <tr><td>pickup-v1, v2</td><td>state 138</td><td class="n">16 M, 20 M</td><td class="n" colspan="3">level 0 only, about 4% success</td><td>seats sticks to about 1 mm, but brief table contact resets the 1 s hold</td></tr>
+        <tr><td class="grp" colspan="7">Other tasks</td></tr>
+        <tr><td>flick-v2</td><td>state 111</td><td class="n">34.9 M</td><td class="n" colspan="3">carrom 26% pocketed (median aim error 0.42°); football 55% field goals</td><td>ideal-flick planner: 72% / 100%</td></tr>
+        <tr><td>typing-t3</td><td>state 286</td><td class="n">40.2 M</td><td class="n" colspan="3">2000-character test at 232 words per minute, 99.2% accuracy</td><td>two hands</td></tr>
+        <tr><td>piano-p3/p4</td><td>state 1306</td><td class="n">25–38 M</td><td class="n" colspan="3">note F1 per piece: see the results page</td><td>two hands, weighted keys</td></tr>
+      </tbody></table></div>
+    <figcaption><b>Table 4.</b> Headline results. Bracketed ranges are 95% Wilson intervals over 200 episodes. Other chopstick figures are over 100 episodes (one evaluation seed). "+18.7 M" means steps on top of teacher-v5.</figcaption>
+  </figure>
+</section>
+
+<section class="col" id="s9">
+  <h2>9 Limitations and threats to validity</h2>
+  <ul>
+    <li><b>One training seed per run.</b> The ablation's B result is an exploration failure and may depend on the seed or the initial action noise. Planned: two more seeds for B, and one run with smaller initial finger noise.</li>
+    <li><b>Grips differ in more than shape.</b> The textbook grip closes to 4.7 mm rather than 2.9 mm, and the same wrist randomisation spreads its tip heights more (standard deviation 32 vs. 16 mm).</li>
+    <li><b>Reward versions are confounded</b> with warm starts and training length (§6.2).</li>
+    <li><b>Simulation only.</b> No sim-to-real transfer has been attempted. Actuator limits are from the model description, and the student's augmentation is simple.</li>
+    <li><b>Teacher–student gap.</b> The vision student reaches 21% against its teacher's 36%. Distilling from teacher-v6 has not been done.</li>
+    <li><b>The pick-up stage's success test is brittle.</b> A tolerant hold window, a load-bearing contact test and a higher wrist start are the next steps.</li>
+  </ul>
+</section>
+
+<section class="col" id="s10">
+  <h2>10 Artifacts and reproducibility</h2>
+  <ul>
+    <li><b>Code:</b> <code>~/chopsticks/src</code>. Grip-ablation and pick-up work are on branch <code>grip-ablation</code>, including the report <code>runs/ablation_report.md</code>.</li>
+    <li><b>Frozen checkpoints:</b> <code>checkpoints/&lt;task&gt;/&lt;tag&gt;.pt</code>, with metadata and SHA-256 in <code>checkpoints/MANIFEST.json</code>.</li>
+    <li><b>Reward history:</b> <code>data/reward_history.json</code>.</li>
+    <li><b>Run scripts:</b> <code>runs/ablation.sh</code>, <code>runs/eval_ablation.sh</code>, <code>runs/stage_videos.sh</code>, <code>runs/pickup_run.sh</code>.</li>
+    <li><b>Related pages:</b> the project <a href="https://claude.ai/artifact/8gSevFKoELHFHrDkap4jdD">results page</a> and the <a href="https://claude.ai/artifact/VPuoLxRKZai7aUZ8wRTWR4">grip ablation viewer</a>.</li>
+  </ul>
+</section>
+</main>
+<footer class="col">Working draft for internal use. Numbers are copied from evaluation files and the checkpoint manifest as of 11 December 2026. Piano figures are not restated here.</footer>
+
+<script>
+{
+const LANES=[
+ ["Chopstick teachers","PPO, state 142",[["v1",3.0,"random","x"],["v2",4.9,"→"],["v3",19.7,"random","x"],["v4",47.1,"→"],["v5",19.6,"→"],["v6",18.7,"→","best"]]],
+ ["Chopstick students","DAgger, cameras",[["student-v4",null,"⇢ from teacher-v4"],["student-v5",null,"⇢ from teacher-v5","best"]]],
+ ["Grip ablation","PPO, 10 M each",[["A",10,"random"],["B",10,"random","x"],["C",10,"random","best"],["D",10,"random"]]],
+ ["Pick-up stage","PPO, state 138",[["pickup-v1",16.2,"random","x"],["pickup-v2",20.4,"→","x"]]],
+ ["Flicking","PPO, state 111",[["v0",0.5,"random"],["v1",5.8,"→"],["v2",34.9,"→","best"]]],
+ ["Typing","PPO, two hands",[["t1",2.4,"random"],["t2",3.9,"→"],["t3",40.2,"→","best"]]],
+ ["Piano","PPO, two hands",[["p1",null,"random"],["p2",null,"random"],["p3",30.1,"random"],["p3 +8 h",25.5,"→"],["p3 twinkle",16.4,"random"],["p4 no-finger",null,"random","x"],["p4",null,"random"],["p4 corpus",37.7,"random","best"]]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("lanes").innerHTML=LANES.map(([n,s,runs])=>`<div class="lane"><div class="ln">${esc(n)}<span>${esc(s)} · ${runs.length} runs</span></div><div class="chain">`+runs.map(([r,st,init,cls],i)=>{
+  const a=init.startsWith("→")&&i>0?'<span class="arr">→</span>':(i>0?'<span class="arr" style="opacity:.35">·</span>':"");
+  const sub=init.startsWith("⇢")?`<span class="arr">${esc(init)}</span> `:"";
+  return `${a}${sub}<span class="run ${cls||""}">${esc(r)}${st!=null?`<small>${st} M</small>`:""}</span>`}).join("")+"</div></div>").join("");
+const INV=[
+ ["Chopsticks","teacher-v1","random","v1","3.0 M","state 139","–","superseded: pinched sideways, never lifted"],
+ ["","teacher-v2","v1","v2","4.9 M","state 139","–","superseded: laid both sticks flat"],
+ ["","teacher-v3","random","v3","19.7 M","state 142","0%","carried at about 2 cm"],
+ ["","teacher-v4","v3","v4","47.1 M","state 142","18%","lift curriculum to 5 cm"],
+ ["","teacher-v5","v4","v5","19.6 M","state 142","36% / 43%","best-at-171-min / final"],
+ ["","teacher-v6","v5 (171 min)","v6","18.7 M","state 142","90%","drop and slip penalties"],
+ ["","student-v4","teacher-v4 (DAgger)","–","–","4 cameras + 84","9%","vision"],
+ ["","student-v5","teacher-v5 (DAgger)","–","–","4 cameras + 84","21%","vision"],
+ ["Grip ablation","A, B, C, D","random","v6","10 M each","state 142 / 123","82 / 0 / 88 / 80%","§6.1"],
+ ["Pick-up stage","pickup-v1","random","pickup","16.2 M","state 138","about 4% (level 0)","reverse curriculum"],
+ ["","pickup-v2","pickup-v1","pickup + table","20.4 M","state 138","about 4% (level 0)","hold test too strict"],
+ ["Flicking","flick-v0, v1, v2","random → v0 → v1","v0–v2","0.5 / 5.8 / 34.9 M","state 111","v2: 26% carrom, 55% football","palm down, 100 Hz"],
+ ["Typing","typing-t1, t2, t3","random → t1 → t2","t1–t3","2.4 / 3.9 / 40.2 M","state 286","t3: 232 wpm, 99.2%","two hands, 50 Hz"],
+ ["Piano","8 runs (p1–p4)","random (p3 +8 h from p3)","p1–p4","up to 37.7 M","state 1306","see results page","two hands, weighted keys"]];
+document.getElementById("inv").innerHTML="<thead><tr><th>Task</th><th>Run</th><th>Init</th><th>Reward</th><th class=n>Steps</th><th>Inputs</th><th class=n>Success</th><th>Note</th></tr></thead><tbody>"+INV.map(r=>`<tr>${r.map((c,i)=>`<td${i==4||i==6?' class="n"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+const BARS=[["A","A · palm-crossing, free","var(--A)",[82,76,86],[52,45,58]],["B","B · textbook, free","var(--B)",[0,0,2],[0,0,2]],["C","C · textbook, fixed","var(--C)",[88,83,92],[25,20,31]],["D","D · palm-crossing, fixed","var(--D)",[80,73,85],[18,14,24]],["v6","v6-last (reference)","var(--mut)",[90,86,94],[54,47,61]]];
+const bar=(v,c,l)=>`<div class="trk" data-l="${l}"><div class="fill" style="width:${v[0]}%;background:${c}"></div><div class="ci" style="left:${v[1]}%;width:${Math.max(0.6,v[2]-v[1])}%"></div><span class="val" style="left:calc(${Math.min(v[2],84)}% + 8px)">${v[0]}%</span></div>`;
+document.getElementById("bars").innerHTML=`<div class="bh"><span>Arm</span><span>Small objects (trained)</span><span>Medium objects (unseen)</span></div>`+BARS.map(([k,n,c,s,m])=>`<div class="br"><span><span class="sw" style="background:${c}"></span>${esc(n)}</span>${bar(s,c,"small")}${bar(m,c,"medium")}</div>`).join("");
+}
+</script>
+</body>
+</html>
