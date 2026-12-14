@@ -10,3 +10,4 @@ chopsticks → flicking (carrom, paper football) → typing with two hands → r
 - Not in git: `.venv/`, `third_party_dl/` (Wuji hand description, retargeting, mjlab), `data/videos/` (CC0 Wikimedia chopstick clips), `data/models/` (MediaPipe hand landmarker)
 
 Rendering needs `MUJOCO_GL=egl`.
+<img width="1920" height="1080" alt="chopstick_hand" src="https://github.com/user-attachments/assets/efc0d3fb-54f3-4d9f-a9da-1a8d879aa031" />
