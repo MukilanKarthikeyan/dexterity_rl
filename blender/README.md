@@ -76,6 +76,20 @@ scp -r mukilan@thor-dev:~/dexterity_rl/runs/blender/piano_twinkle_seq .
 
 Adjust the path if you exported from a worktree (e.g. `~/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/`).
 
+## Quick start: run the script
+
+Unzip the kit, open `dexterity_addon.py` in Blender's **Scripting** tab (Text > Open), and press **Run Script**
+(or run `blender --python dexterity_addon.py` from the kit folder). In one go this:
+
+- registers the add-on's buttons and importer for this session;
+- builds the office set;
+- builds every `rig_<task>.npz` in the folder;
+- imports every sample `*.motion.json`. All three tasks play at once, each on its own parts.
+
+A popup lists what was done, including any error; the same lines are printed to the system console
+(Window > Toggle System Console on Windows). Then render, or follow the steps below to install it permanently and import
+your own demos.
+
 ## 3. One-time setup in Blender (4.2 or newer)
 
 1. Unzip the kit somewhere permanent, e.g. `C:\Users\you\dexterity_blender`.
@@ -110,9 +124,9 @@ What an import changes, and nothing else:
 - Attach extra geometry by **parenting** it to a part or to the task's anchor.
 - Do not rename parts; tracks are matched by `<task>:<part>` name.
 - You may replace a part's mesh with a nicer model if you keep the object's origin and orientation.
-- Key glow comes from the object colour (Object Info node: colour drives emission colour, alpha × 6 drives emission
-  strength) in the `dex_keycap`, `dex_key_white` and `dex_key_black` materials. Keep that link if you restyle the keys,
-  or the light-up disappears.
+- Key glow comes from the object colour (an Object Info node drives the emission colour; black means off) in the
+  `dex_keycap`, `dex_key_white` and `dex_key_black` materials. Keep that link if you restyle the keys, or the light-up
+  disappears.
 
 ## Motion file format (`dexterity-motion/2`)
 

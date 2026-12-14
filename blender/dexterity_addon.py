@@ -63,14 +63,14 @@ def set_emission(bsdf, color, strength):
 
 
 def glow_material(name, color, rough=0.35, gain=6.0):
-    """keys: emission colour and strength come from the object's colour (RGB, alpha = on/off), keyframed by motion imports"""
+    """keys: emission colour comes from the object's colour (black = off), keyframed by motion imports"""
     m = bpy.data.materials.get(name)
     if m: return m
     m = principled(name, color, 0.0, rough); nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
-    oi = nt.nodes.new("ShaderNodeObjectInfo"); mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = gain
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
     em = b.inputs.get("Emission Color") or b.inputs.get("Emission")
-    nt.links.new(oi.outputs["Color"], em); nt.links.new(oi.outputs["Alpha"], mul.inputs[0])
-    if "Emission Strength" in b.inputs: nt.links.new(mul.outputs["Value"], b.inputs["Emission Strength"])
+    nt.links.new(oi.outputs["Color"], em)                   # off = black = no light; works on every Blender version
+    if "Emission Strength" in b.inputs: b.inputs["Emission Strength"].default_value = gain
     return m
 
 
@@ -279,7 +279,8 @@ def swap_target_mesh(o, verts, faces, kind):
 
 def apply_sequence(seq, base_dir, start):
     """show an exported image sequence (one PNG per frame) on a display surface, as an emissive screen"""
-    target = bpy.data.objects.get(seq["target"]) or bpy.data.objects.get(seq["fallback"])
+    alias = {"monitor_screen": "monitor_display"}                 # files exported before the rename
+    target = next((bpy.data.objects.get(n) for n in (seq["target"], alias.get(seq["target"], ""), seq["fallback"]) if bpy.data.objects.get(n)), None)
     if target is None: return None
     first = os.path.join(base_dir, seq["dir"], "00001.png")
     img = bpy.data.images.load(first, check_existing=True); img.source = "SEQUENCE"
@@ -380,7 +381,12 @@ CLASSES = (DEX_OT_build_rig, DEX_OT_build_office, DEX_OT_import_motion, DEX_PT_p
 
 
 def register():
-    for c in CLASSES: bpy.utils.register_class(c)
+    for c in CLASSES:
+        try: bpy.utils.unregister_class(c)                  # running the file twice (or with the add-on installed) re-registers cleanly
+        except Exception: pass
+        bpy.utils.register_class(c)
+    try: bpy.types.TOPBAR_MT_file_import.remove(menu_import)
+    except ValueError: pass
     bpy.types.TOPBAR_MT_file_import.append(menu_import)
 
 
@@ -389,5 +395,54 @@ def unregister():
     for c in reversed(CLASSES): bpy.utils.unregister_class(c)
 
 
+# ------------------------------------------------------------------ "Run Script" from the Text editor: set everything up in one go
+def script_folder():
+    """the kit folder: next to this script (Text editor or blender --python), else next to the saved .blend"""
+    cands = []
+    try: cands.append(os.path.dirname(os.path.abspath(__file__)))
+    except NameError: pass
+    cands += [os.path.dirname(bpy.path.abspath(t.filepath)) for t in bpy.data.texts if t.filepath and "dexterity" in t.name.lower()]
+    cands += [os.path.dirname(bpy.path.abspath(t.filepath)) for t in bpy.data.texts if t.filepath]
+    cands.append(bpy.path.abspath("//"))
+    for c in cands:
+        if c and any(f.startswith("rig_") and f.endswith(".npz") for f in os.listdir(c) if os.path.isfile(os.path.join(c, f))): return c
+    return None
+
+
+def run_as_script():
+    """office set + every rig_<task>.npz in the kit folder + every sample motion (each task animates its own parts, so all
+    three play at once); the chopstick camera is made active.  Prints and pops up a summary (errors included)."""
+    ctx = bpy.context; log = []
+    register(); log.append("add-on registered: sidebar (N) > Dexterity, File > Import > Dexterity motion")
+    folder = script_folder()
+    if folder is None:
+        log.append("no rig_*.npz found next to this script: open dexterity_addon.py from the unzipped kit folder"); return log
+    log.append(f"kit folder: {folder}")
+    n = build_office(ctx); log.append(f"office set: {n} objects" if n else "office set: already there, left untouched")
+    for f in sorted(os.listdir(folder)):
+        if f.startswith("rig_") and f.endswith(".npz"):
+            task, k = build_rig(os.path.join(folder, f), ctx); log.append(f"{task} rig: {k} new objects")
+    longest = 0
+    for f in sorted(os.listdir(folder)):
+        if f.endswith(".motion.json"):
+            mot, shown = import_motion(os.path.join(folder, f), ctx, 1, set_range=False, switch_camera=False)
+            longest = max(longest, mot["frames"]); log.append(f"imported {f}: {mot['task']}, {mot['frames']} frames at {mot['fps']} fps" + (f", display {', '.join(shown)}" if shown else ""))
+    sc = ctx.scene
+    if longest:
+        sc.render.fps = 25; sc.render.fps_base = 1.0; sc.frame_start, sc.frame_end = 1, longest; sc.frame_set(1)
+    if bpy.data.objects.get("dex_cam_chopsticks"): sc.camera = bpy.data.objects["dex_cam_chopsticks"]
+    log.append("cameras: dex_cam_chopsticks (active), dex_cam_typing, dex_cam_piano. Note: typing runs at 50 fps, chopsticks/piano at 25 fps;"
+               " import one demo at a time from the sidebar to get its exact frame rate.")
+    return log
+
+
 if __name__ == "__main__":
-    register()
+    import traceback
+    try: lines = run_as_script(); icon = "INFO"
+    except Exception:
+        lines = ["Dexterity setup failed:"] + traceback.format_exc().strip().splitlines()[-6:]; icon = "ERROR"
+    for ln in lines: print("[dexterity]", ln)
+    def draw(self, context):
+        for ln in lines: self.layout.label(text=ln[:110])
+    try: bpy.context.window_manager.popup_menu(draw, title="Dexterity RL setup", icon=icon)
+    except Exception: pass

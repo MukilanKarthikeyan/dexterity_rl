@@ -293,7 +293,7 @@ def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, p
         mot["episode"].update(object=obj, seed=seed, success=bool(info.get("success", 0)), lift_cm=round(100 * lift, 1))
     elif task == "typing":
         mot["episode"].update(prompt=e.prompt, typed="".join(e.typed), correct=int(e.pos), presses=int(e.n_press), wrong=int(e.n_wrong), seconds=round(e.t * 0.02, 2))
-        mot["sequences"].append(dict(target="monitor_screen", fallback="typing:screen", dir=os.path.basename(seqdir), frames=len(seq), size=list(seq[0].size)))
+        mot["sequences"].append(dict(target="monitor_display", fallback="typing:screen", dir=os.path.basename(seqdir), frames=len(seq), size=list(seq[0].size)))
     else:
         mot["episode"].update(piece=piece, f1=round(float(info.get("f1", 0)), 3), precision=round(float(info.get("precision", 0)), 3), recall=round(float(info.get("recall", 0)), 3))
         mot["sequences"].append(dict(target="piano:notes_panel", fallback="piano:notes_panel", dir=os.path.basename(seqdir), frames=len(seq), size=list(seq[0].size)))
