@@ -7,7 +7,7 @@ usage: python src/render_stages.py [--arms A,B,C,D] [--objs cube,...]
 import os, sys, json, argparse, subprocess, numpy as np, torch, mujoco, cv2
 sys.path.insert(0, os.path.dirname(__file__))
 os.environ.setdefault("MUJOCO_GL", "egl")
-import scene, env as E
+import scene, env as E, render_style as RS
 from ppo import ActorCritic
 
 ARMS = {"A": "abl_A_current_open", "B": "abl_B_textbook_open", "C": "abl_C_textbook_fixed", "D": "abl_D_current_fixed"}
@@ -20,7 +20,8 @@ W, H = 640, 540
 def clip(arm, it, label, obj, seed, out_dir):
     ck = torch.load(os.path.join(scene.ROOT, "runs", ARMS[arm], f"teacher_{it}.pt"), map_location="cpu", weights_only=False)
     pol = ActorCritic(ck["obs_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval()
-    e = E.ChopstickEnv(seed=seed, **(ck.get("env_kw") or {})); e.spawn_r = 0.02; e.obj_types = [obj]
+    e = E.ChopstickEnv(seed=seed, pretty=True, **(ck.get("env_kw") or {})); e.spawn_r = 0.02; e.obj_types = [obj]
+    RS.style_model(e.m); opt = RS.scene_option()
     e.rng = np.random.default_rng(1000 * scene.OBJ_TYPES.index(obj) + seed)
     e.m.vis.global_.offwidth = max(e.m.vis.global_.offwidth, W); e.m.vis.global_.offheight = max(e.m.vis.global_.offheight, H)
     r = mujoco.Renderer(e.m, H, W); wide = mujoco.MjvCamera(); close = mujoco.MjvCamera()
@@ -38,8 +39,8 @@ def clip(arm, it, label, obj, seed, out_dir):
         tgt = 0.5 * (tips + op); look = tgt if look is None else 0.85 * look + 0.15 * tgt
         lift = max(lift, 100 * (op[2] - e.obj_rest))
         wide.lookat[:] = look; close.lookat[:] = tips
-        r.update_scene(e.d, wide); f1 = r.render()[:, :, ::-1].copy()
-        r.update_scene(e.d, close); f2 = r.render()[:, :, ::-1].copy()
+        r.update_scene(e.d, wide, scene_option=opt); f1 = r.render()[:, :, ::-1].copy()
+        r.update_scene(e.d, close, scene_option=opt); f2 = r.render()[:, :, ::-1].copy()
         fr = np.hstack([f1, f2])
         cv2.rectangle(fr, (0, 0), (2 * W, 34), (20, 20, 20), -1)
         cv2.putText(fr, f"{arm}  {label}  {obj}", (12, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.75, COL[arm], 2, cv2.LINE_AA)

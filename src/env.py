@@ -26,7 +26,7 @@ def settled_grip(grip="current"):
 
 
 class ChopstickEnv:
-    def __init__(self, seed=0, render=False, img=64, obj_types=None, grip="current", hand="open", obj_set="small"):
+    def __init__(self, seed=0, render=False, img=64, obj_types=None, grip="current", hand="open", obj_set="small", pretty=False):
         """Ablation options (defaults = the main line):
           grip:    "current" (palm-crossing CEM grip) | "textbook" (demo-video hold, data/prior/grip_textbook*.npz)
           hand:    "open" (26-D: wrist 6 + all 20 finger targets) | "fixed" (7-D: wrist 6 + one open/close synergy, a line
@@ -34,7 +34,7 @@ class ChopstickEnv:
           obj_set: "small" (0.6-2.4 cm, the task) | "medium" (3-5 cm, irregular proportions, like the demo video's objects)"""
         assert grip in GRIPS and hand in ("open", "fixed") and obj_set in ("small", "medium")
         self.grip, self.hand, self.obj_set = grip, hand, obj_set
-        self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+        self.m = scene.build(pretty=pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.d_scratch = mujoco.MjData(m)    # mj_setConst works in a scratch MjData so the live state is untouched
         self.rng = np.random.default_rng(seed)
         P = np.load(os.path.join(scene.ROOT, "data/prior/grip_prior.npz"))
