@@ -96,3 +96,20 @@ A pattern played an octave higher now looks the same, and the policy sees five t
    - score → fingering annotator (rule-based Viterbi now, 58% agreement; a learned model once PIG arrives);
    - a planned wrist path for the whole piece, given as input or reward, so playing becomes tracking.
 3. **Dynamics (weighted keys, loudness):** once note accuracy is reliable.
+
+## Working hypothesis (2026-12-14)
+
+**H1.** A transformer generalist trained by supervised learning (DAgger) from many per-piece RL experts can sight-read
+pieces it has never seen. It reads the score as a note list with fingering annotations, and its experts play those
+annotations.
+
+H1 holds if, on held-out pieces that no expert was trained on:
+1. the student beats the best pure-RL sight-reader (p5 held-out 0.30, or p6's), clearly, by more than run-to-run noise;
+2. the student gets close to what a dedicated expert reaches on the same pieces. The test: train experts on a few held-out
+   pieces after the fact, as a ceiling.
+
+H1 fails if the student matches its experts on their pieces but stays near the RL baseline on new ones (memorised, not
+read). Or it fails if experts are too expensive to train in the numbers needed.
+
+Step 0 (queued behind p6, `runs/expert_cost_run.sh`): the cost of one expert, SAC (DroQ-style) vs PPO. Both run on
+Twinkle (right hand) and the Nocturne (both hands), 6 h each, same reward and event observation.
