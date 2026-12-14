@@ -1,13 +1,17 @@
-"""Export one simulated episode for rendering in Blender.
+"""Export simulated episodes for rendering in Blender (pairs with blender/dexterity_addon.py).
 
-Runs a policy for one episode and writes a self-contained folder (and a .zip of it):
-  meshes.npz      vertices/faces of every visible mesh (hand visual meshes, chopsticks, the object), in metres, Z up
-  anim.json       per frame (25 fps): world position + quaternion (w, x, y, z) of every exported geom, the wrist pose,
-                  plus geom list with material class, the workspace centre and the episode outcome
-  office_scene.py Blender script: builds the animated hand on an office desk with lighting and a camera (blender/office_scene.py)
-  README.txt      how to open it
+Two kinds of file:
+  rig.npz           once: the meshes of the 22 Wuji links (named by link, e.g. r_index_finger_distal) and the chopstick,
+                    plus the workspace centre.  The add-on builds the hand from it; you then style it freely in your .blend.
+  <name>.motion.json  per demo: per-frame world position + quaternion (w, x, y, z) of every link, both chopsticks, the target
+                    object and the wrist, at the policy rate (25 fps), plus the target object's mesh for this episode.
+                    Importing it only keyframes object transforms (and swaps the target's mesh), so materials, lights, props
+                    and anything else you change in Blender are untouched and the hand moves identically.
 
-usage: python src/export_blender.py --ckpt runs/abl_C_textbook_fixed/teacher_last.pt --obj cube --seed 7 --out runs/blender/C_cube
+usage:
+  python src/export_blender.py --ckpt checkpoints/chopsticks/teacher-v6-last.pt --obj pill --seed 7 --name v6_pill
+  python src/export_blender.py --kit            # rig.npz + add-on + README + one sample motion, zipped for first-time setup
+Files go to runs/blender/.
 """
 import os, sys, json, argparse, shutil, numpy as np, torch, mujoco
 sys.path.insert(0, os.path.dirname(__file__))
@@ -16,10 +20,12 @@ import scene, env as E
 from ppo import ActorCritic
 
 G = mujoco.mjtGeom
+OUT = os.path.join(scene.ROOT, "runs", "blender")
+FORMAT = "dexterity-motion/1"
 
 
 def tess(gtype, size, n=32):
-    """Triangle mesh for MuJoCo primitives in the geom frame."""
+    """Triangle mesh for a MuJoCo primitive in its geom frame."""
     if gtype == G.mjGEOM_BOX:
         x, y, z = size
         v = np.array([[sx * x, sy * y, sz * z] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
@@ -30,94 +36,125 @@ def tess(gtype, size, n=32):
         sc = np.array(size) if gtype == G.mjGEOM_ELLIPSOID else np.array([r, r, r])
         rings, verts = n // 2, []
         for i in range(rings + 1):
-            th = np.pi * i / rings; z = np.cos(th); off = hh if i <= rings // 2 else -hh
+            th = np.pi * i / rings; off = hh if i <= rings // 2 else -hh
             for j in range(n):
                 ph = 2 * np.pi * j / n
-                p = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), z]) * sc; p[2] += off; verts.append(p)
+                p = np.array([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)]) * sc; p[2] += off; verts.append(p)
         f = []
         for i in range(rings):
             for j in range(n):
-                a, b = i * n + j, i * n + (j + 1) % n; c, d = a + n, b + n
-                f += [[a, c, b], [b, c, d]]
+                a, b = i * n + j, i * n + (j + 1) % n; f += [[a, a + n, b], [b, a + n, b + n]]
         return np.array(verts), np.array(f)
     if gtype == G.mjGEOM_CYLINDER:
-        r, hh = size[0], size[1]; ang = 2 * np.pi * np.arange(n) / n
-        ring = np.stack([r * np.cos(ang), r * np.sin(ang)], 1)
-        v = np.vstack([np.c_[ring, np.full(n, -hh)], np.c_[ring, np.full(n, hh)], [[0, 0, -hh], [0, 0, hh]]])
-        f = []
+        r, hh = size[0], size[1]; ang = 2 * np.pi * np.arange(n) / n; ring = np.stack([r * np.cos(ang), r * np.sin(ang)], 1)
+        v = np.vstack([np.c_[ring, np.full(n, -hh)], np.c_[ring, np.full(n, hh)], [[0, 0, -hh], [0, 0, hh]]]); f = []
         for j in range(n):
-            k = (j + 1) % n
-            f += [[j, k, n + k], [j, n + k, n + j], [2 * n, k, j], [2 * n + 1, n + j, n + k]]
+            k = (j + 1) % n; f += [[j, k, n + k], [j, n + k, n + j], [2 * n, k, j], [2 * n + 1, n + j, n + k]]
         return v, np.array(f)
     raise ValueError(f"unsupported geom type {gtype}")
 
 
-def main(a):
-    ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
+def mesh_of(m, g):
+    if m.geom_type[g] == G.mjGEOM_MESH:
+        i = m.geom_dataid[g]; va, nv, fa, nf = m.mesh_vertadr[i], m.mesh_vertnum[i], m.mesh_faceadr[i], m.mesh_facenum[i]
+        return m.mesh_vert[va:va + nv].astype(np.float32), m.mesh_face[fa:fa + nf].astype(np.int32)
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+
+
+def links(m):
+    """name -> geom id for every part the rig animates (Wuji visual meshes named by link, the two chopsticks)."""
+    out = {}
+    for g in range(m.ngeom):
+        b = m.body(m.geom_bodyid[g]).name
+        if b.startswith("r_") and m.geom_group[g] == 1 and m.geom_type[g] == G.mjGEOM_MESH: out[b] = g
+        elif m.geom(g).name in ("cs_upper_geom", "cs_lower_geom"): out[m.geom(g).name[:-5]] = g
+    return out
+
+
+def export_rig(path):
+    m = scene.build().compile(); parts = links(m); arrays = {}
+    for name, g in parts.items():
+        v, f = mesh_of(m, g); arrays[name + "|v"] = v; arrays[name + "|f"] = f
+        b = m.body(m.geom_bodyid[g]).name
+        arrays[name + "|cls"] = np.array("stick" if name.startswith("cs_") else ("housing" if any(k in b for k in ("mount", "wrist", "palm")) else "hand"))
+    arrays["workspace"] = np.array([*scene.WS[:2], scene.TABLE_Z], np.float32)
+    np.savez_compressed(path, **arrays)
+    print(f"rig: {len(parts)} parts -> {path}")
+
+
+def export_motion(ckpt, obj, seed, name, obj_set=""):
+    ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     pol = ActorCritic(ck["obs_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval()
     kw = dict(ck.get("env_kw") or {})
-    if a.obj_set: kw["obj_set"] = a.obj_set
-    e = E.ChopstickEnv(seed=a.seed, **kw); e.spawn_r = 0.02; e.obj_types = [a.obj]
-    e.rng = np.random.default_rng(1000 * scene.OBJ_TYPES.index(a.obj) + a.seed)
+    if obj_set: kw["obj_set"] = obj_set
+    e = E.ChopstickEnv(seed=seed, **kw); e.spawn_r = 0.02; e.obj_types = [obj]
+    e.rng = np.random.default_rng(1000 * scene.OBJ_TYPES.index(obj) + seed)
     o = e.reset(); m, d = e.m, e.d
-    # what to export: Wuji visual meshes (group 1), both chopsticks, the active object
-    obj_geom = e.objs[e.obj][3]
-    sel = []
-    for g in range(m.ngeom):
-        body = m.body(m.geom_bodyid[g]).name
-        if body.startswith("r_") and m.geom_group[g] == 1 and m.geom_type[g] == G.mjGEOM_MESH:
-            cls = "housing" if any(k in body for k in ("mount", "wrist", "palm")) else "hand"
-            sel.append((g, cls))
-        elif m.geom(g).name in ("cs_upper_geom", "cs_lower_geom"): sel.append((g, "stick"))
-        elif g == obj_geom: sel.append((g, "object"))
-    meshes, geoms = {}, []
-    for g, cls in sel:
-        if m.geom_type[g] == G.mjGEOM_MESH:
-            mid = m.geom_dataid[g]; key = f"mesh{mid}"
-            if key not in meshes:
-                va, nv = m.mesh_vertadr[mid], m.mesh_vertnum[mid]; fa, nf = m.mesh_faceadr[mid], m.mesh_facenum[mid]
-                meshes[key] = (m.mesh_vert[va:va + nv].astype(np.float32), m.mesh_face[fa:fa + nf].astype(np.int32))
-        else:
-            key = f"prim{g}"; v, f = tess(m.geom_type[g], m.geom_size[g]); meshes[key] = (v.astype(np.float32), f.astype(np.int32))
-        geoms.append(dict(name=m.geom(g).name or f"{m.body(m.geom_bodyid[g]).name}_{g}", mesh=key, cls=cls))
-    wid = m.body("wrist_r3").id; q = np.zeros(4)
+    parts = links(m); og = e.objs[e.obj][3]; wid = m.body("wrist_r3").id; q = np.zeros(4)
+    tracks = {n: [] for n in parts}; tracks["target_object"] = []; tracks["wrist"] = []
 
-    def pose(pos, mat):
-        mujoco.mju_mat2Quat(q, mat.flatten()); return [round(float(x), 6) for x in (*pos, *q)]
+    def put(key, pos, mat):
+        mujoco.mju_mat2Quat(q, mat.reshape(3, 3).flatten()); qq = q.copy()
+        if tracks[key] and np.dot(qq, tracks[key][-1][3:]) < 0: qq = -qq       # keep quaternions continuous (no spins between keys)
+        tracks[key].append([round(float(x), 6) for x in (*pos, *qq)])
 
-    frames, wrist = [], []
     def record():
-        frames.append([pose(d.geom_xpos[g], d.geom_xmat[g].reshape(3, 3)) for g, _ in sel]); wrist.append(pose(d.xpos[wid], d.xmat[wid].reshape(3, 3)))
+        for n, g in parts.items(): put(n, d.geom_xpos[g], d.geom_xmat[g])
+        put("target_object", d.geom_xpos[og], d.geom_xmat[og]); put("wrist", d.xpos[wid], d.xmat[wid])
     record(); done = False; info = {}; lift = 0.0
     while not done:
-        with torch.no_grad(): act = pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).numpy()
-        o, r, done, info = e.step(act); record()
+        with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).numpy()
+        o, r, done, info = e.step(a); record()
         lift = max(lift, float(d.xpos[e.objs[e.obj][0]][2] - e.obj_rest))
-    for _ in range(25): frames.append(frames[-1]); wrist.append(wrist[-1])      # hold the last pose 1 s
-    os.makedirs(a.out, exist_ok=True)
-    np.savez_compressed(os.path.join(a.out, "meshes.npz"), **{f"{k}_v": v for k, (v, f) in meshes.items()}, **{f"{k}_f": f for k, (v, f) in meshes.items()})
-    json.dump(dict(fps=round(1 / E.CTRL_DT), geoms=geoms, frames=frames, wrist=wrist, workspace=[float(x) for x in scene.WS], table_z=float(scene.TABLE_Z),
-                   episode=dict(ckpt=os.path.relpath(a.ckpt, scene.ROOT), env=kw, object=a.obj, seed=a.seed, success=bool(info.get("success", 0)), lift_cm=round(100 * lift, 1))),
-              open(os.path.join(a.out, "anim.json"), "w"))
-    shutil.copy(os.path.join(scene.ROOT, "blender", "office_scene.py"), os.path.join(a.out, "office_scene.py"))
-    with open(os.path.join(a.out, "README.txt"), "w") as f:
-        f.write(README.format(n=len(frames), fps=round(1 / E.CTRL_DT), obj=a.obj, ok="success" if info.get("success") else "fail"))
-    z = shutil.make_archive(a.out, "zip", os.path.dirname(a.out), os.path.basename(a.out))
-    print(f"exported {len(geoms)} geoms, {len(meshes)} meshes, {len(frames)} frames ({'success' if info.get('success') else 'fail'}, lift {100 * lift:.1f} cm) -> {z}")
+    for k in tracks: tracks[k] += [tracks[k][-1]] * 25          # hold the final pose for 1 s
+    v, f = mesh_of(m, og)
+    mot = dict(format=FORMAT, fps=round(1 / E.CTRL_DT), frames=len(tracks["wrist"]), units="metres, Z up, desk top at Z=0",
+               tracks=tracks, target_object=dict(type=e.obj, size_m=[round(float(x), 5) for x in m.geom_size[og]], verts=np.round(v, 6).tolist(), faces=f.tolist()),
+               episode=dict(ckpt=os.path.relpath(os.path.abspath(ckpt), scene.ROOT), env=kw, object=obj, seed=seed, success=bool(info.get("success", 0)), lift_cm=round(100 * lift, 1)))
+    os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, name + ".motion.json")
+    json.dump(mot, open(path, "w"), separators=(",", ":"))
+    print(f"motion: {mot['frames']} frames, {obj}, {'success' if mot['episode']['success'] else 'fail'}, lift {100 * lift:.1f} cm -> {path} ({os.path.getsize(path) / 1e3:.0f} kB)")
+    return path
 
 
-README = """Chopstick hand episode for Blender ({n} frames at {fps} fps, object: {obj}, outcome: {ok})
+README = """Dexterity RL -> Blender (Windows / any OS, Blender 4.2 or newer; 3.6 should also work)
 
-Open in Blender 3.6 or newer:
-  1. Unzip this folder anywhere.
-  2. Blender > Scripting tab > Open > office_scene.py > Run Script   (or:  blender --python office_scene.py)
-  3. The script builds the animated hand, chopsticks and object on an office desk with lights and a camera.
-  4. Render > Render Animation (Cycles; frames are written to render/ next to this file).
-Everything is in metres with Z up; the desk top is at Z = 0.  Edit the CONFIG block at the top of office_scene.py
-to change colours, samples, resolution or the camera.
+ONE-TIME SETUP
+ 1. Unzip this kit somewhere permanent, e.g. C:\\Users\\you\\dexterity_blender.
+ 2. Blender > Edit > Preferences > Add-ons > (drop-down, top right) Install from Disk... > choose dexterity_addon.py > enable
+    "Dexterity RL motion".
+ 3. In a new file, open the sidebar in the 3D viewport (N) > "Dexterity" tab:
+      Build hand rig   pick rig.npz.  Creates collection "Dexterity Rig": 22 hand links, 2 chopsticks, target_object,
+                       a wrist empty with a robot forearm.  Every part keeps its own material slot: restyle freely.
+      Build office set optional: walnut desk (top at Z=0), walls, window light, monitor, keyboard, mug, camera, Cycles setup.
+ 4. Save as your own .blend (e.g. office_demo.blend).  Change materials, lighting, props, camera however you like.
+
+EACH DEMO
+ 5. File > Import > Dexterity motion (.json)  (or the sidebar button) > pick a *.motion.json.
+    It replaces the keyframes of the rig parts only (position + rotation), swaps target_object's shape for this episode's
+    object (keeping your material), and sets the frame range and fps.  Nothing else in the file is changed.
+ 6. Render > Render Animation.
+
+Rules that keep motion identical: animate nothing else on the rig parts (their transforms are overwritten on import);
+to attach things to the hand, parent them to a part.  Do not rename rig parts.  To replace a link's mesh with a nicer
+model, keep the object's origin and orientation (the motion drives the object, not the mesh).
+Getting new motion files: they arrive as *.motion.json (about 0.1-0.5 MB each).
 """
 
+
+def kit():
+    os.makedirs(OUT, exist_ok=True); kd = os.path.join(OUT, "dexterity_blender_kit"); os.makedirs(kd, exist_ok=True)
+    export_rig(os.path.join(kd, "rig.npz"))
+    shutil.copy(os.path.join(scene.ROOT, "blender", "dexterity_addon.py"), kd)
+    sample = export_motion(os.path.join(scene.ROOT, "runs/abl_C_textbook_fixed/teacher_last.pt"), "cube", 7, "sample_C_cube")
+    shutil.copy(sample, kd)
+    open(os.path.join(kd, "README.txt"), "w").write(README)
+    z = shutil.make_archive(kd, "zip", OUT, "dexterity_blender_kit"); print("kit ->", z)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--ckpt", required=True); ap.add_argument("--obj", default="cube"); ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--obj_set", default=""); ap.add_argument("--out", required=True)
-    main(ap.parse_args())
+    ap = argparse.ArgumentParser(); ap.add_argument("--kit", action="store_true"); ap.add_argument("--ckpt"); ap.add_argument("--obj", default="cube")
+    ap.add_argument("--seed", type=int, default=7); ap.add_argument("--obj_set", default=""); ap.add_argument("--name")
+    a = ap.parse_args()
+    if a.kit: kit()
+    else: export_motion(a.ckpt, a.obj, a.seed, a.name or f"{os.path.basename(os.path.dirname(a.ckpt))}_{a.obj}_s{a.seed}", a.obj_set)
