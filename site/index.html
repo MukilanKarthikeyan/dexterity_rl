@@ -93,6 +93,20 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;margin-right:6px;flex:none}
 .gal.sm figure{flex:0 0 min(240px,70vw)}
 .gal figcaption .n2{display:flex;align-items:flex-start}
+.rh td,.rh th{font-size:13.5px;vertical-align:top;min-width:9em}
+.rh td.t{font-weight:500;min-width:8em;position:sticky;left:0;background:var(--bg)}
+.alt .rh td.t{background:var(--panel)}
+.rh td.same{color:var(--mute)}
+.rh td.added{box-shadow:inset 3px 0 0 var(--red)}
+.rh td.changed{box-shadow:inset 3px 0 0 var(--bam)}
+.rh td.removed{color:var(--grey);text-decoration:line-through}
+.rh td.none{color:var(--rule)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:0 5px;border-radius:3px;margin-right:4px;color:#fff;vertical-align:1px}
+.tag.added{background:var(--red)}.tag.changed{background:var(--bam)}.tag.removed{background:var(--grey)}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.vcards .box h4{margin:0 0 6px;font-size:15px}
+.vcards ul{font-size:14px;margin-bottom:6px}
+.vcards .verdict{font-size:14px;border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -108,7 +122,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
  <div class="herov box"><h3 id="heroh">Evaluation rollout</h3><video id="herovid" controls muted loop playsinline autoplay preload="metadata"></video><div class="cap">Top: orbit view with live tip forces and lift. Bottom: the four cameras the deployable student sees (wrist, front, side, top).</div></div>
 </div>
 </div></header>
-<nav class="nav" aria-label="Sections"><a href="#results">Results</a><a href="#progress">Progress</a><a href="#training">Training curves</a><a href="#videos">Videos</a><a href="#forces">Contact forces</a><a href="#student">Camera student</a><a href="#arch">Architecture</a><a href="#reward">Reward</a><a href="#prior">Video prior</a><a href="#model">Physics model</a><a href="#history">What failed</a><a href="#checkpoints">Checkpoints</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#results">Results</a><a href="#progress">Progress</a><a href="#typing">Typing</a><a href="#training">Training curves</a><a href="#videos">Videos</a><a href="#forces">Contact forces</a><a href="#student">Camera student</a><a href="#arch">Architecture</a><a href="#reward">Reward</a><a href="#rewards">Reward iterations</a><a href="#prior">Video prior</a><a href="#model">Physics model</a><a href="#history">What failed</a><a href="#checkpoints">Checkpoints</a></nav>
 
 <section class="band" id="results"><div class="wrap">
 <h2>Every shape now clears the bar some of the time; pills succeed three times in four</h2>
@@ -150,19 +164,33 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 <p class="cap" id="pgnote"></p>
 </div></section>
 
-<section class="band" id="training"><div class="wrap">
+
+<section class="band" id="typing"><div class="wrap">
+<h2 id="tyh">Two-hand typing on a standard keyboard</h2>
+<p>Two Wuji hands on 6-DoF wrists over a standard ANSI keyboard (19.05 mm key pitch, 18 mm caps, 4 mm travel, a key registers at 2 mm and about 0.55 N). Each episode the hands get a typing-test prompt: random common words and random 2–5 letter strings separated by spaces, and must press the keys in order. The policy is a PPO teacher on simulator state (joint angles, fingertip positions, key depressions and the next three characters' key positions); 50 Hz control, 52 actions. Prompts start one token long and get longer as the policy completes them.</p>
+<div class="grid2">
+ <div class="box"><h3>Prompts completed and accuracy in training</h3><div class="key"><span style="color:var(--red)"><i></i>prompts completed</span><span style="color:var(--bam)"><i></i>share of characters typed</span><span style="color:var(--ink)"><i></i>accuracy: correct presses ÷ all presses</span></div><div class="fig md" id="tyA"><svg></svg></div></div>
+ <div class="box"><h3>Typing speed and prompt length</h3><div class="key"><span style="color:var(--red)"><i></i>words per minute (5 characters = 1 word)</span><span style="color:var(--grey)"><i></i>tokens per prompt (curriculum, ÷ 2)</span></div><div class="fig md" id="tyS"><svg></svg></div></div>
+</div>
+<h3 style="margin-top:24px">Periodic renders: the same six test prompts every 20 minutes</h3>
+<div class="scroll"><table id="tyR"></table></div>
+<div class="gal sm" id="tyG" tabindex="0" aria-label="Typing render videos" style="margin-top:16px"></div>
+<p class="cap" id="tyN"></p>
+</div></section>
+
+<section class="band alt" id="training"><div class="wrap">
 <h2>Training curves, 87M simulation steps over about 15 hours</h2>
 <p>PPO with 52 parallel environments on 13 CPU workers (about 1,600 steps/s), policy on the GPU. Curves are smoothed over 25 iterations of 5k steps; the v3→v4 and v4→v5 boundaries are marked. The success rate is measured against the target height in force at the time, so it resets downward each time the target rises.</p>
 <div class="grid2" id="small"></div>
 </div></section>
 
-<section class="band alt" id="videos"><div class="wrap">
+<section class="band" id="videos"><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Rollouts</h2><div class="galbar"><button id="gp" aria-label="Previous video">←</button><button id="gn" aria-label="Next video">→</button></div></div>
 <p>Evaluation episodes, 8 s at 12 fps. Text on each frame gives time, upper and lower chopstick contact force and lift height.</p>
 <div class="gal" id="gal" tabindex="0"></div>
 </div></section>
 
-<section class="band" id="forces"><div class="wrap">
+<section class="band alt" id="forces"><div class="wrap">
 <h2>Contact forces during a successful lift: about 0.3–1 N per tip, table force drops to zero</h2>
 <p>Forces are summed from MuJoCo's elliptic-cone contact solver each control step. A pinch only counts when both tips press on the object from opposing sides (force-weighted normals with cosine below −0.3), so a single stick dragging the object does not score.</p>
 <div class="key" id="trsel" role="group" aria-label="Pick object"></div>
@@ -173,7 +201,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 <p class="cap" id="trnote"></p>
 </div></section>
 
-<section class="band alt" id="student"><div class="wrap">
+<section class="band" id="student"><div class="wrap">
 <h2 id="sth">Camera-only student</h2>
 <p>The deployable policy sees only four 96×96 RGB cameras and proprioception (wrist and finger joint positions, velocities, targets and its last action: 84 numbers). A shared CNN encodes each camera, a learned camera embedding tags it, and a GRU carries memory across steps. It is trained by DAgger: the student drives, the privileged teacher labels each visited state, and the student regresses the teacher's actions. Images are augmented with per-sequence colour and brightness jitter and small pixel shifts. The current student was distilled from the v5 teacher's 171-minute checkpoint; the earlier one, from v4, is kept for comparison.</p>
 <div class="grid2">
@@ -182,7 +210,7 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 </div>
 </div></section>
 
-<section class="band" id="arch"><div class="wrap">
+<section class="band alt" id="arch"><div class="wrap">
 <h2>Architecture: a 0.48M-parameter state policy teaches a 1.03M-parameter camera policy</h2>
 <p>Both networks are small and trained from scratch: no pretrained encoders. Each box is one layer, with its output size underneath and its trainable parameter count on the right. Weights plus biases are counted; the input normalisers' running statistics are not trained and are excluded.</p>
 <div class="grid2">
@@ -196,10 +224,17 @@ ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:4px;max-width:68ch}
 <div class="grid2"><div class="scroll"><table class="math" id="mS"></table></div><div class="scroll"><table class="math" id="mT"></table></div></div>
 </div></section>
 
-<section class="band alt" id="reward"><div class="wrap">
+<section class="band" id="reward"><div class="wrap">
 <h2>Reward: pay for an opposing pinch, then much more for carrying the object in the air</h2>
 <p>Per control step (25 Hz, 200-step episodes). h is the object height above rest; a pinch is two opposing tip contacts above 0.05 N; airborne means pinched with zero table force and h above 3 mm.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Value</th><th>Why</th></tr></thead><tbody id="rw"></tbody></table></div>
+</div></section>
+
+
+<section class="band alt" id="rewards"><div class="wrap">
+<h2>Every iteration of the reward, for every task</h2>
+<p>Each column is one training run's reward, transcribed from the code it trained with. Coloured edges mark a term that was <span class="tag added">new</span> or <span class="tag changed">changed</span> in that version; <span class="tag removed">removed</span> terms are struck through. Below each table: what changed and why, what else changed in training, and how the run turned out.</p>
+<div id="rhist"></div>
 </div></section>
 
 <section class="band" id="prior"><div class="wrap">
@@ -392,6 +427,40 @@ function progress(P){
  gal($("#pgalF"),FP.flatMap(p=>(p.videos||[]).map(v=>({i:p.i,src:v.src,label:`${p.label} · carrom ${pct(p.carrom?.success)}, football ${pct(p.football?.success)} · ${v.label}${p.note?" · "+p.note:""}`}))));
  $("#pgnote").textContent=`Teacher milestones used ${TP.map(p=>p.n).join(", ")} episodes; the v2 point ran on an earlier version of the environment, and v1 checkpoints no longer load in the current one. Flick milestones each ran about 30 shots per game, so a carrom success rate is uncertain by roughly ±15 points, wider than most of the differences between milestones; the aim-error violins are the steadier measure. Videos are the first rollout of each evaluation, a success where there was one.`;
 }
+function rewardHist(RH){
+ const order=["chopsticks","flicking","typing"];let o="";
+ for(const k of order){const T=RH.tasks[k];if(!T)continue;const V=T.versions;
+  o+=`<h3 style="margin-top:28px">${esc(T.title)}</h3><p class="cap" style="margin-top:0">Terms are ${esc(T.per)}.</p><div class="scroll"><table class="rh"><thead><tr><th>Term</th>${V.map(v=>`<th>${esc(v.id)}<br><span class="cap" style="font-weight:400">${esc(v.run)}</span></th>`).join("")}</tr></thead><tbody>`;
+  const keys=Object.keys(T.terms).filter(t=>V.some(v=>v.terms[t]||v.status[t]=="removed"));
+  for(const t of keys){o+=`<tr><td class="t">${esc(T.terms[t])}</td>`;
+   for(const v of V){const st=v.status[t],x=v.terms[t];
+    if(!x)o+=st=="removed"?`<td class="removed">removed</td>`:`<td class="none">–</td>`;
+    else o+=`<td class="${st||"same"}" title="${esc(x.why||"")}">${st&&st!="same"?`<span class="tag ${st}">${st=="added"?"new":st}</span>`:""}${esc(x.formula)}</td>`}
+   o+="</tr>"}
+  o+=`</tbody></table></div><div class="vcards">`;
+  for(const v of V){const L=v.log||{},O=v.outcome||[];
+   const oc=O.map(x=>x.success!=null?`${esc(x.eval)}: ${pct(x.success)} success over ${x.episodes}, objects dropped ${pct(x.drop_object)}`:
+     x.carrom?`${esc(x.eval)}: carrom ${pct(x.carrom.success)} of ${x.carrom.episodes}, football ${pct(x.football.success)} of ${x.football.episodes}`:
+     x.complete!=null?`${esc(x.eval)} (iteration ${x.iter}): ${x.correct_chars}/${x.total_chars} test characters, accuracy ${pct(x.accuracy)}`:"").filter(Boolean);
+   o+=`<div class="box"><h4>${esc(v.id)} · ${esc(v.started||"")}</h4><div class="cap" style="margin:0 0 6px">from ${esc(v.init||"")}${L.minutes!=null?` · ${L.minutes} min, ${(L.steps/1e6).toFixed(1)}M steps`:""}</div>
+    <ul>${(v.changes||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>${(v.training||[]).length?`<div class="cap" style="margin:0">Training</div><ul>${v.training.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}
+    ${oc.length?`<div class="cap" style="margin:0">Evaluation</div><ul>${oc.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}<div class="verdict">${esc(v.verdict||"")}</div></div>`}
+  o+="</div>"}
+ $("#rhist").innerHTML=o}
+function typingSec(Ty){
+ const C=Ty.curve,M=x=>x/1e6,x1=Math.max(1,...C.map(c=>c.min));const xt=[];const st=x1>120?60:x1>30?15:5;for(let v=0;v<=x1;v+=st)xt.push(v);
+ const bands=(Ty.segments||[]).map(g=>[g.start,g.end,"reward "+(g.run=="typing_v1"?"t1":"t2")]);
+ chart($("#tyA"),{x0:0,x1,y0:0,y1:1,yt:[0,.25,.5,.75,1],yf:pct,xt,xf:v=>v+" min",r:14,bands,series:[{p:C.map(c=>[c.min,c.complete]),c:"var(--red)"},{p:C.map(c=>[c.min,c.frac]),c:"var(--bam)"},{p:C.map(c=>[c.min,c.accuracy]),c:"var(--ink)",w:1.5}]});
+ const wm=Math.max(5,Math.ceil(Math.max(...C.map(c=>c.wpm||0))/5)*5);
+ chart($("#tyS"),{x0:0,x1,y0:0,y1:wm,yt:[0,wm/2,wm],yf:v=>v.toFixed(0),xt,xf:v=>v+" min",r:14,bands,series:[{p:C.map(c=>[c.min,c.wpm]),c:"var(--red)"},{p:C.map(c=>[c.min,(c.tokens||0)*wm/12]),c:"var(--grey)",w:1.5}]});
+ const RR=Ty.renders||[];
+ $("#tyR").innerHTML=`<thead><tr><th>Render</th><th class="n">Iteration</th><th class="n">Training time</th><th class="n">Characters typed</th><th class="n">Prompts completed</th><th class="n">Accuracy</th><th>What it typed for "hello world"</th></tr></thead><tbody>${RR.map(r=>`<tr><td>${esc(r.tag)}</td><td class="n">${r.iter??"–"}</td><td class="n">${r.minutes!=null?Math.round(r.minutes)+" min":"–"}</td><td class="n">${r.correct_chars} / ${r.total_chars}</td><td class="n">${pct(r.complete)}</td><td class="n">${pct(r.accuracy)}</td><td><code>${esc((r.vids.at(-1)?.typed||"").replace(/ /g,"␣")||"(nothing)")}</code></td></tr>`).join("")||`<tr><td colspan="7" class="pend">The first render runs 20 minutes into training.</td></tr>`}</tbody>`;
+ const last=RR.at(-1),G=[];if(last)last.vids.forEach(v=>{if(v.src)G.push({src:v.src,label:`${last.tag} · "${v.prompt}" → ${v.correct}/${v.prompt.length} correct, ${v.wrong} wrong`})});
+ RR.slice(0,-1).forEach(r=>{const v=r.vids.at(-1);if(v&&v.src)G.push({src:v.src,label:`${r.tag} · "${v.prompt}" → ${v.correct}/${v.prompt.length} correct`})});
+ $("#tyG").innerHTML=G.map(g=>`<figure><video controls muted loop playsinline preload="none" poster="${esc(g.src.replace(".webm",".jpg"))}" src="${esc(g.src)}"></video><figcaption>${esc(g.label)}</figcaption></figure>`).join("");
+ $("#tyN").textContent=`Training has run ${Math.round(Ty.minutes)} minutes (${M(Ty.steps).toFixed(1)}M control steps). Reward t1 ran for 21 minutes and found a loophole, drumming on several keys at once; t2 continues from its weights with an accuracy-weighted reward (see Reward iterations). Renders use deterministic actions on fixed prompts: "the", "and you", "fjdk", "time sky", "qzx pal", "hello world". Each video shows the prompt (green: typed, blue: next), what was actually typed, words per minute and wrong presses.`;
+ const c=C.at(-1);if(c)$("#tyh").textContent=`Two-hand typing on a standard keyboard: ${pct(c.complete)} of ${c.tokens}-token prompts completed, ${pct(c.accuracy)} of key presses correct`;
+}
 fetch("data.json").then(r=>r.json()).then(D=>{
  const R=D.runs,v3=R.v3,v4=R.v4,v5=R.v5;const off4=v3.steps,off5=off4+(v4?v4.steps:0);
  const seq=[[v3,0],[v4,off4],[v5,off5]].filter(a=>a[0]);const M=x=>x/1e6;
@@ -461,6 +530,8 @@ fetch("data.json").then(r=>r.json()).then(D=>{
  const RG=D.registry||[],fmtE=e=>!e?"–":e.success!=null?`${pct(e.success)} of ${e.episodes}`:Object.entries(e).filter(([k,v])=>v&&v.success!=null).map(([k,v])=>`${k} ${pct(v.success)}`).join(", ")||"–";
  $("#ck").innerHTML=`<thead><tr><th>Task</th><th>Tag</th><th>Inputs</th><th class="n">Steps</th><th>Evaluation</th><th>Notes</th></tr></thead><tbody>${RG.map(c=>`<tr><td>${esc(c.task)}</td><td><code>${esc(c.tag)}</code></td><td>${esc(c.inputs||"–")}</td><td class="n">${c.steps?M(c.steps).toFixed(1)+"M":"–"}</td><td class="n">${esc(fmtE(c.eval))}</td><td>${esc(c.notes)}</td></tr>`).join("")}</tbody>`;
  if(D.progress)progress(D.progress);
+ if(D.rewards)rewardHist(D.rewards);
+ if(D.typing)typingSec(D.typing);
 }).catch(e=>{$("#figs").innerHTML=`<p class="pend">Could not load data.json: ${esc(e.message)}</p>`});
 }
 </script>

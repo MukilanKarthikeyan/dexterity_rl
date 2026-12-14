@@ -11,9 +11,14 @@ HOLD_STEPS = 25         # ... held for 1 s, chopsticks still in hand
 F_MIN, F_MAX = 0.05, 4.0
 
 
-def settled_grip():
-    """Settled state (hand-frame) right after the CEM-synthesised grip closed on the chopsticks and held for 0.6 s."""
-    path = os.path.join(scene.ROOT, "data/prior/grip_state.npz")
+GRIPS = {"current": "data/prior/grip_state.npz",             # video-prior CEM grip: sticks cross the palm (grip_search.py)
+         "textbook": "data/prior/grip_textbook_state.npz"}    # ablation: textbook / demo-video hold (grip_textbook.py)
+
+
+def settled_grip(grip="current"):
+    """Settled state (hand-frame) right after the CEM-synthesised grip closed on the chopsticks and held."""
+    path = os.path.join(scene.ROOT, GRIPS[grip])
+    if grip != "current": return dict(np.load(path))
     if os.path.exists(path): return dict(np.load(path))
     p = np.load(os.path.join(scene.ROOT, "data/prior/grip.npz"))["params"]
     st = gs.evaluate(p, return_state=True)["state"]
@@ -21,8 +26,15 @@ def settled_grip():
 
 
 class ChopstickEnv:
-    def __init__(self, seed=0, render=False, img=64, obj_types=None):
-        self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+    def __init__(self, seed=0, render=False, img=64, obj_types=None, grip="current", hand="open", obj_set="small", pretty=False):
+        """Ablation options (defaults = the main line):
+          grip:    "current" (palm-crossing CEM grip) | "textbook" (demo-video hold, data/prior/grip_textbook*.npz)
+          hand:    "open" (26-D: wrist 6 + all 20 finger targets) | "fixed" (7-D: wrist 6 + one open/close synergy, a line
+                   inside the open hand's action box chosen per grip by src/synergy.py; no other finger motion)
+          obj_set: "small" (0.6-2.4 cm, the task) | "medium" (3-5 cm, irregular proportions, like the demo video's objects)"""
+        assert grip in GRIPS and hand in ("open", "fixed") and obj_set in ("small", "medium")
+        self.grip, self.hand, self.obj_set = grip, hand, obj_set
+        self.m = scene.build(pretty=pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.d_scratch = mujoco.MjData(m)    # mj_setConst works in a scratch MjData so the live state is untouched
         self.rng = np.random.default_rng(seed)
         P = np.load(os.path.join(scene.ROOT, "data/prior/grip_prior.npz"))
@@ -33,15 +45,23 @@ class ChopstickEnv:
         wn = ["wx", "wy", "wz", "wr1", "wr2", "wr3"]
         self.wq = np.array([m.joint(n).qposadr[0] for n in wn]); self.wv = np.array([m.joint(n).dofadr[0] for n in wn])
         self.wu = np.array([m.actuator("a_" + n).id for n in wn])
-        self.G = settled_grip()
+        self.G = settled_grip(grip)
+        self.names = list(P["names"])
+        self.syn = None
+        if hand == "fixed":    # one DoF: a straight line inside the open hand's action box, chosen per grip by src/synergy.py
+            self.syn = 1.2 * self.prior_sd * np.load(os.path.join(scene.ROOT, f"data/prior/synergy_{grip}.npy"))
         self.cs = {n: (m.body(n).id, m.joint(n + "_free").qposadr[0], m.joint(n + "_free").dofadr[0], m.geom(n + "_geom").id) for n in ["cs_upper", "cs_lower"]}
         self.objs = {t: (m.body("obj_" + t).id, m.joint("obj_" + t + "_free").qposadr[0], m.joint("obj_" + t + "_free").dofadr[0], m.geom("obj_" + t + "_geom").id) for t in scene.OBJ_TYPES}
         self.obj_types = obj_types or scene.OBJ_TYPES
         self.hand_geoms = {g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith("r_") and (m.geom_contype[g] or m.geom_conaffinity[g])}
         self.table = m.geom("table").id
         self.n_sub = int(round(CTRL_DT / m.opt.timestep))
-        self.act_dim = 26
+        self.act_dim = 26 if hand == "open" else 7
         self.wrist_home = np.array([0.0, 0.0, 0.265, 0.0, 0.0, -0.2])     # tilted so the sticks point ~45 deg down, like a human grip
+        if grip == "textbook":    # thumb up, fingers forward (grip_textbook.WRIST_HOME), lowered so the stick tips sit where the current grip's do
+            ref_z = self._tip_height(settled_grip("current"), self.wrist_home)
+            gt_home = np.load(os.path.join(scene.ROOT, "data/prior/grip_textbook.npz"))["wrist_home"]
+            wh = np.array([0.0, 0.0, 0.265, *gt_home[3:]]); wh[2] += ref_z - self._tip_height(self.G, wh); self.wrist_home = wh
         self.spawn_r = 0.06
         self.drop_pen = 15.0           # reward lost when a lifted object falls back to the table (v6 trains with 60)
         self.slip_pen = 0.0            # per step the object is off the table but no longer pinched, i.e. slipping out (v6: 2)
@@ -55,6 +75,17 @@ class ChopstickEnv:
         self.obs_dim = len(self._obs_teacher(dummy=True))
 
     # ---------------- helpers
+    def _tip_height(self, G, wh):
+        """Mean stick-tip height with the wrist at wh and the sticks where grip G holds them (kinematics only, scratch data)."""
+        m, d = self.m, self.d_scratch; mujoco.mj_resetData(m, d)
+        d.qpos[self.wq] = wh; d.qpos[self.hq] = G["q_hand"]; mujoco.mj_kinematics(m, d)
+        b = m.body("wrist_r3").id; R = d.xmat[b].reshape(3, 3); o = d.xpos[b].copy()
+        for n in ("cs_upper", "cs_lower"):
+            qa = m.joint(n + "_free").qposadr[0]; q = np.zeros(4); mujoco.mju_mat2Quat(q, (R @ G[n + "_mat"]).flatten())
+            d.qpos[qa:qa + 3] = o + R @ G[n + "_pos"]; d.qpos[qa + 3:qa + 7] = q
+        mujoco.mj_kinematics(m, d)
+        return 0.5 * (d.site("cs_upper_tip").xpos[2] + d.site("cs_lower_tip").xpos[2])
+
     def hand_frame(self):
         b = self.d.body("wrist_r3"); return b.xmat.reshape(3, 3).copy(), b.xpos.copy()
 
@@ -105,7 +136,19 @@ class ChopstickEnv:
             d.qpos[qa:qa + 7] = [3 + scene.OBJ_TYPES.index(k) * 0.3, 3, 0.5, 1, 0, 0, 0]; d.qvel[da:da + 6] = 0
             m.body_gravcomp[b] = 1.0
         b, qa, da, g = self.objs[t]; m.body_gravcomp[b] = 0.0; r = self.rng
-        if t == "cylinder":
+        med = self.obj_set == "medium"; rho = (200, 600) if med else (400, 1100)   # medium: food-like density, 3-5 cm, uneven proportions
+        if med and t == "cylinder":
+            rad, hh = r.uniform(0.015, 0.025), r.uniform(0.008, 0.02); size = [rad, hh, 0]; rest = hh; aabb = [rad, rad, hh]; vol = np.pi * rad ** 2 * 2 * hh
+            I = lambda M: [M * (3 * rad ** 2 + 4 * hh ** 2) / 12] * 2 + [M * rad ** 2 / 2]
+        elif med and t == "cube":     # irregular block: three different half-extents
+            hx, hy, hz = r.uniform(0.015, 0.025), r.uniform(0.01, 0.025), r.uniform(0.008, 0.02); size = [hx, hy, hz]; rest = hz; aabb = [hx, hy, hz]
+            vol = 8 * hx * hy * hz; I = lambda M: [M * (4 * hy ** 2 + 4 * hz ** 2) / 12, M * (4 * hx ** 2 + 4 * hz ** 2) / 12, M * (4 * hx ** 2 + 4 * hy ** 2) / 12]
+        elif med and t == "sphere":
+            rad = r.uniform(0.015, 0.025); size = [rad, 0, 0]; rest = rad; aabb = [rad] * 3; vol = 4 / 3 * np.pi * rad ** 3; I = lambda M: [0.4 * M * rad ** 2] * 3
+        elif med:  # pill: long capsule, 3-5 cm
+            rad, hh = r.uniform(0.008, 0.013), r.uniform(0.008, 0.015); size = [rad, hh, 0]; rest = rad; aabb = [rad, rad, rad + hh]
+            vol = np.pi * rad ** 2 * 2 * hh + 4 / 3 * np.pi * rad ** 3; I = lambda M: [M * (3 * rad ** 2 + 4 * hh ** 2) / 12 + 0.4 * M * rad ** 2] * 2 + [0.5 * M * rad ** 2]
+        elif t == "cylinder":
             rad, hh = r.uniform(0.005, 0.012), r.uniform(0.005, 0.02); size = [rad, hh, 0]; rest = hh; aabb = [rad, rad, hh]; vol = np.pi * rad ** 2 * 2 * hh
             I = lambda M: [M * (3 * rad ** 2 + 4 * hh ** 2) / 12] * 2 + [M * rad ** 2 / 2]
         elif t == "cube":
@@ -116,7 +159,7 @@ class ChopstickEnv:
             rad, hh = r.uniform(0.003, 0.006), r.uniform(0.004, 0.010); size = [rad, hh, 0]; rest = rad; aabb = [rad, rad, rad + hh]
             vol = np.pi * rad ** 2 * 2 * hh + 4 / 3 * np.pi * rad ** 3; I = lambda M: [M * (3 * rad ** 2 + 4 * hh ** 2) / 12 + 0.4 * M * rad ** 2] * 2 + [0.5 * M * rad ** 2]
         m.geom_size[g] = size; m.geom_aabb[g] = [0, 0, 0] + aabb; m.geom_rbound[g] = np.linalg.norm(aabb)
-        M = r.uniform(400, 1100) * vol; m.body_mass[b] = M; m.body_inertia[b] = I(M)
+        M = r.uniform(*rho) * vol; m.body_mass[b] = M; m.body_inertia[b] = I(M)
         mujoco.mj_setConst(m, self.d_scratch)   # recompute invweight0 etc. for the new mass, else contacts are far too stiff
         fr = r.uniform(0.5, 1.0); m.geom_friction[g, 0] = fr
         for n in self.cs: m.geom_friction[self.cs[n][3], 0] = r.uniform(0.5, 0.9)
@@ -195,7 +238,8 @@ class ChopstickEnv:
         self.wrist_tgt = np.clip(self.wrist_tgt, lo, hi)
         d.ctrl[self.wu] = self.wrist_tgt
         # fingers: absolute targets around the synthesised grip, scaled by the human prior's per-joint spread
-        qf = self.G["ctrl_hand"] + 1.2 * self.prior_sd * a[6:]
+        if self.hand == "open": qf = self.G["ctrl_hand"] + 1.2 * self.prior_sd * a[6:]
+        else: qf = self.G["ctrl_hand"] + a[6] * self.syn             # fixed fingers: one open/close synergy
         d.ctrl[self.hu] = np.clip(qf, m.actuator_ctrlrange[self.hu, 0], m.actuator_ctrlrange[self.hu, 1])
         for _ in range(self.n_sub): mujoco.mj_step(m, d)
         self.t += 1
@@ -241,7 +285,7 @@ class ChopstickEnv:
         r -= 2.0 * float(np.sum(np.clip(np.radians(25) - pitch, 0, None)))     # keep sticks tipped down >= 25 deg like a human grip
         r -= 0.5 * min(v_obj, 1.0) * (not pinched)                              # shoving / rolling the object around
         r -= 3.0 * max(0.0, offs.max() - 0.008)                                 # keep chopsticks seated in the grip
-        dq = d.qpos[self.hq] - self.prior_mu
+        dq = d.qpos[self.hq] - (self.prior_mu if self.grip == "current" else self.G["q_hand"])   # textbook arms: centred on their own grip
         r -= 0.003 * float(dq @ self.prior_icov @ dq)                           # human video prior (Mahalanobis)
         r -= 0.02 * float(np.sum((a - self.prev_a) ** 2))                       # smooth actions
         if self.prev_air and not pinched and h > 0.005: r -= self.slip_pen      # was carried last step, now loose in the air
@@ -279,7 +323,7 @@ class ChopstickEnv:
 
     def _obs_teacher(self, dummy=False):
         if dummy:
-            self.wrist_tgt = np.zeros(6); self.prev_a = np.zeros(26); self.obj = "cube"; self.obj_size = np.zeros(3); self.obj_rest = 0
+            self.wrist_tgt = np.zeros(6); self.prev_a = np.zeros(self.act_dim); self.obj = "cube"; self.obj_size = np.zeros(3); self.obj_rest = 0
             mujoco.mj_forward(self.m, self.d)
         d = self.d; R, o = self.hand_frame(); ob = self.objs[self.obj][0]
         H = lambda p: (p - o) @ R

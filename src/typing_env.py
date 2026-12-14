@@ -1,0 +1,235 @@
+"""Two-hand typing on a standard keyboard, typing-test style.
+
+Each episode the hands get a prompt of random common words and random letter strings separated by spaces (like a human typing
+test) and must press the keys in order.  50 Hz control, 2 ms physics.  The teacher policy sees simulator state: joint angles,
+fingertip positions, key depressions and the next three characters' key positions.
+
+Reward versions are kept selectable (self.reward_v) so earlier versions can be re-run and compared; REWARD_VERSIONS documents them.
+"""
+import os, numpy as np, mujoco
+import typing_scene as TS
+
+DT_CTRL, N_SUB = 0.02, 10
+CHAR_TIMEOUT = 1.5                 # s allowed per character before the episode ends
+LOOKAHEAD = 3
+# typing-test vocabulary: common English words of 2-7 letters
+WORDS = """the be to of and a in that have it for not on with he as you do at this but his by from they we say her she or an will
+my one all would there their what so up out if about who get which go me when make can like time no just him know take people into
+year your good some could them see other than then now look only come its over think also back after use two how our work first well
+way even new want because any these give day most us is was are been has had were said did made find long down side been call world
+school still try last ask need too feel three state never become between high really something another family own leave put old while
+mean keep student why let great same big group begin seem country help talk where turn problem every start hand might show part against
+place such again few case week company system each right program hear question during play government run small number off always move
+night live point believe hold today bring happen next without before large million must home under water room write mother area national
+money story young fact month different lot study book eye job word business issue side kind four head far black long both little house
+yes since provide service around friend important father sit away until power hour game often yet line political end among ever stand
+bad lose however member pay law meet car city almost include continue set later community much name five once white least president learn
+real change team minute best several idea kid body information nothing ago lead social understand whether watch together follow parent
+stop face anything create public already speak others read level allow add office spend door health person art sure such war history
+party within grow result open morning walk reason low win research girl guy early food before moment himself air teacher force offer
+enough education across although remember foot second boy maybe toward able age policy everything love process music including consider
+appear actually buy probably human wait serve market die send expect sense build stay fall oh nation plan cut college interest death
+course someone experience behind reach local kill six remain effect yeah suggest class control raise care perhaps late hard field else
+pass former sell major sometimes require along development themselves report role better economic effort decide rate strong possible
+heart drug show leader light voice wife whole police mind finally pull return free military price less according decision explain son
+hope develop view relationship carry town road drive arm true federal break difference thank receive value international building action
+full model join season society tax director position player agree especially record pick wear paper special space ground form support
+event official whose matter everyone center couple site project hit base activity star table need court produce eat american teach oil
+half situation easy cost industry figure street image itself phone either data cover quite picture clear practice piece land recent
+describe product doctor wall patient worker news test movie certain north personal simply third technology catch step baby computer type
+attention draw film tree source red nearly organization choose cause hair look point century evidence window difficult listen soon culture
+billion chance brother energy period summer realize hundred available plant likely opportunity term short letter condition choice place
+single rule daughter administration south husband floor campaign material population well call economy medical hospital church close
+thousand risk current fire future wrong involve defense anyone increase security bank myself certainly west sport board seek per subject
+officer private rest behavior deal performance fight throw top quickly past goal second bed order author fill represent focus foreign drop
+plan blood upon agency push nature color store reduce sound note fine before near movement page enter share than common poor other natural
+race concern series significant similar hot language each usually response dead rise animal factor decade article shoot east save seven
+artist away scene stock career despite central eight thus treatment beyond happy exactly protect approach lie size dog fund serious occur
+media ready sign thought list individual simple quality pressure accept answer resource identify left meeting determine prepare disease
+whatever success argue cup particularly amount ability staff recognize indicate character growth loss degree wonder attack herself region
+television box training pretty trade deal election everybody physical lay general feeling standard bill message fail outside arrive analysis
+benefit name sex forward lawyer present section environmental glass answer skill sister professor operation financial crime stage ok compare
+authority miss design sort one act ten knowledge gun station blue state strategy little clearly discuss indeed force truth song example
+democratic check environment leg dark public various rather laugh guess executive set study prove hang entire rock design enough forget
+since claim note remove manager help close sound enjoy network legal religious cold form final main science green memory card above seat
+cell establish nice trial expert that spring firm democrat radio visit management care avoid imagine tonight huge ball no close finish
+yourself talk theory impact respond statement maintain charge popular traditional onto reveal direction weapon employee cultural contain
+peace head control base pain apply play measure wide shake fly interview manage chair fish particular camera structure politics perform bit
+weight suddenly discover candidate top production treat trip evening affect inside conference unit best style adult worry range mention
+rather far deep front edge individual specific writer trouble necessary throughout challenge fear shoulder institution middle sea dream bar
+beautiful property instead improve stuff""".split()
+WORDS = sorted({w for w in WORDS if w.isalpha() and 2 <= len(w) <= 7})
+# typing-test passages (lowercase letters and spaces only): train set for prompts, a separate held-out set for the 2000-character test
+_D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+PASSAGES = [l.split() for l in open(os.path.join(_D, "typing_corpus_train.txt")).read().splitlines() if l.strip()]
+TEST_TEXT = " ".join(open(os.path.join(_D, "typing_corpus_test.txt")).read().split())
+LETTERS = "abcdefghijklmnopqrstuvwxyz"
+
+REWARD_VERSIONS = {
+    "t1": dict(
+        summary="Dense reach shaping toward the target key with the hand touch-typing assigns it, a payment per correct key press "
+                "that grows when the press is quick, penalties for wrong presses and for holding down keys that are not the target.",
+        terms=[("Reach", "+0.3·(1 − tanh(d / 2 cm)) per step", "d: nearest fingertip of the assigned hand (thumbs for space) to the target key top"),
+               ("Correct press", "+5 + 3·max(0, 1 − t/1 s)", "t: time since the previous correct character; quicker presses pay more"),
+               ("Wrong press", "−2 per press of any other key", "extra keystrokes cost, as in a typing test's accuracy"),
+               ("Holding a wrong key", "−0.05 per key per step", "fingers resting on keys hard enough to press them"),
+               ("Time", "−0.02 per step", "typing speed"),
+               ("Prompt finished", "+10", "end of the prompt"),
+               ("Stalled", "episode ends after 1.5 s without a correct character", ""),
+               ("Smoothness", "−0.01·|Δa|²", "")]),
+    "t2": dict(
+        summary="t1 let the policy drum on several keys at once: 105 wpm but under half its presses right. t2 makes a wrong key cost "
+                "more than a correct one earns and pays the full amount only for a clean character (no wrong key since the last correct one).",
+        terms=[("Correct press", "+5 if clean, +2 after a wrong press; + 2·max(0, 1 − t/0.8 s)", "t: time since the previous correct character"),
+               ("Wrong press", "−6 per press of any other key", "mashing (one wrong key per correct one) now loses reward"),
+               ("Holding a wrong key", "−0.1 per key per step", "doubled")]),
+}
+
+
+class TypingEnv:
+    def __init__(self, seed=0, render=False, reward_v="t1"):
+        self.rng = np.random.default_rng(seed); self.on_sub = None; self.on_press = None
+        self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+        self.reward_v = reward_v
+        self.n_tokens = 1                      # curriculum: tokens per prompt, raised by the trainer
+        self.p_letters = 0.3                   # share of tokens that are random letter strings instead of words
+        self.p_passage = 0.0                   # share of prompts that are a run of words from a typing-test passage
+        self.sides = "lr"
+        self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
+        self.wrist_a = {s: [m.actuator(f"a_{s}_{j}").id for j in ("wx", "wy", "wz", "wr1", "wr2", "wr3")] for s in "lr"}
+        self.act_ids = np.array(self.fing_a["l"] + self.wrist_a["l"] + self.fing_a["r"] + self.wrist_a["r"])
+        self.act_dim = len(self.act_ids)
+        c0 = np.zeros(m.nu)
+        for s in "lr":
+            for i, f in enumerate(("TH", "FF", "MF", "RF", "LF")):
+                for k in range(4):
+                    a = m.actuator(f"{s}_{f}J{k}").id
+                    c0[a] = TS.READY_THUMB[s][k] if f == "TH" else TS.READY.get(f"J{k}", 0.0)
+        self.c0 = c0; cr = m.actuator_ctrlrange
+        # action scale: fingers ±0.7 rad about the ready pose; wrist slides ±their range, rotations ±0.35 rad
+        sc = np.zeros(m.nu)
+        for s in "lr":
+            sc[self.fing_a[s]] = 0.7
+            for j, a in zip(("wx", "wy", "wz", "wr1", "wr2", "wr3"), self.wrist_a[s]):
+                sc[a] = m.jnt_range[m.joint(f"{s}_{j}").id][1] * (1.0 if j[1] in "xyz" else 0.7)
+        self.sc = sc
+        lim = m.actuator_ctrllimited.astype(bool)          # the wrist actuators have no ctrlrange: leave them unclipped
+        self.lo, self.hi = np.where(lim, cr[:, 0], -np.inf), np.where(lim, cr[:, 1], np.inf)
+        self.key_j = np.array([m.joint(f"kj_{'space' if c == ' ' else c}").qposadr[0] for c in TS.KEY_ORDER])
+        self.key_site = np.array([m.site(f"ks_{'space' if c == ' ' else c}").id for c in TS.KEY_ORDER])
+        self.tip = {s: np.array([m.site(f"{s}_{t}").id for t in TS.FINGER_TIPS]) for s in "lr"}
+        self.hq = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
+        self.hv = np.array([m.jnt_dofadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
+        self.kidx = {c: i for i, c in enumerate(TS.KEY_ORDER)}
+        self.base_g = m.geom("kb_base").id
+        self.hand_bodies = np.array([m.body(i).name.startswith(("l_", "r_")) for i in range(m.nbody)])
+        self.reset(); self.obs_dim = len(self.obs())
+
+    # ---------- prompts ----------
+    def make_prompt(self):
+        if self.p_passage and self.rng.random() < self.p_passage:       # consecutive words from a passage, wrapping into the next
+            P = PASSAGES[self.rng.integers(len(PASSAGES))]; w = [x for q in PASSAGES for x in q]
+            i = sum(len(q) for q in PASSAGES[:PASSAGES.index(P)]) + self.rng.integers(len(P))
+            return " ".join((w * 2)[i:i + self.n_tokens])
+        toks = []
+        for _ in range(self.n_tokens):
+            if self.rng.random() < self.p_letters: toks.append("".join(self.rng.choice(list(LETTERS), self.rng.integers(2, 6))))
+            else: toks.append(str(self.rng.choice(WORDS)))
+        return " ".join(toks)
+
+    def reset(self, prompt=None):
+        m, d = self.m, self.d; mujoco.mj_resetData(m, d)
+        for s in "lr":
+            for j in ("wx", "wy", "wz"): d.qpos[m.joint(f"{s}_{j}").qposadr[0]] = self.rng.normal(0, 0.004)
+        d.ctrl[:] = self.c0
+        for a in range(m.nu):   # start joints at their ready targets
+            j = m.actuator_trnid[a, 0]; d.qpos[m.jnt_qposadr[j]] = np.clip(self.c0[a], *m.jnt_range[j]) if m.jnt_limited[j] else self.c0[a]
+        for s in "lr":
+            for j, a in zip(("wx", "wy", "wz", "wr1", "wr2", "wr3"), self.wrist_a[s]): d.ctrl[a] = d.qpos[m.joint(f"{s}_{j}").qposadr[0]]
+        mujoco.mj_forward(m, d)
+        self.prompt = prompt if prompt is not None else self.make_prompt()
+        self.pos = 0; self.t = 0; self.t_last = 0; self.down = np.zeros(len(TS.KEY_ORDER), bool)
+        self.prev_a = np.zeros(self.act_dim); self.typed = []; self.n_press = 0; self.n_wrong = 0; self.clean = True
+        self.ep = dict(ret=0.0); self.done = False
+        return self.obs()
+
+    # ---------- dynamics ----------
+    def depress(self): return -self.d.qpos[self.key_j]
+
+    def step(self, a):
+        a = np.clip(a, -1, 1); d = self.d
+        tgt = self.c0.copy(); tgt[self.act_ids] = self.c0[self.act_ids] + self.sc[self.act_ids] * a
+        d.ctrl[:] = np.clip(tgt, self.lo, self.hi)
+        presses = []
+        for k in range(N_SUB):
+            mujoco.mj_step(self.m, d)
+            if self.on_sub: self.on_sub(k)          # renderer hook (slow-motion video)
+            q = self.depress()
+            new = (~self.down) & (q > TS.PRESS_AT)
+            for i in np.flatnonzero(new):
+                presses.append(TS.KEY_ORDER[i])
+                if self.on_press: self.on_press(TS.KEY_ORDER[i])      # renderer hook: which finger is on the key right now
+            self.down = (self.down | new) & ~(q < TS.RELEASE_AT)
+        self.t += 1
+        unstable = not np.isfinite(d.qpos).all()
+        r, done = self.reward(a, presses)
+        if unstable: r, done = -5.0, True
+        self.prev_a = a; self.ep["ret"] += r
+        info = None
+        if done:
+            T = self.t * DT_CTRL; n_ok = self.pos
+            info = dict(ret=self.ep["ret"], complete=float(self.pos >= len(self.prompt)), chars=len(self.prompt), correct=n_ok,
+                        frac=n_ok / len(self.prompt), presses=self.n_press, wrong=self.n_wrong,
+                        accuracy=(n_ok / self.n_press) if self.n_press else 0.0, cpm=60 * n_ok / max(T, 1e-6), wpm=12 * n_ok / max(T, 1e-6),
+                        tokens=self.n_tokens, unstable=float(unstable), typed="".join(self.typed))
+        return self.obs(safe=unstable), r, done, info
+
+    def reward(self, a, presses):
+        d = self.d; r = 0.0; done = False
+        c = self.prompt[self.pos]
+        t2 = self.reward_v == "t2"
+        for k in presses:
+            self.n_press += 1; self.typed.append(k)
+            if self.pos < len(self.prompt) and k == self.prompt[self.pos]:
+                dt = (self.t - self.t_last) * DT_CTRL
+                if t2: r += (5.0 if self.clean else 2.0) + 2.0 * max(0.0, 1.0 - dt / 0.8)
+                else: r += 5.0 + 3.0 * max(0.0, 1.0 - dt / 1.0)
+                self.pos += 1; self.t_last = self.t; self.clean = True
+            else:
+                r -= 6.0 if t2 else 2.0; self.n_wrong += 1; self.clean = False
+        if self.pos >= len(self.prompt): return r + 10.0, True
+        c = self.prompt[self.pos]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
+        tips = d.site_xpos[self.tip["l"][:1].tolist() + self.tip["r"][:1].tolist()] if c == " " else \
+            d.site_xpos[self.tip["l" if c in TS.LEFT_KEYS else "r"]]
+        dist = np.min(np.linalg.norm(tips - kp, axis=1))
+        r += 0.3 * (1 - np.tanh(dist / 0.02))
+        held = self.down.copy(); held[self.kidx[c]] = False
+        r -= (0.1 if t2 else 0.05) * held.sum()
+        r -= 0.02
+        r -= 0.01 * float(np.sum((a - self.prev_a) ** 2))
+        if (self.t - self.t_last) * DT_CTRL > CHAR_TIMEOUT: done = True
+        return r, done
+
+    # ---------- observations ----------
+    def obs(self, safe=False):
+        d = self.d
+        if safe: return np.zeros(self.obs_dim if hasattr(self, "obs_dim") else 1)
+        origin = np.array([TS.SPACE_X, 0.0, TS.KB_Z])
+        tips = np.concatenate([d.site_xpos[self.tip[s]] for s in "lr"]) - origin          # 10 x 3
+        nxt = []
+        for k in range(LOOKAHEAD):
+            i = self.pos + k
+            if i < len(self.prompt):
+                c = self.prompt[i]; x, y = TS.KEYS[c]
+                nxt += [x - origin[0], y, float(c == " "), float(c in TS.LEFT_KEYS), 1.0]
+            else: nxt += [0, 0, 0, 0, 0]
+        c = self.prompt[min(self.pos, len(self.prompt) - 1)]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
+        rel = (d.site_xpos[np.concatenate([self.tip["l"], self.tip["r"]])] - kp)                # fingertips -> target key
+        return np.concatenate([d.qpos[self.hq], 0.1 * d.qvel[self.hv], tips.flatten() * 10, rel.flatten() * 10,
+                               self.depress() / TS.TRAVEL, self.down.astype(float), np.array(nxt),
+                               [min(2.0, (self.t - self.t_last) * DT_CTRL)], self.prev_a]).astype(np.float32)
+
+    def render_frame(self, r, cams=("cam_top", "cam_front")):
+        ims = []
+        for cam in cams: r.update_scene(self.d, camera=cam); ims.append(r.render())
+        return ims

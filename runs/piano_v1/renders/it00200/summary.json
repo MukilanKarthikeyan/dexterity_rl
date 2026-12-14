@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v1/piano_00200.pt",
+ "iter": 200,
+ "steps": 617472,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 227.59040149369451,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.001304738669990088,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "d-major-scale-right": {
+   "ret": 220.6559127210158,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.00149922485671234,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "twinkle-right": {
+   "ret": 221.91318853887458,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.0019513139336031892,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "c-major-scale-both": {
+   "ret": 236.93586044219128,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.0021510887289030237,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "d-major-scale-both": {
+   "ret": 225.29967592252623,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.0023296083117876577,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "chord-progression": {
+   "ret": 126.58575173374238,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.0026117659178469836,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "twinkle-rousseau": {
+   "ret": 381.01405862165126,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.000822162591368355,
+   "unstable": 0.0,
+   "played": 0.0
+  },
+  "nocturne-rousseau": {
+   "ret": 714.0454895890133,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.0014737004895278077,
+   "unstable": 0.0,
+   "played": 0.0
+  }
+ },
+ "mean_f1": 0.0
+}

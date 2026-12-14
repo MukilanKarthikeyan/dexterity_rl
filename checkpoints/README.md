@@ -14,7 +14,11 @@ Tags are never overwritten. Each `.pt` has a `.json` beside it with its source r
 | chopsticks | `teacher-v5-171min` | privileged state (142) | 14446848 | 478,389 | 35% success, 96 ep | mid-run snapshot of v5: 35% at 6 cm (v4 was 18%) |
 | chopsticks | `teacher-v5-final` | privileged state (142) | 19648512 | 478,389 | 43% success, 100 ep | end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%) |
 | chopsticks | `teacher-v5` | privileged state (142) | 14446848 | 478,389 | 36% success, 100 ep | v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min |
+| chopsticks | `teacher-v6-best` | privileged state (142) | 863616 | 478,389 | 42% success, 100 ep | teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (best checkpoint) |
+| chopsticks | `teacher-v6-last` | privileged state (142) | 18705024 | 478,389 | 90% success, 100 ep | teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (last checkpoint) |
 | flicking | `flick-v0-4min` | privileged state + velocity command (109) | 497664 | 446,645 | – | first 4 min, before the precision curriculum; start point of flick-v1 |
 | flicking | `flick-v1-47min` | privileged state + velocity command (109) | 5806080 | 446,645 | carrom 10%; football 0% | 47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled |
 | flicking | `flick-v2-59min` | privileged state + velocity command (109) | 7673856 | 446,645 | carrom 24%; football 37% | 59 min of v2: carrom 24% pocketed, football 37% field goals |
 | flicking | `flick-v2` | privileged state + velocity command (109) | 34870272 | 446,645 | carrom 26%; football 55% | flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals |
+| typing | `typing-t1-mash` | privileged state (286) | 2383872 | 629,225 | – | reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2. |
+| typing | `typing-t2` | privileged state (286) | 3867648 | 629,225 | – | reward t2 (accuracy-weighted), continued from typing-t1-mash |
