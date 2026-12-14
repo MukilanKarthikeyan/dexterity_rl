@@ -17,6 +17,7 @@ import typing_scene as TS
 
 DT_CTRL, N_SUB = 0.04, 20
 LOOKAHEAD = 10
+EV_N, EV_H, EV_KEYS = 24, 2.0, 24     # p6 event observation: notes listed, seconds ahead, keys perceived under each hand
 LEAD = 0.5                     # s of silence before the first note, so the hands can get into place
 X_RATE = 0.6                   # m/s, wrist sideways slide at full action
 
@@ -67,8 +68,9 @@ WRIST_DOWN = 0.012          # p3: ready pose 12 mm lower, so a modest finger ben
 
 
 class PianoEnv:
-    def __init__(self, seed=0, render=False, reward_v="p1", weighted=False):
+    def __init__(self, seed=0, render=False, reward_v="p1", weighted=False, obs_v="grid"):
         self.rng = np.random.default_rng(seed); self.reward_v = reward_v; self.weighted = weighted
+        self.obs_v = obs_v          # "grid": RoboPianist's 88-key x 0.4 s roll (p1-p5); "events": notes as a list in the wrist frame (p6)
         self.p4 = reward_v == "p4"
         # p4 (from typing): 50 Hz control; the piano roll lookahead still covers 0.4 s (10 rows, every 2nd step)
         self.dt, self.nsub, self.stride = (0.02, 10, 2) if self.p4 else (DT_CTRL, N_SUB, 1)
@@ -97,6 +99,7 @@ class PianoEnv:
         self.key_q = np.array([m.joint(f"kj_{k}").qposadr[0] for k in range(PS.NUM_KEYS)])
         self.key_max = np.array([m.jnt_range[m.joint(f"kj_{k}").id][1] for k in range(PS.NUM_KEYS)])
         self.key_site = np.array([m.site(f"ks_{k}").id for k in range(PS.NUM_KEYS)])
+        self.wrist_b = {s_: m.body(f"{s_}_wrist_r3").id for s_ in "lr"}
         self.tips = np.array([m.site(f"{s}_{t}").id for s in "rl" for t in TS.FINGER_TIPS])    # finger order 0-4 right, 5-9 left
         self.hq = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.hv = np.array([m.jnt_dofadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
@@ -271,6 +274,7 @@ class PianoEnv:
     def obs(self, safe=False):
         d = self.d
         if safe: return np.zeros(self.obs_dim if hasattr(self, "obs_dim") else 1, np.float32)
+        if self.obs_v == "events": return self.obs_events()
         tips = d.site_xpos[self.tips]                                      # 10 x 3
         t = self.t; S = self.stride; goal = self.G[t:t + LOOKAHEAD * S:S].astype(np.float32).ravel()
         per = []
@@ -285,6 +289,34 @@ class PianoEnv:
         wx = np.array([d.qpos[self.m.joint(f"{s}_wx").qposadr[0]] for s in "lr"])
         return np.concatenate([d.qpos[self.hq], 0.1 * d.qvel[self.hv], (tips - np.array([0, 0.05, 0])).ravel() * 5, self.key_state(),
                                self.on.astype(np.float32), goal, np.array(per), self.xcmd * 3, wx * 3, self.prev_a]).astype(np.float32)
+
+    def obs_events(self):
+        """p6: what a real robot could know. Proprioception (joints, fingertips in the wrist frame), keys perceived by a camera
+        and expressed in each wrist's frame, and the score as a list of upcoming notes (2 s ahead) with each note's key position
+        in its hand's wrist frame and relative to its assigned fingertip. No absolute 88-key grid, so a pattern played an
+        octave higher looks the same to the policy."""
+        d = self.d; tips = d.site_xpos[self.tips]; now = self.t * self.dt - LEAD
+        W = {s: (d.xpos[self.wrist_b[s]].copy(), d.xmat[self.wrist_b[s]].reshape(3, 3).copy()) for s in "lr"}
+        loc = lambda s, p: (W[s][1].T @ (p - W[s][0])) * 10                  # world point -> wrist frame, dm
+        prop = [d.qpos[self.hq], 0.1 * d.qvel[self.hv]]
+        for i in range(10): prop.append(loc("r" if i < 5 else "l", tips[i]))
+        # local keyboard under each hand: 24 keys around the wrist (depression, on, should be down now, position in wrist frame)
+        g = self.G[min(self.t, len(self.G) - 1)]; ks = self.key_state(); kp = d.site_xpos[self.key_site]
+        for s in "rl":
+            k0 = int(np.argmin(np.abs(PS.KEY_X - W[s][0][0]))) - EV_KEYS // 2
+            for k in range(k0, k0 + EV_KEYS):
+                if 0 <= k < PS.NUM_KEYS: prop.append(np.r_[ks[k], float(self.on[k]), float(g[k]), loc(s, kp[k]), 1.0])
+                else: prop.append(np.zeros(7))
+        # upcoming notes, soonest first: wrist-frame key position, key - assigned tip, onset / release in s, held now, black, finger
+        up = sorted((n for n in self.notes if n[2] > now and n[1] < now + EV_H and 0 <= n[0] - PS.LOWEST_MIDI < PS.NUM_KEYS), key=lambda n: (n[1], n[0]))
+        for p, st, en, f in up[:EV_N]:
+            k = p - PS.LOWEST_MIDI; s = "r" if f < 5 else "l"; oh = np.zeros(10); oh[f] = 1
+            prop.append(np.r_[loc(s, kp[k]), (kp[k] - tips[f]) * 10, max(st - now, 0) / EV_H, (en - now) / EV_H, float(st <= now),
+                              float(PS.KEY_BLACK[k]), oh, 1.0])
+        prop += [np.zeros(21)] * (EV_N - min(len(up), EV_N))
+        wx = np.array([d.qpos[self.m.joint(f"{s}_wx").qposadr[0]] for s in "lr"])
+        prop += [self.xcmd * 3, wx * 3, self.prev_a]
+        return np.concatenate([np.ravel(x) for x in prop]).astype(np.float32)
 
     def render_frame(self, r, cams=("cam_player", "cam_front")):
         ims = []

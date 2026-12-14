@@ -4,10 +4,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from ppo import ActorCritic
 
 
-def worker(remote, seeds, reward_v, weighted=False):
+def worker(remote, seeds, reward_v, weighted=False, obs_v="grid"):
     os.environ.setdefault("MUJOCO_GL", "egl")
     import piano_env as PE
-    envs = [PE.PianoEnv(seed=s, reward_v=reward_v, weighted=weighted) for s in seeds]
+    envs = [PE.PianoEnv(seed=s, reward_v=reward_v, weighted=weighted, obs_v=obs_v) for s in seeds]
     remote.send((np.stack([e.obs() for e in envs]), envs[0].obs_dim, envs[0].act_dim))
     while True:
         cmd, data = remote.recv()
@@ -26,10 +26,10 @@ def worker(remote, seeds, reward_v, weighted=False):
 
 
 class Vec:
-    def __init__(self, nw, per, seed, reward_v, weighted=False):
+    def __init__(self, nw, per, seed, reward_v, weighted=False, obs_v="grid"):
         ctx = mp.get_context("fork"); self.remotes = []
         for w in range(nw):
-            a, b = ctx.Pipe(); ctx.Process(target=worker, args=(b, [seed * 1000 + w * per + i for i in range(per)], reward_v, weighted), daemon=True).start(); self.remotes.append(a)
+            a, b = ctx.Pipe(); ctx.Process(target=worker, args=(b, [seed * 1000 + w * per + i for i in range(per)], reward_v, weighted, obs_v), daemon=True).start(); self.remotes.append(a)
         res = [r.recv() for r in self.remotes]; self.obs = np.concatenate([x[0] for x in res]); self.obs_dim, self.act_dim = res[0][1], res[0][2]; self.n = len(self.obs); self.per = per
     def step(self, acts):
         for i, r in enumerate(self.remotes): r.send(("step", acts[i * self.per:(i + 1) * self.per]))
@@ -45,7 +45,7 @@ class Vec:
 
 def train(a):
     dev = torch.device("cuda"); os.makedirs(a.out, exist_ok=True)
-    venv = Vec(a.workers, a.per_worker, a.seed, a.reward_v, a.weighted)
+    venv = Vec(a.workers, a.per_worker, a.seed, a.reward_v, a.weighted, a.obs_v)
     ac = ActorCritic(venv.obs_dim, venv.act_dim).to(dev)
     if a.init: ac.load_state_dict(torch.load(a.init, map_location=dev, weights_only=False)["model"])
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr); lr = a.lr; N, T = venv.n, a.horizon
@@ -98,7 +98,7 @@ def train(a):
         if W is None: W = csv.DictWriter(logf, fieldnames=list(row)); W.writeheader()
         W.writerow(row); logf.flush(); hist = hist[-2000:]
         if it % 10 == 0: print(" ".join(f"{k}={v:.3g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items() if k not in ("policy_loss", "entropy", "lr")), flush=True)
-        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, level=lvl, reward_v=a.reward_v, weighted=a.weighted, piece=a.piece, task="piano")
+        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, level=lvl, reward_v=a.reward_v, weighted=a.weighted, piece=a.piece, obs_v=a.obs_v, task="piano")
         if it % 100 == 0: torch.save(ck, os.path.join(a.out, f"piano_{it:05d}.pt"))
         torch.save(ck, os.path.join(a.out, "piano_last.pt"))
         if a.max_minutes and row["time_min"] > a.max_minutes: break
@@ -113,6 +113,6 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--gamma", type=float, default=0.99); ap.add_argument("--lam", type=float, default=0.95)
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
     ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--kl", type=float, default=0.01); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--init", default=None); ap.add_argument("--level", type=int, default=0); ap.add_argument("--max_level", type=int, default=4)
+    ap.add_argument("--init", default=None); ap.add_argument("--obs_v", default="grid"); ap.add_argument("--level", type=int, default=0); ap.add_argument("--max_level", type=int, default=4)
     ap.add_argument("--seconds", type=float, default=8.0); ap.add_argument("--piece", default=None); ap.add_argument("--p_corpus", type=float, default=0.0); ap.add_argument("--p_scale", type=float, default=0.3); ap.add_argument("--adv_at", type=float, default=0.7)
     train(ap.parse_args())

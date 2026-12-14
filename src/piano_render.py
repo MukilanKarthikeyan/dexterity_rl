@@ -138,7 +138,7 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
     os.makedirs(out, exist_ok=True)
     from flick_games import load_policy
     pol = load_policy(ckpt, torch.device("cpu")); ck = torch.load(ckpt, map_location="cpu", weights_only=False)
-    env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"), weighted=ck.get("weighted", False))
+    env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"), weighted=ck.get("weighted", False), obs_v=ck.get("obs_v", "grid"))
     r = mujoco.Renderer(env.m, H, W); P = PM.pieces(); res = {}; sheet = []
     HO = PM.corpus_tests() if not names else {}; P.update(HO)        # held-out real-music excerpts (never trained on)
     for nm in (names or EVAL + list(HO)):

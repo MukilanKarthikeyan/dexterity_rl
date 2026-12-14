@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p5-music",
+ "file": "checkpoints/pianist/piano-p5-music.pt",
+ "source": "runs/piano_v5/piano_last.pt",
+ "sha256": "60de970a97cdfc805cd70837bcf060805e49d1c8b624cba46d274138adfe1037",
+ "bytes": 6712501,
+ "registered": "2026-12-14T06:52:27-08:00",
+ "steps": 79985664,
+ "iter": 26036,
+ "obs_dim": 1306,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (1306)",
+ "params": 1673705,
+ "eval": null,
+ "notes": "reward p4, continued from piano-p4-corpus: 60% real-music excerpts, curriculum bar F1 0.4"
+}

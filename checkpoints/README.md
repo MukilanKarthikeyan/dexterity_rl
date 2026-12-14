@@ -27,3 +27,4 @@ Tags are never overwritten. Each `.pt` has a `.json` beside it with its source r
 | pianist | `piano-p3-twinkle` | privileged state (1306) | 16416768 | 1,673,705 | – | reward p3, Twinkle (right hand) only |
 | pianist | `piano-p3` | privileged state (1306) | 30068736 | 1,673,705 | – | reward p3, random five-finger exercises |
 | pianist | `piano-p4-corpus` | privileged state (1306) | 37699584 | 1,673,705 | – | reward p4, exercises + scales + real-music corpus (auto-fingered) |
+| pianist | `piano-p5-music` | privileged state (1306) | 79985664 | 1,673,705 | – | reward p4, continued from piano-p4-corpus: 60% real-music excerpts, curriculum bar F1 0.4 |
