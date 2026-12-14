@@ -1,121 +1,153 @@
 # Rendering demos in Blender
 
-Simulated episodes are exported from MuJoCo as **motion files** and played back on a **hand rig** inside your own Blender scene.
-The rig is built once and saved in your `.blend`; every later demo only rewrites the rig's keyframes. Materials, shading,
-lighting, props, the camera and render settings are never touched by an import, so the hand moves exactly as it did in
-simulation however the scene is dressed.
+Simulated episodes of the three tasks (**chopsticks**, **typing**, **piano**) are exported from MuJoCo as **motion files** and
+played back on **rigs** inside your own Blender scene. Everything Blender needs is computed at export time: poses, key
+light-up colours, and the images shown on the monitor and the piano's notes panel. Blender only consumes it.
+
+Rigs are built once and saved in your `.blend`. Every later demo only rewrites keyframes, so materials, shading, lighting,
+props, cameras and render settings are never changed by an import. The hands move exactly as they did in simulation
+however the scene is dressed.
 
 ```
-training machine (MuJoCo)                         your computer (Blender)
-src/export_blender.py --kit  ─────────────►  dexterity_blender_kit.zip  (once: add-on, rig.npz, README, sample)
-src/export_blender.py --ckpt ...  ────────►  <name>.motion.json        (per demo)  ─►  File > Import > Dexterity motion
+training machine (MuJoCo)                              your computer (Blender)
+src/export_blender.py --kit  ─────────────►  dexterity_blender_kit.zip      once: add-on, 3 rigs, README, 3 samples
+src/export_blender.py --task ... ─────────►  <name>.motion.json + <name>_seq/   per demo  ─►  File > Import > Dexterity motion
 ```
+
+## What you get in the scene
+
+**Office set** (built once): a 1.8 × 0.9 m walnut desk against the back wall (desk top at Z = 0), a monitor on the desk, and an
+upright piano across the room facing the desk. Lighting is warm 3000 K throughout: a pendant over the desk, a floor lamp and a
+lamp over the piano, plus a dim daylight fill from the side wall. There is an oak floor, three walls, and one camera per task
+(`dex_cam_chopsticks`, `dex_cam_typing`, `dex_cam_piano`).
+
+| Task | Where it sits | Moving parts | Extra channels from the export |
+|---|---|---|---|
+| chopsticks | on the desk, right of the keyboard | 22 hand links, 2 chopsticks, the target object (shape and size per episode), forearm | none |
+| typing | the keyboard on the desk, in front of the monitor; the typist faces the monitor | 2 × 22 hand links, 27 keycaps (they travel when pressed), 2 forearms | **monitor**: the prompt and every key exactly when it is pressed (correct green, wrong red), the key just pressed shown large; **keycaps glow amber** while held |
+| piano | across the room, on the upright piano | 2 × 22 hand links, 88 keys (they travel when pressed), 2 forearms | **keys light up**: blue = queued by the song now, green = pressed and queued, red = pressed but not in the song; **notes panel** above the keys: falling bars of what the song queues next, over a keyboard strip of what is pressed |
+
+Each task's parts are named `<task>:<part>` (e.g. `piano:key_39`, `typing:l_index_finger_distal`) and parented to an empty
+`anchor_<task>`. Move or rotate the anchor to move the whole task. Motion stays relative to it.
 
 ## Files
 
-| File | Made by | What it holds |
+| File | Made by | Holds |
 |---|---|---|
-| `blender/dexterity_addon.py` | this repo | Blender add-on: *Build hand rig*, *Build office set*, *Import motion* |
-| `rig.npz` | `export_blender.py --kit` | meshes of the 22 Wuji links (named by link, e.g. `r_index_finger_distal`) and the two chopsticks, plus the workspace centre |
-| `<name>.motion.json` | `export_blender.py --ckpt ...` | one episode: per-frame pose of every part, the target object's mesh, episode metadata |
+| `dexterity_addon.py` | `blender/` in this repo | the Blender add-on: *Build office set*, *Build rig*, *Import motion* |
+| `rig_chopsticks.npz`, `rig_typing.npz`, `rig_piano.npz` | `export_blender.py --kit` (or `--task T --rig`) | every visible part's mesh in its own frame, its material class, the pose of fixed parts (keyboard base, piano frame), and the task's office placement |
+| `<name>.motion.json` | `export_blender.py --task ...` | one episode: per-frame pose of every moving part, key colour changes, forearm tracks, metadata |
+| `<name>_seq/00001.png ...` | same | one image per frame for the task's display: the monitor (typing) or the notes panel (piano) |
 
-Everything is in metres with Z up; the desk top (simulation table) is at Z = 0.
+Keep a motion file and its `_seq` folder side by side, with the `rig_<task>.npz` files in the same folder if the rig is not
+built yet.
 
 ## 1. Export (training machine)
 
-From the repository root, with the project venv:
+From the repository root:
 
 ```bash
-# once: the kit for a new computer (rig + add-on + README + a sample motion), zipped
-MUJOCO_GL=egl .venv/bin/python src/export_blender.py --kit
-#   -> runs/blender/dexterity_blender_kit.zip
+# once: the kit for a new computer (add-on, three rigs, this README, one sample per task), zipped
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --kit                      # -> runs/blender/dexterity_blender_kit.zip
 
-# per demo: any checkpoint, object (cylinder | cube | sphere | pill), seed, optional medium objects
-MUJOCO_GL=egl .venv/bin/python src/export_blender.py --ckpt checkpoints/chopsticks/teacher-v6-last.pt --obj pill --seed 7 --name v6_pill
-MUJOCO_GL=egl .venv/bin/python src/export_blender.py --ckpt runs/abl_C_textbook_fixed/teacher_last.pt --obj cube --seed 7 --obj_set medium --name C_medium_cube
-#   -> runs/blender/<name>.motion.json  (0.1-0.5 MB)
+# chopsticks: any checkpoint, object (cylinder | cube | sphere | pill), seed; --obj_set medium for 3-5 cm objects
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task chopsticks --ckpt checkpoints/chopsticks/teacher-v6-last.pt --obj pill --seed 7 --name v6_pill
+
+# typing: any text (lower-case letters and spaces)
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task typing --ckpt checkpoints/typing/typing-t3-corpus.pt --prompt "the quick brown fox" --name typing_fox
+
+# piano: a named piece (c-major-scale-right, d-major-scale-both, twinkle-right, chord-progression, ... or a held-out corpus excerpt)
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task piano --ckpt checkpoints/pianist/piano-p4-corpus.pt --piece twinkle-right --name piano_twinkle
 ```
 
-The exporter runs the policy deterministically (action mean) on the same episode start the evaluator uses for that object
-and seed, records every control step (25 fps), and holds the last pose for one second. It prints the outcome and lift height.
-The checkpoint's own environment options (grip, fixed or free fingers, object set) are applied automatically.
+Output goes to `runs/blender/`. The policy runs deterministically (action mean) and is recorded at its own control rate:
+25 fps for chopsticks and piano, 50 fps for typing. The last pose is held for one second. The exporter prints the outcome:
+success and lift (chopsticks), characters correct and wrong presses (typing), F1, precision and recall (piano).
 
 ## 2. Copy to your computer
 
-Windows 11 has OpenSSH built in. From PowerShell on your computer:
+Windows 11 has OpenSSH built in. From PowerShell:
 
 ```powershell
 scp mukilan@thor-dev:~/dexterity_rl/runs/blender/dexterity_blender_kit.zip .
-scp mukilan@thor-dev:~/dexterity_rl/runs/blender/v6_pill.motion.json .
+scp mukilan@thor-dev:~/dexterity_rl/runs/blender/piano_twinkle.motion.json .
+scp -r mukilan@thor-dev:~/dexterity_rl/runs/blender/piano_twinkle_seq .
 ```
 
-Adjust the path if you exported from a worktree (for example `~/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/`).
+Adjust the path if you exported from a worktree (e.g. `~/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/`).
 
 ## 3. One-time setup in Blender (4.2 or newer)
 
 1. Unzip the kit somewhere permanent, e.g. `C:\Users\you\dexterity_blender`.
 2. **Edit > Preferences > Add-ons**, drop-down at the top right, **Install from Disk...**, choose `dexterity_addon.py`, and enable **Dexterity RL motion**.
+   If an older version is installed, remove it first.
 3. In a new file, open the 3D viewport sidebar (**N**) and select the **Dexterity** tab.
-4. **Build hand rig**: pick `rig.npz`. This creates the collection *Dexterity Rig*:
-   - 22 hand links (anodised blue, dark palm and mount) and two bamboo chopsticks;
-   - `target_object`, a placeholder whose shape is replaced by each demo's object;
-   - `wrist`, an empty that follows the wrist, with a robot forearm parented to it.
-5. **Build office set** (optional): walnut desk, walls, window light, monitor, keyboard, mug, a camera matching the
-   simulator's hero view, and Cycles settings (GPU via OptiX on RTX cards, 128 samples, denoised, 1920×1080). It only runs
-   once; pressing it again leaves an existing set untouched.
+4. **Build office set**: the room, desk, monitor, piano, lights and cameras. It also sets up Cycles: GPU via OptiX on RTX
+   cards, 128 samples, denoised, 1920×1080. It runs once; pressing it again leaves an existing set alone.
+5. **Build rig**: once per task, pick `rig_chopsticks.npz`, `rig_typing.npz` and `rig_piano.npz`. Parts that already exist are kept.
+   This step is optional: the first import of a task builds its rig automatically from the `rig_<task>.npz` beside the motion file.
 6. Save as your own `.blend`, then restyle freely.
 
 ## 4. Each demo
 
 1. **File > Import > Dexterity motion (.json)** (or the sidebar button) and pick a `*.motion.json`.
-   - *Start frame* (default 1) lets you place several demos one after another on the timeline.
-   - *Set frame range and fps* (on by default) sets the scene to 25 fps and the episode's length.
-2. **Render > Render Animation**. Output goes wherever your scene's output path points.
+   - *Start frame* (default 1) places the demo on the timeline, so several demos can play one after another.
+   - *Set frame range and fps* (on by default) sets the scene to the episode's length and rate.
+   - *Switch to the task's camera* (on by default) makes `dex_cam_<task>` the active camera, if it exists.
+2. **Render > Render Animation**.
 
-If the rig is missing when you import (a brand-new file), the add-on builds it automatically from a `rig.npz` sitting next to the motion file.
+What an import changes, and nothing else:
+
+- location and rotation keyframes of that task's parts;
+- colour keyframes of its keys or keycaps;
+- the chopstick target's mesh (its object-linked material is kept);
+- the material of the display surface: `monitor_display` (or `typing:screen` if there is no office monitor) and
+  `piano:notes_panel` get an emissive image-sequence material named `dex_display_*`.
 
 ## Rules that keep the motion identical
 
-- Rig part transforms are overwritten on every import: do not keyframe or move them yourself.
-- Attach extra geometry by **parenting** it to a part (or to `wrist`).
-- Do not rename rig parts; motion tracks are matched by name.
-- You may replace a part's mesh with a nicer model if you keep the object's origin and orientation: the motion drives the object, not its mesh.
-- `target_object` keeps its material through mesh swaps because its material slot is linked to the *object*. Keep it that way if you change the material.
+- Rig part transforms and key colours are overwritten on every import: do not keyframe them yourself.
+- Attach extra geometry by **parenting** it to a part or to the task's anchor.
+- Do not rename parts; tracks are matched by `<task>:<part>` name.
+- You may replace a part's mesh with a nicer model if you keep the object's origin and orientation.
+- Key glow comes from the object colour (Object Info node: colour drives emission colour, alpha × 6 drives emission
+  strength) in the `dex_keycap`, `dex_key_white` and `dex_key_black` materials. Keep that link if you restyle the keys,
+  or the light-up disappears.
 
-## Motion file format (`dexterity-motion/1`)
+## Motion file format (`dexterity-motion/2`)
 
 ```json
 {
-  "format": "dexterity-motion/1",
-  "fps": 25,
-  "frames": 77,
-  "units": "metres, Z up, desk top at Z=0",
-  "tracks": {
-    "r_index_finger_distal": [[x, y, z, qw, qx, qy, qz], ...],
-    "cs_upper": [...],
-    "cs_lower": [...],
-    "target_object": [...],
-    "wrist": [...]
-  },
-  "target_object": {"type": "cube", "size_m": [hx, hy, hz], "verts": [...], "faces": [...]},
-  "episode": {"ckpt": "...", "env": {...}, "object": "cube", "seed": 7, "success": true, "lift_cm": 23.1}
+  "format": "dexterity-motion/2", "task": "piano", "fps": 25, "frames": 454,
+  "tracks":    {"key_39": [[x, y, z, qw, qx, qy, qz], ...], "l_index_finger_distal": [...], "forearm_l": [...]},
+  "colors":    {"key_39": [[frame, r, g, b, a], ...]},
+  "sequences": [{"target": "piano:notes_panel", "fallback": "piano:notes_panel", "dir": "piano_twinkle_seq", "frames": 454, "size": [1600, 420]}],
+  "target_object": {"type": "cube", "verts": [...], "faces": [...]},
+  "episode":   {"ckpt": "...", "piece": "twinkle-right", "f1": 0.488}
 }
 ```
 
-Each track holds world poses of the part's mesh frame, one per frame. Quaternions are (w, x, y, z), sign-continuous
-between frames so interpolation never spins. `rig.npz` stores `<part>|v` (vertices in that same mesh frame),
-`<part>|f` (triangles) and `<part>|cls` (`hand`, `housing` or `stick`).
+- Poses are in the task's own coordinates (the anchor maps them into the office). Quaternions are (w, x, y, z) and
+  sign-continuous between frames.
+- `colors` lists only changes. Alpha 0 means off.
+- `target_object` appears only for chopsticks.
+- A rig `.npz` stores `<part>|v`, `<part>|f`, `<part>|cls` (`hand`, `housing`, `stick`, `keycap`, `key_white`, `key_black`,
+  `base`), `<part>|pose` for fixed parts, and `meta` (task, placement, forearm names).
 
 ## Troubleshooting
 
-- **"not a dexterity-motion/1 file"**: the JSON came from something else, or from an older exporter.
-- **"rig parts missing ... and no rig.npz next to the motion file"**: run *Build hand rig* first, or put `rig.npz` beside the motion file.
-- **Parts sit in the wrong place**: a part was moved, rotated or re-parented by hand. Clear its transform and re-import.
-- **Renders on the CPU**: Edit > Preferences > System > Cycles Render Devices > OptiX, tick the GPU.
+- **"not a dexterity-motion/2 file"**: the file came from the older single-task exporter. Re-export it.
+- **"rig parts missing ... and no rig_<task>.npz"**: build the rig, or put `rig_<task>.npz` beside the motion file.
+- **Monitor or panel stays dark**: the `_seq` folder must sit next to the motion file with its original name. Check the
+  image path in the `dex_display_*` material.
+- **Parts in the wrong place**: a part was moved, rotated or re-parented by hand. Clear its transform and re-import, or
+  check the task's anchor.
+- **Renders on the CPU**: Edit > Preferences > System > Cycles Render Devices > OptiX, then tick the GPU.
 
 ## Quick MuJoCo previews without Blender
 
-For quick test videos on the training machine, `src/render_style.py` gives the MuJoCo renderer the same look: a uniform
-blue hand, collision meshes hidden (they caused the purple tint and flicker), a sky and floor, shadows, anti-aliasing, and no
-near-plane clipping. `src/render_stages.py` uses it, through `ChopstickEnv(..., pretty=True)` plus
-`render_style.style_model(m)` and `render_style.scene_option()`. Physics and the student policies' camera images are unchanged.
+For quick test videos on the training machine, `src/render_style.py` gives the MuJoCo renderer the same look for
+chopsticks: a uniform blue hand, collision meshes hidden (they caused the purple tint and flicker), a sky and floor,
+shadows, anti-aliasing, and no near-plane clipping. `src/render_stages.py` uses it, through
+`ChopstickEnv(..., pretty=True)` plus `render_style.style_model(m)` and `render_style.scene_option()`. Physics and the
+student policies' camera images are unchanged.
