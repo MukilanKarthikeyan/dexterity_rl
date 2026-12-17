@@ -64,6 +64,9 @@ _D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 PASSAGES = [l.split() for l in open(os.path.join(_D, "typing_corpus_train.txt")).read().splitlines() if l.strip()]
 TEST_TEXT = " ".join(open(os.path.join(_D, "typing_corpus_test.txt")).read().split())
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
+# standard QWERTY touch typing: the finger each key belongs to, (side, fingertip index in TS.FINGER_TIPS: 0 thumb .. 4 pinky)
+TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: ("l", 2) for c in "edc"}, **{c: ("l", 1) for c in "rfvtgb"},
+         **{c: ("r", 1) for c in "yhnujm"}, **{c: ("r", 2) for c in "ik"}, **{c: ("r", 3) for c in "ol"}, **{c: ("r", 4) for c in "p"}}
 
 REWARD_VERSIONS = {
     "t1": dict(
@@ -83,6 +86,13 @@ REWARD_VERSIONS = {
         terms=[("Correct press", "+5 if clean, +2 after a wrong press; + 2·max(0, 1 − t/0.8 s)", "t: time since the previous correct character"),
                ("Wrong press", "−6 per press of any other key", "mashing (one wrong key per correct one) now loses reward"),
                ("Holding a wrong key", "−0.1 per key per step", "doubled")]),
+    "t4": dict(
+        summary="Touch typing. t1-t3 learned hunt-and-peck (a few fingers do everything, idle fingers at odd tendon angles). t4 is t2 "
+                "plus the standard QWERTY finger for every key (home row ASDF / JKL), and a posture term that keeps idle fingers relaxed.",
+        terms=[("Reach", "+0.3·(1 − tanh(d / 2 cm))", "d: the key's own finger (either thumb for space) to the target key top"),
+               ("Correct press", "t2's bonus, ×0.3 if the key was pressed by a finger other than its touch-typing finger", "finger = tip nearest the key at the press"),
+               ("Posture", "−0.3·mean(a²) over idle fingers − 0.05·mean(a²) over the key's finger", "a = finger action, 0 at the relaxed ready pose"),
+               ("Joint speed", "−0.0005·mean(finger joint velocity²)", "smooth, tendon-friendly motion")]),
 }
 
 
@@ -121,6 +131,8 @@ class TypingEnv:
         self.hq = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.hv = np.array([m.jnt_dofadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.kidx = {c: i for i, c in enumerate(TS.KEY_ORDER)}
+        self.tips10 = np.concatenate([self.tip["l"], self.tip["r"]])           # 0-4 left thumb..pinky, 5-9 right
+        self.fing_dof = np.array([m.jnt_dofadr[m.actuator_trnid[a_, 0]] for s_ in "lr" for a_ in self.fing_a[s_]])
         self.base_g = m.geom("kb_base").id
         self.hand_bodies = np.array([m.body(i).name.startswith(("l_", "r_")) for i in range(m.nbody)])
         self.reset(); self.obs_dim = len(self.obs())
@@ -150,7 +162,7 @@ class TypingEnv:
         self.prompt = prompt if prompt is not None else self.make_prompt()
         self.pos = 0; self.t = 0; self.t_last = 0; self.down = np.zeros(len(TS.KEY_ORDER), bool)
         self.prev_a = np.zeros(self.act_dim); self.typed = []; self.n_press = 0; self.n_wrong = 0; self.clean = True
-        self.ep = dict(ret=0.0); self.done = False
+        self.ep = dict(ret=0.0, posture=0.0); self.done = False; self.n_finger_ok = 0
         return self.obs()
 
     # ---------- dynamics ----------
@@ -160,7 +172,7 @@ class TypingEnv:
         a = np.clip(a, -1, 1); d = self.d
         tgt = self.c0.copy(); tgt[self.act_ids] = self.c0[self.act_ids] + self.sc[self.act_ids] * a
         d.ctrl[:] = np.clip(tgt, self.lo, self.hi)
-        presses = []
+        presses = []; self.press_who = []
         for k in range(N_SUB):
             mujoco.mj_step(self.m, d)
             if self.on_sub: self.on_sub(k)          # renderer hook (slow-motion video)
@@ -168,6 +180,7 @@ class TypingEnv:
             new = (~self.down) & (q > TS.PRESS_AT)
             for i in np.flatnonzero(new):
                 presses.append(TS.KEY_ORDER[i])
+                self.press_who.append(int(np.argmin(np.linalg.norm(self.d.site_xpos[self.tips10] - self.d.site_xpos[self.key_site[i]], axis=1))))
                 if self.on_press: self.on_press(TS.KEY_ORDER[i])      # renderer hook: which finger is on the key right now
             self.down = (self.down | new) & ~(q < TS.RELEASE_AT)
         self.t += 1
@@ -181,34 +194,51 @@ class TypingEnv:
             info = dict(ret=self.ep["ret"], complete=float(self.pos >= len(self.prompt)), chars=len(self.prompt), correct=n_ok,
                         frac=n_ok / len(self.prompt), presses=self.n_press, wrong=self.n_wrong,
                         accuracy=(n_ok / self.n_press) if self.n_press else 0.0, cpm=60 * n_ok / max(T, 1e-6), wpm=12 * n_ok / max(T, 1e-6),
-                        tokens=self.n_tokens, unstable=float(unstable), typed="".join(self.typed))
+                        tokens=self.n_tokens, unstable=float(unstable), typed="".join(self.typed),
+                        finger_ok=self.n_finger_ok / max(n_ok, 1), posture=self.ep["posture"] / max(self.t, 1))
         return self.obs(safe=unstable), r, done, info
 
     def reward(self, a, presses):
         d = self.d; r = 0.0; done = False
         c = self.prompt[self.pos]
-        t2 = self.reward_v == "t2"
-        for k in presses:
+        t4 = self.reward_v == "t4"; t2 = self.reward_v == "t2" or t4
+        for k, who in zip(presses, self.press_who):
             self.n_press += 1; self.typed.append(k)
             if self.pos < len(self.prompt) and k == self.prompt[self.pos]:
                 dt = (self.t - self.t_last) * DT_CTRL
-                if t2: r += (5.0 if self.clean else 2.0) + 2.0 * max(0.0, 1.0 - dt / 0.8)
+                if t2: b = (5.0 if self.clean else 2.0) + 2.0 * max(0.0, 1.0 - dt / 0.8)
+                if t2 and self.finger_ok(k, who): self.n_finger_ok += 1
+                elif t4: b *= 0.3                                     # right key, wrong finger
+                if t2: r += b
                 else: r += 5.0 + 3.0 * max(0.0, 1.0 - dt / 1.0)
                 self.pos += 1; self.t_last = self.t; self.clean = True
             else:
                 r -= 6.0 if t2 else 2.0; self.n_wrong += 1; self.clean = False
         if self.pos >= len(self.prompt): return r + 10.0, True
         c = self.prompt[self.pos]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
-        tips = d.site_xpos[self.tip["l"][:1].tolist() + self.tip["r"][:1].tolist()] if c == " " else \
-            d.site_xpos[self.tip["l" if c in TS.LEFT_KEYS else "r"]]
+        if c == " ": tips = d.site_xpos[self.tip["l"][:1].tolist() + self.tip["r"][:1].tolist()]
+        elif t4: s_, f_ = TOUCH[c]; tips = d.site_xpos[self.tip[s_][f_:f_ + 1]]        # only the key's own finger counts
+        else: tips = d.site_xpos[self.tip["l" if c in TS.LEFT_KEYS else "r"]]
         dist = np.min(np.linalg.norm(tips - kp, axis=1))
         r += 0.3 * (1 - np.tanh(dist / 0.02))
         held = self.down.copy(); held[self.kidx[c]] = False
         r -= (0.1 if t2 else 0.05) * held.sum()
         r -= 0.02
         r -= 0.01 * float(np.sum((a - self.prev_a) ** 2))
+        if t4:                                                          # relaxed idle fingers, smooth finger joints
+            fa = np.stack([a[4 * j:4 * j + 4] if j < 5 else a[26 + 4 * (j - 5):30 + 4 * (j - 5)] for j in range(10)])
+            dev = np.mean(fa ** 2, axis=1); busy = np.zeros(10, bool)
+            if c == " ": busy[[0, 5]] = True
+            else: s_, f_ = TOUCH[c]; busy[(0 if s_ == "l" else 5) + f_] = True
+            r -= 0.3 * float(np.mean(dev[~busy])) + 0.05 * float(np.mean(dev[busy])) + 0.0005 * float(np.mean(d.qvel[self.fing_dof] ** 2))
+            self.ep["posture"] += float(np.mean(dev))
         if (self.t - self.t_last) * DT_CTRL > CHAR_TIMEOUT: done = True
         return r, done
+
+    def finger_ok(self, k, who):
+        """who: 0-4 left thumb..pinky, 5-9 right; space accepts either thumb"""
+        if k == " ": return who in (0, 5)
+        s_, f_ = TOUCH[k]; return who == (0 if s_ == "l" else 5) + f_
 
     # ---------- observations ----------
     def obs(self, safe=False):

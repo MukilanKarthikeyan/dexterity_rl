@@ -85,7 +85,7 @@ def train(a):
         row = dict(iter=it, steps=total, time_min=(time.time() - t0) / 60, fps=total / (time.time() - t0), episodes=len(rec),
                    ret=np.mean([e["ret"] for e in rec]) if rec else 0, policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item())
         cur = [e for e in rec if e["tokens"] == ntok]
-        for k in ("complete", "frac", "accuracy", "wpm", "cpm", "wrong", "chars"):
+        for k in ("complete", "frac", "accuracy", "wpm", "cpm", "wrong", "chars", "finger_ok", "posture"):
             row[k] = np.mean([e[k] for e in cur]) if cur else np.nan
         row["tokens"] = ntok; row["n_cur"] = len(cur)
         if len(cur) >= 300 and ntok < a.max_tokens and row["complete"] > a.adv_at and row["accuracy"] > a.acc_at:

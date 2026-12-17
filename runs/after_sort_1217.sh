@@ -1,7 +1,7 @@
 #!/bin/bash
 # 2026-12-17, the user's list, run right after the chopstick session's sort_v4 ends (it has all cores until ~05:41 PST):
 #  1. Blender exports of the 27 git-picked clips + re-renders with the single-hand style + github_archive/ (src/export_picks.py)
-#  2. Retrain wave-1 experts with correct fingers + posture/smoothness (reward p4s), resumed from their p4 weights, 4 h each
+#  2. Typing with the touch-typing finger per key + posture/smoothness (reward t4), 4 h: fine-tune t3 and from scratch
 # usage: setsid nohup bash runs/after_sort_1217.sh > runs/logs/after_sort_1217.log 2>&1 &
 cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 echo "waiting for sort_v4 $(date)"
@@ -37,19 +37,21 @@ $C 24G $P src/export_picks.py --jobs 6 --only export
 $P src/export_picks.py --only pack
 du -sh github_archive/*; echo "archive done $(date)"
 
-# ---- 2. correct fingers + posture: resume the 6 started wave-1 experts with reward p4s for 4 h (6 runs x 3 workers x 16 envs)
+# ---- 2. touch typing (reward t4): the standard finger for every key + relaxed idle fingers + smooth finger joints, 4 h, 2 arms
+#   A: fine-tune the hunt-and-peck typist t3 (perfect at 228 wpm, but only 31-53% of keys with the right finger, posture 0.44)
+#   B: from scratch with the token curriculum, in case t3's habits don't unlearn (piano: warm start lost to scratch)
 mins=240
-CLIPS=$($P -c "import json;c=json.load(open('data/expert_clips.json'));print(' '.join([k for k,v in c.items() if v['wave']==1][:6]))")
-T=""; R=""
-for clip in $CLIPS; do
-  out=runs/expert_${clip}_p4s
-  $C 12G $P src/piano_ppo.py --out $out --piece $clip --reward_v p4s --obs_v events --workers 3 --per_worker 16 --horizon 64 \
-     --init runs/expert_$clip/piano_last.pt --max_minutes $mins > runs/logs/expert_${clip}_p4s.log 2>&1 & T="$T $!"
-  $C 6G $P src/piano_render.py --loop $out --every 60 --piece $clip --no_video > runs/logs/expert_${clip}_p4s_renders.log 2>&1 & R="$R $!"
+$C 24G $P src/typing_ppo.py --out runs/typing_v4_ft --workers 6 --per_worker 8 --horizon 64 --max_minutes $mins --reward_v t4 \
+   --init checkpoints/typing/typing-t3-corpus.pt --tokens 4 --max_tokens 40 --p_passage 0.5 --p_letters 0.2 --acc_at 0.85 > runs/logs/typing_v4_ft.log 2>&1 & T="$!"
+$C 24G $P src/typing_ppo.py --out runs/typing_v4_scratch --workers 6 --per_worker 8 --horizon 64 --max_minutes $mins --reward_v t4 \
+   --tokens 1 --max_tokens 40 --p_passage 0.5 --p_letters 0.2 --acc_at 0.85 > runs/logs/typing_v4_scratch.log 2>&1 & T="$T $!"
+R=""
+for r in typing_v4_ft typing_v4_scratch; do
+  $C 8G $P src/typing_render.py --loop runs/$r --every 60 --slow 4 > runs/logs/${r}_renders.log 2>&1 & R="$R $!"
 done
 wait $T; kill $R 2>/dev/null; sleep 5
-for clip in $CLIPS; do
-  $C 6G $P src/piano_render.py --ckpt runs/expert_${clip}_p4s/piano_last.pt --out runs/expert_${clip}_p4s/renders/final --piece $clip >> runs/logs/expert_${clip}_p4s_renders.log 2>&1 &
+for r in typing_v4_ft typing_v4_scratch; do
+  $C 8G $P src/typing_render.py --ckpt runs/$r/typing_last.pt --out runs/$r/renders/final --slow 4 >> runs/logs/${r}_renders.log 2>&1 &
 done
 wait
 echo "after_sort done $(date)"

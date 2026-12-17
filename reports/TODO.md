@@ -14,7 +14,9 @@
 - **Retrain with correct fingers + a smoothness bonus**, so the tendon-driven fingers don't settle at odd joint angles:
   reward the assigned finger (as in p4 / typing v4) and add a posture/smoothness term
   (joint-angle deviation from a relaxed pose, joint-velocity and action-rate penalties).
-  Which task to retrain first is still to confirm with the user.
+  For typing (user, 2026-12-17): reward t4 in src/typing_env.py. Queued in runs/after_sort_1217.sh, 4 h: fine-tune t3 + from scratch.
+  Baseline t3: 228 wpm, 100% accurate, but the touch-typing finger on only 31-53% of keys, posture 0.44 (0 relaxed, 1 at limits).
+  Still to add for typing v4: Shift + capitals, digits row (needs new keys in typing_scene.py).
 
 ## Next
 - Picker: user marks git / no git in the clip-picker artifact; re-render the picked clips with the single-hand visual fix
