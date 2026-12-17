@@ -261,8 +261,9 @@ def render(ckpt, out, slow=4.0, test=True, fps=50):
     os.makedirs(out, exist_ok=True); dev = torch.device("cpu")
     from flick_games import load_policy
     pol = load_policy(ckpt, dev); ck = torch.load(ckpt, map_location="cpu", weights_only=False)
+    env = TE.TypingEnv(seed=123, render=True, reward_v=ck.get("reward_v", "t1"))
     import render_style; render_style.style_hands(env.m)        # one hand drawn (no collision-mesh double), blue links
-    env = TE.TypingEnv(seed=123, render=True, reward_v=ck.get("reward_v", "t1")); r = mujoco.Renderer(env.m, H, W)
+    r = mujoco.Renderer(env.m, H, W)
     res = []; sheet = []
     for i, p in enumerate(PROMPTS):
         info, frames = run_prompt(env, pol, dev, p, r, os.path.join(out, f"p{i}_{p.replace(' ', '_')[:40]}.webm"))
