@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p3-twinkle",
+ "file": "checkpoints/pianist/piano-p3-twinkle.pt",
+ "source": "runs/piano_v3_twinkle/piano_last.pt",
+ "sha256": "040d9f9bec6c8eb2b81c27a0522911fee78fed94c3dfc32f487523bc05dd3635",
+ "bytes": 6712501,
+ "registered": "2026-12-10T11:04:41-08:00",
+ "steps": 16416768,
+ "iter": 8015,
+ "obs_dim": 1306,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (1306)",
+ "params": 1673705,
+ "eval": null,
+ "notes": "reward p3, Twinkle (right hand) only"
+}

@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_04900.pt",
+ "iter": 4900,
+ "steps": 10037248,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 8.192554973733959,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.02937485881683244,
+   "unstable": 0.0,
+   "played": 3.0
+  },
+  "d-major-scale-right": {
+   "ret": -28.48036152600842,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.028199660947330292,
+   "unstable": 0.0,
+   "played": 10.0
+  },
+  "twinkle-right": {
+   "ret": 321.5397170320464,
+   "precision": 0.9738562091503268,
+   "recall": 0.745,
+   "f1": 0.8441926345609065,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.029027376890473765,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "c-major-scale-both": {
+   "ret": -2.4181034133096375,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.03200331644258904,
+   "unstable": 0.0,
+   "played": 2.0
+  },
+  "d-major-scale-both": {
+   "ret": 2.642435783910946,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.0400839715938533,
+   "unstable": 0.0,
+   "played": 2.0
+  },
+  "chord-progression": {
+   "ret": 9.46872975229014,
+   "precision": 0.9090909090909091,
+   "recall": 0.025,
+   "f1": 0.04866180048661801,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.03366644768045759,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "twinkle-rousseau": {
+   "ret": -2.2308102371303016,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.01601177249173697,
+   "unstable": 0.0,
+   "played": 9.0
+  },
+  "nocturne-rousseau": {
+   "ret": 45.19740337932852,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.019212893784841725,
+   "unstable": 0.0,
+   "played": 3.0
+  }
+ },
+ "mean_f1": 0.11160680438094057
+}

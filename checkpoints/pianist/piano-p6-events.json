@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p6-events",
+ "file": "checkpoints/pianist/piano-p6-events.pt",
+ "source": "runs/piano_v6r/piano_last.pt",
+ "sha256": "a6150203b4af6d712a361d2b3b907b969f3c26cac02fa11e0ed75ba4ad0d1d65",
+ "bytes": 5579829,
+ "registered": "2026-12-15T21:29:56-08:00",
+ "steps": 56125440,
+ "iter": 18269,
+ "obs_dim": 1030,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "proprioception + wrist-frame keys + note list (1030)",
+ "params": 1391081,
+ "eval": null,
+ "notes": "reward p4, notes as a list in the wrist frame (2 s ahead), from scratch; 60% real music, curriculum bar 0.4; resumed once after a power loss at 165 min"
+}

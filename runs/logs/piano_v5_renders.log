@@ -1,0 +1,517 @@
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/chopsticks/src/piano_env.py:77: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.599  precision 0.501  recall 0.744  right finger 0.50, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.490  precision 0.558  recall 0.437  right finger 1.00, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.392  precision 0.450  recall 0.347  right finger 0.67, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.524  precision 0.508  recall 0.541  right finger 0.45, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.340  precision 0.492  recall 0.260  right finger 0.71, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.253  precision 0.539  recall 0.165  right finger 0.33, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.287  precision 0.438  recall 0.213  right finger 0.60, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.129  precision 0.272  recall 0.085  right finger 0.81, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.240  precision 0.340  recall 0.186  right finger 0.55, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.086  precision 0.319  recall 0.050  right finger 0.62, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.468  precision 0.664  recall 0.362  right finger 0.00, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.140  precision 0.292  recall 0.092  right finger 0.57, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 1200: mean F1 0.377 on RoboPianist's pieces, 0.234 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.603  precision 0.519  recall 0.720  right finger 0.60, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.617  precision 0.601  recall 0.635  right finger 0.38, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.411  precision 0.400  recall 0.422  right finger 0.50, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.533  precision 0.552  recall 0.516  right finger 0.75, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.428  precision 0.527  recall 0.360  right finger 0.79, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.321  precision 0.438  recall 0.254  right finger 0.75, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.371  precision 0.411  recall 0.337  right finger 0.50, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.160  precision 0.321  recall 0.106  right finger 0.57, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.235  precision 0.336  recall 0.181  right finger 0.74, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.073  precision 0.247  recall 0.043  right finger 0.67, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.533  precision 0.570  recall 0.501  right finger 0.00, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.168  precision 0.343  recall 0.111  right finger 0.40, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 3400: mean F1 0.431 on RoboPianist's pieces, 0.252 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.571  precision 0.545  recall 0.600  right finger 0.86, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.511  precision 0.553  recall 0.475  right finger 0.67, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.530  precision 0.527  recall 0.532  right finger 0.33, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.532  precision 0.514  recall 0.551  right finger 0.50, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.418  precision 0.487  recall 0.367  right finger 0.69, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.182  precision 0.299  recall 0.131  right finger 0.25, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.363  precision 0.401  recall 0.331  right finger 0.58, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.152  precision 0.283  recall 0.104  right finger 0.62, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.206  precision 0.296  recall 0.158  right finger 0.68, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.116  precision 0.294  recall 0.072  right finger 0.33, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.479  precision 0.582  recall 0.407  right finger 0.00, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.163  precision 0.257  recall 0.120  right finger 0.46, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 5600: mean F1 0.407 on RoboPianist's pieces, 0.241 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.614  precision 0.565  recall 0.672  right finger 0.75, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.452  precision 0.451  recall 0.453  right finger 0.57, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.546  precision 0.647  recall 0.472  right finger 0.33, 1 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.595  precision 0.576  recall 0.616  right finger 0.44, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.354  precision 0.453  recall 0.291  right finger 0.54, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.244  precision 0.330  recall 0.194  right finger 0.44, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.375  precision 0.431  recall 0.333  right finger 0.60, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.139  precision 0.282  recall 0.092  right finger 0.75, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.193  precision 0.307  recall 0.141  right finger 0.58, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.114  precision 0.395  recall 0.067  right finger 0.36, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.537  precision 0.746  recall 0.420  right finger 0.25, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.178  precision 0.332  recall 0.121  right finger 0.42, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 7700: mean F1 0.415 on RoboPianist's pieces, 0.256 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.541  precision 0.470  recall 0.637  right finger 0.33, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.546  precision 0.523  recall 0.571  right finger 0.50, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.348  precision 0.347  recall 0.350  right finger 0.33, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.535  precision 0.535  recall 0.536  right finger 0.57, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.460  precision 0.557  recall 0.392  right finger 0.54, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.177  precision 0.275  recall 0.130  right finger 0.33, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.295  precision 0.330  recall 0.267  right finger 0.45, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.162  precision 0.313  recall 0.110  right finger 0.59, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.289  precision 0.407  recall 0.224  right finger 0.65, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.126  precision 0.315  recall 0.079  right finger 0.33, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.518  precision 0.584  recall 0.465  right finger 1.00, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.192  precision 0.353  recall 0.132  right finger 0.78, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 9900: mean F1 0.383 on RoboPianist's pieces, 0.281 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.624  precision 0.540  recall 0.739  right finger 0.75, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.521  precision 0.502  recall 0.541  right finger 0.67, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.483  precision 0.522  recall 0.450  right finger 0.50, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.599  precision 0.584  recall 0.613  right finger 0.50, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.429  precision 0.471  recall 0.395  right finger 0.47, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.244  precision 0.372  recall 0.181  right finger 0.20, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.339  precision 0.363  recall 0.317  right finger 0.55, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.200  precision 0.354  recall 0.139  right finger 0.74, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.245  precision 0.365  recall 0.185  right finger 0.47, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.093  precision 0.213  recall 0.059  right finger 0.43, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.581  precision 0.814  recall 0.452  right finger 0.83, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.181  precision 0.328  recall 0.125  right finger 0.43, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 12000: mean F1 0.430 on RoboPianist's pieces, 0.275 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.730  precision 0.677  recall 0.792  right finger 0.56, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.575  precision 0.564  recall 0.587  right finger 0.83, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.411  precision 0.428  recall 0.395  right finger 0.33, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.572  precision 0.581  recall 0.563  right finger 0.71, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.387  precision 0.445  recall 0.343  right finger 0.73, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.290  precision 0.578  recall 0.194  right finger 0.00, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.418  precision 0.496  recall 0.362  right finger 0.33, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.161  precision 0.329  recall 0.107  right finger 0.71, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.248  precision 0.356  recall 0.191  right finger 0.78, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.086  precision 0.238  recall 0.053  right finger 0.57, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.479  precision 0.572  recall 0.412  right finger 0.25, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.222  precision 0.390  recall 0.155  right finger 0.62, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 14200: mean F1 0.443 on RoboPianist's pieces, 0.259 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.619  precision 0.529  recall 0.744  right finger 0.80, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.512  precision 0.470  recall 0.563  right finger 1.00, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.411  precision 0.493  recall 0.352  right finger 1.00, 1 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.578  precision 0.617  recall 0.544  right finger 0.69, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.364  precision 0.397  recall 0.336  right finger 0.50, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.174  precision 0.298  recall 0.122  right finger 0.00, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.367  precision 0.437  recall 0.316  right finger 0.60, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.214  precision 0.366  recall 0.151  right finger 0.71, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.275  precision 0.382  recall 0.214  right finger 0.70, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.104  precision 0.343  recall 0.061  right finger 0.75, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.526  precision 0.609  recall 0.463  right finger 0.80, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.246  precision 0.506  recall 0.162  right finger 0.73, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 16300: mean F1 0.405 on RoboPianist's pieces, 0.288 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.668  precision 0.557  recall 0.835  right finger 0.60, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.521  precision 0.487  recall 0.560  right finger 0.62, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.445  precision 0.445  recall 0.445  right finger 0.67, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.551  precision 0.562  recall 0.540  right finger 0.43, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.418  precision 0.458  recall 0.384  right finger 0.36, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.349  precision 0.435  recall 0.291  right finger 0.14, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.347  precision 0.382  recall 0.317  right finger 0.55, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.209  precision 0.383  recall 0.144  right finger 0.62, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.264  precision 0.355  recall 0.210  right finger 0.68, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.119  precision 0.276  recall 0.076  right finger 0.70, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.550  precision 0.610  recall 0.501  right finger 0.83, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.260  precision 0.460  recall 0.181  right finger 0.73, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 18500: mean F1 0.438 on RoboPianist's pieces, 0.298 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.662  precision 0.542  recall 0.851  right finger 0.67, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.681  precision 0.703  recall 0.661  right finger 0.75, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.541  precision 0.578  recall 0.507  right finger 0.80, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.529  precision 0.571  recall 0.493  right finger 0.31, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.431  precision 0.562  recall 0.349  right finger 0.53, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.211  precision 0.320  recall 0.158  right finger 0.00, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.342  precision 0.381  recall 0.310  right finger 0.44, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.116  precision 0.240  recall 0.076  right finger 0.88, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.280  precision 0.418  recall 0.210  right finger 0.70, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.076  precision 0.203  recall 0.047  right finger 0.57, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.502  precision 0.548  recall 0.463  right finger 0.80, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.171  precision 0.339  recall 0.114  right finger 0.62, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 20600: mean F1 0.439 on RoboPianist's pieces, 0.257 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.727  precision 0.630  recall 0.859  right finger 0.60, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.500  precision 0.538  recall 0.467  right finger 0.60, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.402  precision 0.526  recall 0.325  right finger 0.75, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.500  precision 0.584  recall 0.437  right finger 0.62, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.408  precision 0.565  recall 0.319  right finger 0.58, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.227  precision 0.435  recall 0.154  right finger 0.00, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.364  precision 0.407  recall 0.330  right finger 0.78, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.150  precision 0.303  recall 0.100  right finger 0.78, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.271  precision 0.423  recall 0.199  right finger 0.65, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.098  precision 0.242  recall 0.062  right finger 0.50, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.535  precision 0.699  recall 0.433  right finger 0.80, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.287  precision 0.551  recall 0.194  right finger 0.75, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 22800: mean F1 0.410 on RoboPianist's pieces, 0.298 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.617  precision 0.506  recall 0.792  right finger 0.57, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.553  precision 0.528  recall 0.581  right finger 0.73, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.494  precision 0.530  recall 0.463  right finger 0.60, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.473  precision 0.501  recall 0.448  right finger 0.80, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.355  precision 0.438  recall 0.299  right finger 0.56, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.230  precision 0.346  recall 0.172  right finger 0.33, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.368  precision 0.459  recall 0.307  right finger 0.79, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.155  precision 0.301  recall 0.105  right finger 0.56, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.240  precision 0.337  recall 0.187  right finger 0.60, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.106  precision 0.280  recall 0.065  right finger 0.89, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.329  precision 0.319  recall 0.339  right finger 0.33, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.206  precision 0.390  recall 0.140  right finger 0.73, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 25000: mean F1 0.406 on RoboPianist's pieces, 0.220 on held-out real music
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-right    F1 0.665  precision 0.558  recall 0.821  right finger 0.75, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-right    F1 0.597  precision 0.559  recall 0.640  right finger 0.70, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-right          F1 0.399  precision 0.436  recall 0.367  right finger 0.67, 3 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  c-major-scale-both     F1 0.462  precision 0.498  recall 0.431  right finger 0.50, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  d-major-scale-both     F1 0.340  precision 0.410  recall 0.291  right finger 0.60, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  chord-progression      F1 0.230  precision 0.369  recall 0.168  right finger 0.29, 5 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  twinkle-rousseau       F1 0.382  precision 0.479  recall 0.317  right finger 0.50, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  nocturne-rousseau      F1 0.193  precision 0.383  recall 0.129  right finger 0.48, 7 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.219  precision 0.325  recall 0.166  right finger 0.60, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.114  precision 0.336  recall 0.068  right finger 0.78, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.341  precision 0.339  recall 0.343  right finger 0.50, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.181  precision 0.369  recall 0.120  right finger 0.29, 4 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 26000: mean F1 0.408 on RoboPianist's pieces, 0.214 on held-out real music
+[capped] rc=0 peak=5513MiB oom_kill=0
+
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-chorales       F1 0.264  precision 0.404  recall 0.196  right finger 0.78, 9 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-piano          F1 0.125  precision 0.362  recall 0.076  right finger 0.78, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-folk           F1 0.337  precision 0.342  recall 0.331  right finger 0.50, 2 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  heldout-quartets       F1 0.210  precision 0.392  recall 0.144  right finger 0.67, 6 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 26036: mean F1 0.442 on RoboPianist's pieces, 0.234 on held-out real music
+[capped] rc=0 peak=2629MiB oom_kill=0

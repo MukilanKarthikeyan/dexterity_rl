@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_ppo_twinkle/piano_04100.pt",
+ "iter": 4100,
+ "steps": 12598272,
+ "level": 0,
+ "pieces": {
+  "twinkle-right": {
+   "ret": 967.8051062336847,
+   "precision": 0.9924812030075187,
+   "recall": 0.99,
+   "f1": 0.9912390488110137,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.016853918972363467,
+   "unstable": 0.0,
+   "right_finger": 1.0,
+   "fingers_used": 4.0,
+   "played": 8.0
+  }
+ },
+ "mean_f1": 0.9912390488110137,
+ "heldout_f1": null
+}

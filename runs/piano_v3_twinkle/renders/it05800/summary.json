@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_05800.pt",
+ "iter": 5800,
+ "steps": 11880448,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 3.5526072599706384,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.04067956252713655,
+   "unstable": 0.0,
+   "played": 10.0
+  },
+  "d-major-scale-right": {
+   "ret": -75.43174161946409,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.04187645807330275,
+   "unstable": 0.0,
+   "played": 13.0
+  },
+  "twinkle-right": {
+   "ret": 324.6232443167253,
+   "precision": 0.9801324503311258,
+   "recall": 0.74,
+   "f1": 0.8433048433048433,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.03276234366714073,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "c-major-scale-both": {
+   "ret": -0.8266766216059203,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.03252746400793014,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "d-major-scale-both": {
+   "ret": -2.7251584729875917,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.048352775902902795,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "chord-progression": {
+   "ret": 17.752534240804763,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.03724249299793235,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "twinkle-rousseau": {
+   "ret": -20.962979659078712,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.02057934216594933,
+   "unstable": 0.0,
+   "played": 9.0
+  },
+  "nocturne-rousseau": {
+   "ret": -33.814473590256796,
+   "precision": 0.04938271604938271,
+   "recall": 0.002352941176470588,
+   "f1": 0.004491858506457046,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.027115239723859538,
+   "unstable": 0.0,
+   "played": 24.0
+  }
+ },
+ "mean_f1": 0.10597458772641255
+}

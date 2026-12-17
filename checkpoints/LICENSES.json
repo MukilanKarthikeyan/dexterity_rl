@@ -1,0 +1,122 @@
+{
+ "about": "Training-data sources of each registered checkpoint (ids from data/LICENSES.json). Initialisation counts: a model fine-tuned from another inherits its sources. New checkpoints get theirs from ckpt_registry.py register --data.",
+ "checkpoints": {
+  "chopsticks/student-v4-cams": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/student-v5-cams": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v1-pinch-hack": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v2-flat-sticks": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v3-lowlift": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v4": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v5-171min": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v5-final": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v5": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v6-best": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "chopsticks/teacher-v6-last": [
+   "base-sim",
+   "generated",
+   "chopstick-videos"
+  ],
+  "flicking/flick-v0-4min": [
+   "base-sim",
+   "generated"
+  ],
+  "flicking/flick-v1-47min": [
+   "base-sim",
+   "generated"
+  ],
+  "flicking/flick-v2-59min": [
+   "base-sim",
+   "generated"
+  ],
+  "flicking/flick-v2": [
+   "base-sim",
+   "generated"
+  ],
+  "typing/typing-t1-mash": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
+  ],
+  "typing/typing-t2": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
+  ],
+  "typing/typing-t3-corpus": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
+  ],
+  "pianist/piano-p3-16h": [
+   "base-sim",
+   "generated"
+  ],
+  "pianist/piano-p3-twinkle": [
+   "base-sim",
+   "generated",
+   "piano-own-pieces"
+  ],
+  "pianist/piano-p3": [
+   "base-sim",
+   "generated"
+  ],
+  "pianist/piano-p4-corpus": [
+   "base-sim",
+   "generated",
+   "piano-own-pieces",
+   "music21-corpus"
+  ],
+  "pianist/piano-p5-music": [
+   "base-sim",
+   "generated",
+   "piano-own-pieces",
+   "music21-corpus"
+  ],
+  "pianist/piano-p6-events": [
+   "base-sim",
+   "generated",
+   "piano-own-pieces",
+   "music21-corpus"
+  ]
+ }
+}

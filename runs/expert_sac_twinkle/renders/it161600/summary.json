@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_sac_twinkle/piano_161600.pt",
+ "iter": 161600,
+ "steps": 1939200,
+ "level": 0,
+ "pieces": {
+  "twinkle-right": {
+   "ret": 902.1319358590463,
+   "precision": 0.9707317073170731,
+   "recall": 0.995,
+   "f1": 0.982716049382716,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.07268224754716782,
+   "unstable": 0.0,
+   "right_finger": 1.0,
+   "fingers_used": 4.0,
+   "played": 9.0
+  }
+ },
+ "mean_f1": 0.982716049382716,
+ "heldout_f1": null
+}

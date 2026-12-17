@@ -1,0 +1,174 @@
+median onset distance (mm) per (mapping, joint order): {'rotx+90/openpose': np.float64(8.5), 'rotx+90/mano_tips': np.float64(31.4), 'rotx-90/openpose': np.float64(1021.7), 'rotx-90/mano_tips': np.float64(1019.4), 'identity/openpose': np.float64(749.8), 'identity/mano_tips': np.float64(749.6)}
+using rotx+90 / openpose: median 8.5 mm
+finger order check: right pinky above thumb True, left pinky below thumb True
+[1/153] 000 J.S. Bach: Concerto in D Minor, BWV 1052: I. Allegro  notes 4705, confident 89%, median dist 8.6 mm
+[2/153] 001 J.S. Bach: Italian Concerto, BWV 971: I. Allegro  notes 2478, confident 89%, median dist 8.4 mm
+[3/153] 002 J.S. Bach: Preludes and Fugue in F Minor, BWV 881  notes 1594, confident 90%, median dist 8.5 mm
+[4/153] 003 J.S. Bach: English Suite no 6 in D minor, BWV 811, Gavotte  notes 1707, confident 81%, median dist 8.4 mm
+[5/153] 004 J.S. Bach: Concerto in D Minor, BWV 1052: III. Allegro  notes 5038, confident 86%, median dist 8.7 mm
+[6/153] 005 Ludwig van Beethoven: Concerto No. 5 in E-Flat Major, Op. 73: I. Allegro  notes 3452, confident 83%, median dist 8.4 mm
+[7/153] 006 Maurice Ravel: Miroirs: III. Une Barque sur l’Océan  notes 5453, confident 77%, median dist 9.2 mm
+[8/153] 007 Miles Davis : All Blues  notes 1364, confident 84%, median dist 8.6 mm
+[9/153] 008 Other: Slow Boat to China  notes 2692, confident 87%, median dist 8.5 mm
+[10/153] 009 Stephen Prutsman: Black Pearl  notes 2073, confident 90%, median dist 7.8 mm
+[11/153] 010 Other: Bewitched Bothered and Bewildered  notes 731, confident 91%, median dist 8.0 mm
+[12/153] 011 Other: What is this thing called love  notes 2280, confident 83%, median dist 8.7 mm
+[13/153] 012 J.S. Bach: Prelude in C Sharp Major, BWV 872  notes 820, confident 95%, median dist 6.4 mm
+[14/153] 013 Stephen Prutsman: Going up Yonder Improvisation  notes 2669, confident 83%, median dist 7.4 mm
+[15/153] 014 Stephen Prutsman: Chopin Freddie  notes 1901, confident 84%, median dist 8.4 mm
+[16/153] 015 Wolfgang Amadeus Mozart: Ah, vous dirai-je, maman Variations, K. 265  notes 4214, confident 93%, median dist 9.2 mm
+[17/153] 016 Johannes Brahms: Intermezzo in A Major, Op. 118, No. 2: Andante ten  notes 1668, confident 96%, median dist 7.2 mm
+[18/153] 017 Frédéric Chopin: Ballade No. 3 in A-Flat Major, Op. 47  notes 4551, confident 88%, median dist 8.2 mm
+[19/153] 018 Wolfgang Amadeus Mozart: Sonata in B-Flat Major, K. 333: III. Allegretto gr  notes 3193, confident 95%, median dist 7.9 mm
+[20/153] 019 Robert Schumann: Novellette No. 1 in F Major, Op. 21  notes 2236, confident 95%, median dist 8.1 mm
+[21/153] 020 Wolfgang Amadeus Mozart: Sonata in B-Flat Major, K. 333: I. Allegro  notes 2870, confident 95%, median dist 8.0 mm
+[22/153] 021 Ludwig van Beethoven: Sonata in C Major, Op. 2, No. 3: I. Allegro con br  notes 5914, confident 92%, median dist 9.0 mm
+[23/153] 022 Frédéric Chopin: Waltz in A-Flat Major, Op. 34, No. 1  notes 3484, confident 90%, median dist 8.0 mm
+[24/153] 023 Others: Scales  notes 561, confident 78%, median dist 9.7 mm
+[25/153] 024 Modest Mussorgsky: Pictures at an Exhibition, Mvt. 1: Promenade  notes 683, confident 87%, median dist 9.3 mm
+[26/153] 025 Camille Saint-Saëns: Concerto No. 5 in F Major, Op. 103, "Egyptian": I.  notes 5529, confident 78%, median dist 10.0 mm
+[27/153] 026 Camille Saint-Saëns: Concerto No. 5 in F Major, Op. 103, "Egyptian": II  notes 3693, confident 83%, median dist 8.6 mm
+[28/153] 027 Camille Saint-Saëns: Concerto No. 5 in F Major, Op. 103, "Egyptian": II  notes 5554, confident 75%, median dist 10.3 mm
+[29/153] 028 Modest Mussorgsky: Pictures at an Exhibition, Mvt. 10: The Great Gate  notes 2513, confident 76%, median dist 8.9 mm
+[30/153] 029 Johannes Brahms: Theme and Var 1-6 from Johannes Brahms Variations  notes 3749, confident 84%, median dist 8.7 mm
+[31/153] 030 J.S. Bach: Concerto in D Minor, BWV 974: II. Adagio  notes 1043, confident 88%, median dist 8.7 mm
+[32/153] 031 Sergei Rachmaninoff: Barcarolle in G minor, Op. 10, No. 3  notes 2726, confident 83%, median dist 8.2 mm
+[33/153] 032 Frédéric Chopin: Nocturne in D-flat major, Op. 27, No. 2  notes 1797, confident 92%, median dist 7.0 mm
+[34/153] 033 Frédéric Chopin: Fantaisie-Impromptu in C-Sharp Minor, Op. 66  notes 2999, confident 92%, median dist 7.2 mm
+[35/153] 034 Ludwig van Beethoven: Piano Trio No. 7 in B-Flat Major, Op. 11, "Gassenh  notes 3223, confident 91%, median dist 8.5 mm
+[36/153] 035 Frédéric Chopin: Sonata No. 3 in B Minor, Op. 58: IV. Finale: Prest  notes 4909, confident 86%, median dist 8.8 mm
+[37/153] 036 Claude Debussy: Trois Chanson de Bilitis  notes 2848, confident 87%, median dist 7.8 mm
+[38/153] 037 Alma Mahler: Die stille Stadt  notes 747, confident 91%, median dist 8.6 mm
+[39/153] 038 Alma Mahler: Bei dir ist es traut  notes 541, confident 86%, median dist 8.5 mm
+[40/153] 039 Alma Mahler: Laue Sommernacht  notes 484, confident 92%, median dist 7.8 mm
+[41/153] 040 Alma Mahler: In meines Vaters Garten  notes 2055, confident 89%, median dist 8.2 mm
+[42/153] 041 Jennifer Higdon: Summer Hue  notes 1185, confident 90%, median dist 8.6 mm
+[43/153] 042 Gustav Mahler:  Ich atmet einen Lindenduft  notes 1437, confident 92%, median dist 8.4 mm
+[44/153] 043 Scott Ordway: Expanse of my Soul  notes 1677, confident 88%, median dist 9.0 mm
+[45/153] 044 Michael Tilson Thomas: Not Everyone Thinks That I'm Beautiful  notes 424, confident 96%, median dist 7.8 mm
+[46/153] 045 Michael Tilson Thomas: Grace  notes 1206, confident 90%, median dist 9.3 mm
+[47/153] 046 Others: Scales  notes 2873, confident 89%, median dist 9.3 mm
+[48/153] 047 George Frideric Handel: Suite No. 5 in E Major: I. Prelude  notes 499, confident 86%, median dist 7.4 mm
+[49/153] 048 George Frideric Handel: Suite No. 5 in E Major: II. Allemande  notes 1623, confident 91%, median dist 7.3 mm
+[50/153] 049 George Frideric Handel: Suite No. 5 in E Major: III. Courante  notes 1074, confident 90%, median dist 7.4 mm
+[51/153] 050 George Frideric Handel: Air "The Harmonious Blacksmith"  notes 2516, confident 81%, median dist 8.4 mm
+[52/153] 051 Frédéric Chopin: Prelude in C Major, Op. 28, No. 1, "Agitato"  notes 325, confident 92%, median dist 10.3 mm
+[53/153] 052 Frédéric Chopin: Prelude in A Minor, Op. 28, No. 2, "Lento"  notes 337, confident 87%, median dist 8.8 mm
+[54/153] 053 Frédéric Chopin: Prelude in G Major, Op. 28, No. 3, "Vivace"  notes 669, confident 83%, median dist 8.8 mm
+[55/153] 054 Frédéric Chopin: Prelude in E Minor, Op. 28, No. 4, "Largo"  notes 593, confident 85%, median dist 8.9 mm
+[56/153] 055 Frédéric Chopin: Prelude in D Major, Op. 28, No. 5, "Allegro molto"  notes 472, confident 79%, median dist 10.4 mm
+[57/153] 056 Frédéric Chopin: Prelude in B Minor, Op. 28, No. 6, "Lento assai"  notes 404, confident 84%, median dist 7.5 mm
+[58/153] 057 Frédéric Chopin: Prelude in A Major, Op. 28, No. 7, "Andantino"  notes 166, confident 92%, median dist 8.2 mm
+[59/153] 058 Frédéric Chopin: Prelude in F-Sharp Minor, Op. 28, No. 8, "Molto ag  notes 1522, confident 82%, median dist 8.8 mm
+[60/153] 059 Frédéric Chopin: Prelude in E Major, Op. 28, No. 9, "Largo"  notes 425, confident 73%, median dist 10.4 mm
+[61/153] 060 Frédéric Chopin: Prelude in C-Sharp Minor, Op. 28, No. 10, "Allegro  notes 303, confident 79%, median dist 8.8 mm
+[62/153] 061 Frédéric Chopin: Prelude in B Major, Op. 28, No. 11, "Vivace"  notes 318, confident 89%, median dist 6.8 mm
+[63/153] 062 Frédéric Chopin: Prelude in G-Sharp Minor, Op. 28, No. 12, "Presto"  notes 1163, confident 63%, median dist 10.2 mm
+[64/153] 063 Leslie Adams: Andantino Cantabile  notes 1133, confident 84%, median dist 8.7 mm
+[65/153] 064 Florence Price: Clouds  notes 1926, confident 85%, median dist 7.8 mm
+[66/153] 065 Margaret Bonds: Troubled Waters  notes 793, confident 86%, median dist 9.4 mm
+[67/153] 066 H. Leslie Adams: Twenty-six Etudes (2007) Part II: No. 10 Andantino  notes 2008, confident 87%, median dist 7.9 mm
+[68/153] 067 Claude Debussy: Images, Book I: III. Mouvement  notes 3161, confident 71%, median dist 9.4 mm
+[69/153] 068 Frédéric Chopin: Mazurka in A Minor, Op. 59, No. 1  notes 1590, confident 89%, median dist 7.8 mm
+[70/153] 069 J.S. Bach: Prelude in D Minor, BWV 875  notes 1063, confident 87%, median dist 8.0 mm
+[71/153] 070 Frédéric Chopin: Andante Spianato   notes 1822, confident 95%, median dist 8.3 mm
+[72/153] 071 Frédéric Chopin: Grande Polonaise Brilliante  notes 7820, confident 89%, median dist 8.0 mm
+[73/153] 072 Frédéric Chopin: Concerto No. 1 in E Minor, Op. 11: I. Allegro maes  notes 5570, confident 90%, median dist 8.4 mm
+[74/153] 073 Frédéric Chopin: Concerto No. 1 in E Minor, Op. 11: II. Romance - L  notes 2845, confident 93%, median dist 7.0 mm
+[75/153] 074 Frédéric Chopin: Concerto No. 1 in E Minor, Op. 11: III. Rondo - Vi  notes 6449, confident 92%, median dist 7.6 mm
+[76/153] 075 Frédéric Chopin: Ballade No. 4 in F Minor, Op. 52  notes 5007, confident 93%, median dist 7.7 mm
+[77/153] 076 J.S. Bach: Fugue in D Minor, BWV 875  notes 804, confident 78%, median dist 8.1 mm
+[78/153] 077 Frédéric Chopin: Étude in F Major, Op. 10, No. 8  notes 2346, confident 85%, median dist 8.4 mm
+[79/153] 078 Frédéric Chopin: Étude in G-Sharp Minor, Op. 25, No. 6  notes 2399, confident 75%, median dist 6.8 mm
+[80/153] 079 Frédéric Chopin: Étude in A-Flat Major, Op. 25, No. 1  notes 2102, confident 96%, median dist 6.9 mm
+[81/153] 080 Franz Schubert: Impromptu in G-Flat Major, Op. 90, No. 3, D. 899  notes 2625, confident 97%, median dist 6.0 mm
+[82/153] 081 Claude Debussy: Clair de Lune from Suite Bergamasque  notes 1475, confident 95%, median dist 6.5 mm
+[83/153] 082 Claude Debussy: Arabesque No. 1 in E Major  notes 1451, confident 96%, median dist 6.7 mm
+[84/153] 083 Federico Mompou: Prelude No. 8 "On a Drop of Water"  notes 1926, confident 92%, median dist 7.7 mm
+[85/153] 084 Alexander Scriabin: Excerpt of Nocturne for the Left Hand, Op. 9, No.   notes 333, confident 89%, median dist 7.5 mm
+[86/153] 085 Federico Mompou: Excerpt of Prelude No. 7   notes 314, confident 93%, median dist 7.8 mm
+[87/153] 086 Others: Scales in 2nds, other exercises  notes 520, confident 71%, median dist 10.7 mm
+[88/153] 087 J.S. Bach: Goldberg Variations, BWV 988: I. Aria  notes 596, confident 94%, median dist 7.6 mm
+[89/153] 088 Johannes Brahms: Intermezzo in A Minor, Op. 116, No. 2: Andante  notes 1678, confident 95%, median dist 7.1 mm
+[90/153] 089 Johannes Brahms: Intermezzo in A Minor, Op. 116, No. 2: Andante  notes 1021, confident 95%, median dist 8.2 mm
+[91/153] 090 J.S. Bach: Prelude in C Minor, BWV 847  notes 1094, confident 86%, median dist 7.6 mm
+[92/153] 091 Frédéric Chopin: Prelude in D-Flat Major, Op. 28, No. 15, "Raindrop  notes 1518, confident 87%, median dist 7.0 mm
+[93/153] 092 Frédéric Chopin: Waltz in D-Flat Major, Op. 64, No. 1, "Minute Walt  notes 1379, confident 91%, median dist 7.7 mm
+[94/153] 093 J.S. Bach: Prelude in E Major, BWV 854  notes 450, confident 91%, median dist 7.0 mm
+[95/153] 094 Frédéric Chopin: Étude in E Major, Op. 10, No. 3  notes 1867, confident 97%, median dist 6.5 mm
+[96/153] 095 George Gershwin: Preludes, Nos. 1, 2, 3  notes 2582, confident 85%, median dist 7.9 mm
+[97/153] 096 Ernő Dohnányi: Piano Quintet No. 1 in C Minor, Op. 1: I. Allegro  notes 5263, confident 94%, median dist 8.1 mm
+[98/153] 097 Ernő Dohnányi: Piano Quintet No. 1 in C Minor, Op. 1: II. Scherzo  notes 2330, confident 95%, median dist 8.3 mm
+[99/153] 098 Ernő Dohnányi: Piano Quintet No. 1 in C Minor, Op. 1: III. Adagio  notes 2464, confident 96%, median dist 7.9 mm
+[100/153] 099 Ernő Dohnányi: Piano Quintet No. 1 in C Minor, Op. 1 IV. Finale:   notes 5128, confident 94%, median dist 8.0 mm
+[101/153] 100 Frédéric Chopin: Piano Sonata No. 2 in B-Flat Minor, Op. 35: I. Gra  notes 3951, confident 96%, median dist 7.5 mm
+[102/153] 101 Frédéric Chopin: Piano Sonata No. 2 in B-Flat Minor, Op. 35: II. Sc  notes 4636, confident 89%, median dist 6.7 mm
+[103/153] 102 Frédéric Chopin: Piano Sonata No. 2 in B-Flat Minor, Op. 35: III. M  notes 2314, confident 94%, median dist 6.2 mm
+[104/153] 103 Frédéric Chopin: Piano Sonata No. 2 in B-Flat Minor, Op. 35: IV. Fi  notes 1733, confident 91%, median dist 7.3 mm
+[105/153] 104 George Gershwin: Rhapsody in Blue  notes 8851, confident 78%, median dist 8.8 mm
+[106/153] 105 Others: Scales, Arpeggios and Chords  notes 6355, confident 89%, median dist 9.0 mm
+[107/153] 106 Others: Hanon No. 21 & 22 from The Virtuoso Pianist Pt II  notes 1853, confident 92%, median dist 9.2 mm
+[108/153] 107 Others: Czerny No. 1-3 from the School of Velocity   notes 1222, confident 94%, median dist 9.7 mm
+[109/153] 108 Ludwig van Beethoven: Piano Sonata in B-flat Major, Op. 22: I. Allegro c  notes 3694, confident 96%, median dist 7.6 mm
+[110/153] 109 Robert Schumann: Kinderszenen, Op. 15 No.1: Von fremden Ländern und  notes 438, confident 97%, median dist 7.5 mm
+[111/153] 110 Robert Schumann: Kinderszenen, Op. 15 No.2: Kuriose Geschichte  notes 604, confident 96%, median dist 7.4 mm
+[112/153] 111 Robert Schumann: Kinderszenen, Op. 15 No.3: Hasche-Mann  notes 399, confident 94%, median dist 8.0 mm
+[113/153] 112 Robert Schumann: Kinderszenen, Op. 15 No.4: Bittendes Kind  notes 217, confident 92%, median dist 6.2 mm
+[114/153] 113 Robert Schumann: Kinderszenen, Op. 15 No.5: Glückes genug  notes 642, confident 94%, median dist 8.2 mm
+[115/153] 114 Robert Schumann: Kinderszenen, Op. 15 No.6: Wichtige Begebenheit  notes 587, confident 95%, median dist 8.7 mm
+[116/153] 115 Robert Schumann: Kinderszenen, Op. 15 No.7: Träumerei  notes 456, confident 96%, median dist 7.1 mm
+[117/153] 116 Robert Schumann: Kinderszenen, Op. 15 No.8: Am Kamin  notes 478, confident 89%, median dist 6.9 mm
+[118/153] 117 Robert Schumann: Kinderszenen, Op. 15 No.9: Ritter vom Steckenpferd  notes 472, confident 90%, median dist 8.4 mm
+[119/153] 118 Robert Schumann: Kinderszenen, Op. 15 No.10: Fast zu ernst  notes 353, confident 97%, median dist 6.4 mm
+[120/153] 119 Robert Schumann: Kinderszenen, Op. 15 No.11: Fürchtenmachen  notes 738, confident 93%, median dist 7.6 mm
+[121/153] 120 Robert Schumann: Kinderszenen, Op. 15 No.12: Kind im Einschlummern  notes 412, confident 95%, median dist 6.9 mm
+[122/153] 121 Robert Schumann: Kinderszenen, Op. 15 No.13: Der Dichter spricht  notes 234, confident 95%, median dist 7.7 mm
+[123/153] 122 Edvard Grieg: Lyric Pieces, Op. 38: No. 1 Berceuse  notes 937, confident 95%, median dist 7.2 mm
+[124/153] 123 Edvard Grieg: Lyric Pieces, Op. 62: No. 4 Bächlein  notes 1453, confident 94%, median dist 6.7 mm
+[125/153] 124 Edvard Grieg: Lyric Pieces, Op. 62: No. 6 Heimwärts  notes 1640, confident 96%, median dist 7.2 mm
+[126/153] 125 Edvard Grieg: Lyric Pieces, Op. 43: No. 1 Schmetterling  notes 931, confident 94%, median dist 6.8 mm
+[127/153] 126 Edvard Grieg: Lyric Pieces, Op. 71: No. 2 Sommerabend  notes 580, confident 94%, median dist 6.0 mm
+[128/153] 127 Edvard Grieg: Lyric Pieces, Op. 54: No.3 Zug der Zwerge  notes 2180, confident 90%, median dist 8.5 mm
+[129/153] 128 Debussy: Images, Book II: I. Cloches à travers les feuilles  notes 1694, confident 87%, median dist 7.5 mm
+[130/153] 129 Debussy: Images, Book II: II. Et la lune descend sur le tem  notes 1280, confident 91%, median dist 6.6 mm
+[131/153] 130 Debussy: Images, Book II: III. Poissons d'or  notes 2878, confident 78%, median dist 8.2 mm
+[132/153] 131 Ludwig van Beethoven: Piano Sonata No. 32 in C Minor, Op. 111: I. Maesto  notes 5542, confident 91%, median dist 8.0 mm
+[133/153] 132 Ludwig van Beethoven: Piano Sonata No. 32 in C Minor, Op. 111: II. Ariet  notes 8639, confident 90%, median dist 8.4 mm
+[134/153] 133 J.S. Bach: English Suite No. 3 in g minor, BWV 808: I. Prelud  notes 2371, confident 89%, median dist 8.6 mm
+[135/153] 134 J.S. Bach: English Suite No. 3 in g minor, BWV 808: II. Allem  notes 1273, confident 86%, median dist 7.6 mm
+[136/153] 135 J.S. Bach: English Suite No. 3 in g minor, BWV 808: III. Cour  notes 1229, confident 89%, median dist 8.0 mm
+[137/153] 136 J.S. Bach: English Suite No. 3 in g minor, BWV 808: IV. Sarab  notes 1482, confident 90%, median dist 7.0 mm
+[138/153] 137 J.S. Bach: English Suite No. 3 in g minor, BWV 808: V. Gavott  notes 801, confident 90%, median dist 7.7 mm
+[139/153] 138 J.S. Bach: English Suite No. 3 in g minor, BWV 808: VI. Gavot  notes 741, confident 87%, median dist 8.0 mm
+[140/153] 139 J.S. Bach: English Suite No. 3 in g minor, BWV 808: VII. Gigu  notes 1695, confident 95%, median dist 8.6 mm
+[141/153] 140 Lili Boulanger: Trois morceaux pour piano: D’un vieux jardin  notes 585, confident 88%, median dist 7.8 mm
+[142/153] 141 Lili Boulanger: Trois morceaux pour piano: D’un jardin clair   notes 564, confident 89%, median dist 7.3 mm
+[143/153] 142 Lili Boulanger: Trois morceaux pour piano: Cortège  notes 897, confident 94%, median dist 7.5 mm
+[144/153] 143 Sergei Rachmaninoff: Études-Tableaux, Op. 39: IV. Allegro assai in b mi  notes 3153, confident 92%, median dist 8.1 mm
+[145/153] 144 Sergei Rachmaninoff: Études-Tableaux, Op. 39: VI. Allegro in a minor  notes 2568, confident 83%, median dist 9.2 mm
+[146/153] 145 Sergei Rachmaninoff: Études-Tableaux, Op. 39: VII. Lento lugubre in c m  notes 3456, confident 91%, median dist 7.3 mm
+[147/153] 146 Robert Schumann: Fantasie in C major, Op. 17: I. Durchaus phantasti  notes 5278, confident 92%, median dist 7.8 mm
+[148/153] 147 Robert Schumann: Fantasie in C major, Op. 17: II. Mäßig. Durchaus e  notes 5039, confident 92%, median dist 7.3 mm
+[149/153] 148 Robert Schumann: Fantasie in C major, Op. 17: III. Langsam getragen  notes 3456, confident 94%, median dist 7.7 mm
+[150/153] 149 Robert Schumann: Piano Sonata No. 1 in F-sharp minor, Op. 11: I. In  notes 8640, confident 90%, median dist 7.6 mm
+[151/153] 150 Robert Schumann: Piano Sonata No. 1 in F-sharp minor, Op. 11: II. A  notes 984, confident 88%, median dist 7.8 mm
+[152/153] 151 Robert Schumann: Piano Sonata No. 1 in F-sharp minor, Op. 11: III.   notes 2776, confident 90%, median dist 7.9 mm
+[153/153] 152 Robert Schumann: Piano Sonata No. 1 in F-sharp minor, Op. 11: IV. F  notes 4636, confident 85%, median dist 8.1 mm
+{
+ "pieces": 153,
+ "notes": 338821,
+ "confident": 299887,
+ "confident_share": 0.8850897671631923,
+ "wuji_infeasible_share": 0.11653646025482482,
+ "skipped": 0,
+ "viterbi_agreement_on_confident": 0.5064941127824814,
+ "mapping": "rotx+90/openpose",
+ "median_onset_dist_mm": 8.476505687287286,
+ "finger_order_check": {
+  "right": true,
+  "left": true
+ },
+ "confident_rule": "dist < 20 mm and margin > 8 mm",
+ "licence": "CC BY-NC 4.0 (F\u00fcrElise): research only; models trained on these labels are non-commercial (data/LICENSES.json: furelise)"
+}
+[capped] rc=0 peak=4927MiB oom_kill=0

@@ -1,0 +1,18 @@
+{
+ "task": "pianist",
+ "tag": "piano-p3-16h",
+ "file": "checkpoints/pianist/piano-p3-16h.pt",
+ "source": "runs/piano_v3_cont/piano_last.pt",
+ "sha256": "2638da0280b76c8ed39e6ec1e089115e6ad0b6de46be0501620539b8ba7066ca",
+ "bytes": 6712501,
+ "registered": "2026-12-10T20:54:21-08:00",
+ "steps": 25474560,
+ "iter": 9950,
+ "obs_dim": 1306,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": "privileged state (1306)",
+ "params": 1673705,
+ "eval": null,
+ "notes": "reward p3, continued 8 h from piano-p3"
+}

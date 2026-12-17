@@ -5,8 +5,10 @@
   "typing",
   "pianist",
   "scissors",
-  "nut-bolt"
+  "nut-bolt",
+  "juggling"
  ],
+ "licences": "commercial_use is the strictest licence among data_sources (data/LICENSES.json)",
  "checkpoints": [
   {
    "task": "chopsticks",
@@ -36,7 +38,13 @@
      "pill": 0.2
     }
    },
-   "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)"
+   "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -66,7 +74,13 @@
      "pill": 0.48
     }
    },
-   "notes": "distilled from teacher-v5 (171 min) by DAgger"
+   "notes": "distilled from teacher-v5 (171 min) by DAgger",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -86,7 +100,13 @@
    "inputs": "privileged state (142)",
    "params": 475317,
    "eval": null,
-   "notes": "superseded: pinched sideways for reward, never lifted"
+   "notes": "superseded: pinched sideways for reward, never lifted",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -106,7 +126,13 @@
    "inputs": "privileged state (142)",
    "params": 475317,
    "eval": null,
-   "notes": "superseded: laid both sticks flat on the table"
+   "notes": "superseded: laid both sticks flat on the table",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -138,7 +164,13 @@
      "pill": 0.0
     }
    },
-   "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4"
+   "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -171,7 +203,13 @@
      "pill": 0.52
     }
    },
-   "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm"
+   "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -204,7 +242,13 @@
      "pill": 0.583
     }
    },
-   "notes": "mid-run snapshot of v5: 35% at 6 cm (v4 was 18%)"
+   "notes": "mid-run snapshot of v5: 35% at 6 cm (v4 was 18%)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -237,7 +281,13 @@
      "pill": 0.76
     }
    },
-   "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)"
+   "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -270,7 +320,91 @@
      "pill": 0.56
     }
    },
-   "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min"
+   "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v6-best",
+   "file": "checkpoints/chopsticks/teacher-v6-best.pt",
+   "source": "runs/teacher_v6/teacher_best.pt",
+   "sha256": "c6f101cbc249ccadb3747b002929bd866aef8164cb18080a1cc5fc84c2d7eaa7",
+   "bytes": 1921833,
+   "registered": "2026-12-09T18:20:09-08:00",
+   "steps": 863616,
+   "iter": 172,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v6_best/eval.json",
+    "episodes": 100,
+    "success": 0.42,
+    "drop_chopstick": 0.01,
+    "drop_object": 0.11,
+    "per_object": {
+     "cylinder": 0.24,
+     "cube": 0.44,
+     "sphere": 0.36,
+     "pill": 0.64
+    }
+   },
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (best checkpoint)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
+  },
+  {
+   "task": "chopsticks",
+   "tag": "teacher-v6-last",
+   "file": "checkpoints/chopsticks/teacher-v6-last.pt",
+   "source": "runs/teacher_v6/teacher_last.pt",
+   "sha256": "c0e89f19d8a6055ccf3e3f70cce8851a4b20df0abdb051a52f23c10034aa722a",
+   "bytes": 1921833,
+   "registered": "2026-12-09T18:20:48-08:00",
+   "steps": 18705024,
+   "iter": 3746,
+   "obs_dim": 142,
+   "act_dim": 26,
+   "curriculum": {
+    "lift_target": 0.06,
+    "spawn_r": 0.06
+   },
+   "inputs": "privileged state (142)",
+   "params": 478389,
+   "eval": {
+    "file": "runs/eval_teacher_v6_last/eval.json",
+    "episodes": 100,
+    "success": 0.9,
+    "drop_chopstick": 0.0,
+    "drop_object": 0.06,
+    "per_object": {
+     "cylinder": 0.96,
+     "cube": 1.0,
+     "sphere": 0.96,
+     "pill": 0.68
+    }
+   },
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (last checkpoint)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "flicking",
@@ -288,7 +422,12 @@
    "inputs": "privileged state + velocity command (109)",
    "params": 446645,
    "eval": null,
-   "notes": "first 4 min, before the precision curriculum; start point of flick-v1"
+   "notes": "first 4 min, before the precision curriculum; start point of flick-v1",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -318,7 +457,12 @@
      "episodes": 40
     }
    },
-   "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled"
+   "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -351,7 +495,12 @@
      "episodes": 30
     }
    },
-   "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals"
+   "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -384,7 +533,229 @@
      "episodes": 40
     }
    },
-   "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals"
+   "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t1-mash",
+   "file": "checkpoints/typing/typing-t1-mash.pt",
+   "source": "runs/typing_v1/typing_t1_final.pt",
+   "sha256": "be945ea3d7f801d6c0e491d54db52e1066aff032f0e9208ab0735a6aee588660",
+   "bytes": 2526351,
+   "registered": "2026-12-09T16:13:22-08:00",
+   "steps": 2383872,
+   "iter": 775,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2.",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t2",
+   "file": "checkpoints/typing/typing-t2.pt",
+   "source": "runs/typing_v2/typing_last.pt",
+   "sha256": "9f3125261f40f66913c76e5bd9422a2b5c4e15c0b67b637d98f88347c7202a72",
+   "bytes": 2526351,
+   "registered": "2026-12-09T16:50:37-08:00",
+   "steps": 3867648,
+   "iter": 1258,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t2 (accuracy-weighted), continued from typing-t1-mash",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t3-corpus",
+   "file": "checkpoints/typing/typing-t3-corpus.pt",
+   "source": "runs/typing_v3/typing_last.pt",
+   "sha256": "c6cbad95d9129373ca253d9f2d2258416fcc4f4124dff7f09d45435a33b3c02d",
+   "bytes": 2526351,
+   "registered": "2026-12-09T21:51:38-08:00",
+   "steps": 40172544,
+   "iter": 13076,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p3-16h",
+   "file": "checkpoints/pianist/piano-p3-16h.pt",
+   "source": "runs/piano_v3_cont/piano_last.pt",
+   "sha256": "2638da0280b76c8ed39e6ec1e089115e6ad0b6de46be0501620539b8ba7066ca",
+   "bytes": 6712501,
+   "registered": "2026-12-10T20:54:21-08:00",
+   "steps": 25474560,
+   "iter": 9950,
+   "obs_dim": 1306,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (1306)",
+   "params": 1673705,
+   "eval": null,
+   "notes": "reward p3, continued 8 h from piano-p3",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p3-twinkle",
+   "file": "checkpoints/pianist/piano-p3-twinkle.pt",
+   "source": "runs/piano_v3_twinkle/piano_last.pt",
+   "sha256": "040d9f9bec6c8eb2b81c27a0522911fee78fed94c3dfc32f487523bc05dd3635",
+   "bytes": 6712501,
+   "registered": "2026-12-10T11:04:41-08:00",
+   "steps": 16416768,
+   "iter": 8015,
+   "obs_dim": 1306,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (1306)",
+   "params": 1673705,
+   "eval": null,
+   "notes": "reward p3, Twinkle (right hand) only",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p3",
+   "file": "checkpoints/pianist/piano-p3.pt",
+   "source": "runs/piano_v3/piano_last.pt",
+   "sha256": "e7392e926b9cfa4eba849663f732f4e457578cd06191d2b36f350fa1dce4555a",
+   "bytes": 6712501,
+   "registered": "2026-12-10T11:04:42-08:00",
+   "steps": 30068736,
+   "iter": 9787,
+   "obs_dim": 1306,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (1306)",
+   "params": 1673705,
+   "eval": null,
+   "notes": "reward p3, random five-finger exercises",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p4-corpus",
+   "file": "checkpoints/pianist/piano-p4-corpus.pt",
+   "source": "runs/piano_v4c/piano_last.pt",
+   "sha256": "c77c3a446ed394c12b4f2f556593a4f30397a55156a541dfb81fc9df7e63a0c8",
+   "bytes": 6712501,
+   "registered": "2026-12-10T20:54:20-08:00",
+   "steps": 37699584,
+   "iter": 12271,
+   "obs_dim": 1306,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (1306)",
+   "params": 1673705,
+   "eval": null,
+   "notes": "reward p4, exercises + scales + real-music corpus (auto-fingered)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p5-music",
+   "file": "checkpoints/pianist/piano-p5-music.pt",
+   "source": "runs/piano_v5/piano_last.pt",
+   "sha256": "60de970a97cdfc805cd70837bcf060805e49d1c8b624cba46d274138adfe1037",
+   "bytes": 6712501,
+   "registered": "2026-12-14T06:52:27-08:00",
+   "steps": 79985664,
+   "iter": 26036,
+   "obs_dim": 1306,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (1306)",
+   "params": 1673705,
+   "eval": null,
+   "notes": "reward p4, continued from piano-p4-corpus: 60% real-music excerpts, curriculum bar F1 0.4",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p6-events",
+   "file": "checkpoints/pianist/piano-p6-events.pt",
+   "source": "runs/piano_v6r/piano_last.pt",
+   "sha256": "a6150203b4af6d712a361d2b3b907b969f3c26cac02fa11e0ed75ba4ad0d1d65",
+   "bytes": 5579829,
+   "registered": "2026-12-15T21:29:56-08:00",
+   "steps": 56125440,
+   "iter": 18269,
+   "obs_dim": 1030,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "proprioception + wrist-frame keys + note list (1030)",
+   "params": 1391081,
+   "eval": null,
+   "notes": "reward p4, notes as a list in the wrist frame (2 s ahead), from scratch; 60% real music, curriculum bar 0.4; resumed once after a power loss at 165 min",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
   }
  ]
 }

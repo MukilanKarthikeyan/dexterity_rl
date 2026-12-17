@@ -157,9 +157,11 @@ def train(args):
         # curriculum: widen the spawn disc as success improves
         # curriculum: first raise the success height 3 -> 6 cm, then widen the spawn disc
         if recent and len(recent) >= 200 and sr > args.adv_at:
+            adv = True
             if lift_t < 0.06 - 1e-9: lift_t = round(min(0.06, lift_t + 0.01), 3); venv.set_attr(lift_target=lift_t)
             elif spawn_r < 0.06 - 1e-9: spawn_r = round(min(0.06, spawn_r + 0.01), 3); venv.set_attr(spawn_r=spawn_r)
-            ep_hist = [e for e in ep_hist if e.get("from_pool")]; recent = []
+            else: adv = False      # final stage: nothing to advance (v5/v6 bug: history was wiped here every iteration, biasing logged success to short episodes)
+            if adv: ep_hist = [e for e in ep_hist if e.get("from_pool")]; recent = []
         st = np.mean(stats, 0)
         row = dict(iter=it, steps=total, time_min=(time.time() - t0) / 60, fps=total / (time.time() - t0), episodes=len(recent),
                    ret=np.mean([e["ret"] for e in recent]) if recent else 0, success=sr,

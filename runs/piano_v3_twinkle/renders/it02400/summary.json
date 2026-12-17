@@ -1,0 +1,97 @@
+{
+ "ckpt": "runs/piano_v3_twinkle/piano_02400.pt",
+ "iter": 2400,
+ "steps": 4917248,
+ "level": 0,
+ "pieces": {
+  "c-major-scale-right": {
+   "ret": 0.10845580218194502,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.027173324588585665,
+   "unstable": 0.0,
+   "played": 7.0
+  },
+  "d-major-scale-right": {
+   "ret": -14.102695071669338,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 15.0,
+   "energy": 0.039212941389941226,
+   "unstable": 0.0,
+   "played": 9.0
+  },
+  "twinkle-right": {
+   "ret": 347.2123589204906,
+   "precision": 0.9668874172185431,
+   "recall": 0.73,
+   "f1": 0.8319088319088319,
+   "level": 0.0,
+   "notes": 14.0,
+   "energy": 0.030237534278470205,
+   "unstable": 0.0,
+   "played": 7.0
+  },
+  "c-major-scale-both": {
+   "ret": 9.727827424551627,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.01338003311594458,
+   "unstable": 0.0,
+   "played": 3.0
+  },
+  "d-major-scale-both": {
+   "ret": 23.3602886299423,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 30.0,
+   "energy": 0.025452553179071958,
+   "unstable": 0.0,
+   "played": 4.0
+  },
+  "chord-progression": {
+   "ret": 10.295830349273249,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 16.0,
+   "energy": 0.021880528668346194,
+   "unstable": 0.0,
+   "played": 1.0
+  },
+  "twinkle-rousseau": {
+   "ret": -13.840989076553484,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 34.0,
+   "energy": 0.051951594442254966,
+   "unstable": 0.0,
+   "played": 6.0
+  },
+  "nocturne-rousseau": {
+   "ret": 50.084117063390345,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.031540540358844314,
+   "unstable": 0.0,
+   "played": 4.0
+  }
+ },
+ "mean_f1": 0.10398860398860399
+}

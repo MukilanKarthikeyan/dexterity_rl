@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_ppo_nocturne/piano_04000.pt",
+ "iter": 4000,
+ "steps": 12291072,
+ "level": 0,
+ "pieces": {
+  "nocturne-rousseau": {
+   "ret": 2517.0898583599273,
+   "precision": 0.9561366512020245,
+   "recall": 0.6655901350557839,
+   "f1": 0.7848364202873465,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.011650776450420867,
+   "unstable": 0.0,
+   "right_finger": 0.890625,
+   "fingers_used": 9.0,
+   "played": 71.0
+  }
+ },
+ "mean_f1": 0.7848364202873465,
+ "heldout_f1": null
+}

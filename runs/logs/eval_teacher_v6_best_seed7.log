@@ -1,0 +1,14 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/src/env.py:25: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cylinder  success 0.24  drop_cs 0.04  drop_obj 0.08  lift 6.4cm  pinch 0.79N  peak 1.57N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cube      success 0.44  drop_cs 0.00  drop_obj 0.08  lift 9.1cm  pinch 0.76N  peak 1.83N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+sphere    success 0.36  drop_cs 0.00  drop_obj 0.24  lift 9.0cm  pinch 0.52N  peak 1.24N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+pill      success 0.64  drop_cs 0.00  drop_obj 0.04  lift 13.7cm  pinch 0.34N  peak 1.01N
+overall success 0.42 drop_cs 0.01 drop_obj 0.11
+[capped] rc=0 peak=811MiB oom_kill=0
