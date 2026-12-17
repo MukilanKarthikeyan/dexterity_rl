@@ -64,6 +64,13 @@ _D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 PASSAGES = [l.split() for l in open(os.path.join(_D, "typing_corpus_train.txt")).read().splitlines() if l.strip()]
 TEST_TEXT = " ".join(open(os.path.join(_D, "typing_corpus_test.txt")).read().split())
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
+# words with a doubled letter: the same key twice in a row needs the finger to lift until the key re-arms. The zen-mode test
+# (src/typing_horizon.py) found t4 stalls on "nn" every time and t3 on "ww"; t5 prompts mix these in (and random doubled pairs)
+DOUBLE = """running beginning planning dinner funny sunny tunnel channel unnamed spinning winner banner manner inner penny bunny
+tennis annual connect cannot million summer happy apple letter coffee little better butter pass kiss cross address bottle middle
+puzzle follow borrow worry hurry carry sorry cool book food door floor three green sheep egg add odd jazz buzz tomorrow
+pepper copper shopping stopped dropped hopping glowworm powwow sweet llama dull shell grass mess fizz waffle offer suggest
+""".split()
 # standard QWERTY touch typing: the finger each key belongs to, (side, fingertip index in TS.FINGER_TIPS: 0 thumb .. 4 pinky)
 TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: ("l", 2) for c in "edc"}, **{c: ("l", 1) for c in "rfvtgb"},
          **{c: ("r", 1) for c in "yhnujm"}, **{c: ("r", 2) for c in "ik"}, **{c: ("r", 3) for c in "ol"}, **{c: ("r", 4) for c in "p"}}
@@ -183,7 +190,9 @@ class TypingEnv:
             if u < 0.40: t = w
             elif u < 0.55: t = w.capitalize()
             elif u < 0.58: t = w.upper()[:4]
-            elif u < 0.65: t = "".join(R.choice(list(LETTERS), R.integers(2, 6)))
+            elif u < 0.62: t = "".join(R.choice(list(LETTERS), R.integers(2, 6)))
+            elif u < 0.65:                                            # doubled letters (see DOUBLE): a word, or a random pair
+                t = str(R.choice(DOUBLE)) if R.random() < 0.6 else (lambda c: f"{R.choice(list(LETTERS))}{c}{c}{R.choice(list(LETTERS))}")(R.choice(list(LETTERS)))
             elif u < 0.80:
                 k = R.integers(8)
                 t = [str(R.integers(0, 10000)), f"{R.integers(1900, 2100)}", f"{R.integers(1, 13)}:{R.integers(0, 60):02d}",
@@ -194,7 +203,7 @@ class TypingEnv:
             elif u < 0.93:
                 t = [f"{w}@{R.choice(WORDS)}", f"{w}_{R.choice(WORDS)}", f"{w}-{R.choice(WORDS)}", f"x^{R.integers(2, 10)}",
                      f"a+b={R.integers(0, 100)}", f"{R.integers(2, 10)}*{R.integers(2, 10)}", f"~/{w}", f"`{w}`", f"{w}&{R.choice(WORDS)}"][R.integers(9)]
-            else: t = w
+            else: t = str(R.choice(DOUBLE))
             if R.random() < 0.2 and t[-1].isalnum(): t += str(R.choice(list(",.;:!?")))
             out.append(t)
         return " ".join(out)
