@@ -25,6 +25,7 @@ Licence: the strictest licence among the model's training data (sources and thei
 | typing | `typing-t1-mash` | commercial OK | privileged state (286) | 2383872 | 629,225 | – | reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2. |
 | typing | `typing-t2` | commercial OK | privileged state (286) | 3867648 | 629,225 | – | reward t2 (accuracy-weighted), continued from typing-t1-mash |
 | typing | `typing-t3-corpus` | commercial OK | privileged state (286) | 40172544 | 629,225 | – | reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2 |
+| typing | `typing-t4-touch` | commercial OK | privileged state (286) | 29537280 | 629,225 | – | reward t4 (touch-typing finger per key, posture, finger-joint speed), from scratch 4 h: 194 wpm, 99.2% on the 2052-char test, 98% of keys with the touch-typing finger |
 | pianist | `piano-p3-16h` | commercial OK | privileged state (1306) | 25474560 | 1,673,705 | – | reward p3, continued 8 h from piano-p3 |
 | pianist | `piano-p3-twinkle` | commercial OK | privileged state (1306) | 16416768 | 1,673,705 | – | reward p3, Twinkle (right hand) only |
 | pianist | `piano-p3` | commercial OK | privileged state (1306) | 30068736 | 1,673,705 | – | reward p3, random five-finger exercises |

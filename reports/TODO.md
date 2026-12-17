@@ -5,7 +5,7 @@
 2. Full DroQ (UTD 20) on the Nocturne (`runs/overnight_1216.sh`, out `runs/droq_nocturne`).
 3. Expert wave 1 started on the first K FürElise clips (same script; K from the probe). Each stops by 23:40 and resumes later.
 
-## After the chopsticks finish (from the user 2026-12-17)
+## After the chopsticks finish (from the user 2026-12-17) - Blender export + archive DONE (github_archive/, 28 motions, 25 videos)
 - **Blender export for every Git pick** (27 clips in `site_picker/git_picks.json`, picked 2026-12-17). For each one, save
   the MuJoCo trajectory (qpos per frame plus the model/mesh files) and write a Blender scene that animates it.
   Each body becomes an object with keyframed location/rotation, so the clip can be re-rendered in Blender if wanted.
@@ -14,7 +14,8 @@
 - **Retrain with correct fingers + a smoothness bonus**, so the tendon-driven fingers don't settle at odd joint angles:
   reward the assigned finger (as in p4 / typing v4) and add a posture/smoothness term
   (joint-angle deviation from a relaxed pose, joint-velocity and action-rate penalties).
-  For typing (user, 2026-12-17): reward t4 in src/typing_env.py. Queued in runs/after_sort_1217.sh, 4 h: fine-tune t3 + from scratch.
+  DONE for typing 2026-12-17 (reports/typing/T4_TOUCH.md): t4 from scratch = 194 wpm, 99.2%, 98% touch-typing finger,
+  posture 0.30; fine-tuning t3 stayed hunt-and-peck (0.50). Checkpoint typing-t4-touch.
   Baseline t3: 228 wpm, 100% accurate, but the touch-typing finger on only 31-53% of keys, posture 0.44 (0 relaxed, 1 at limits).
   Still to add for typing v4: Shift + capitals, digits row (needs new keys in typing_scene.py).
 

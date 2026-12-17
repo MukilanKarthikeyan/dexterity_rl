@@ -117,6 +117,11 @@
    "generated",
    "piano-own-pieces",
    "music21-corpus"
+  ],
+  "typing/typing-t4-touch": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
   ]
  }
 }
