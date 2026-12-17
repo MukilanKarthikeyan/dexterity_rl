@@ -1,6 +1,6 @@
 #!/bin/bash
 # evaluate milestone checkpoints with one protocol for the progress charts; 3 at a time
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 ev(){ [ -f runs/hist/$1/eval.json ] && return; $C 12G $P src/evaluate.py --ckpt $2 --out runs/hist/$1 --episodes 12 --videos 1 > runs/hist/$1.log 2>&1; }
 fg(){ [ -f runs/hist/$1/games.json ] && return; $C 12G $P src/flick_games.py --ckpt $2 --out runs/hist/$1 --episodes 30 --videos 1 > runs/hist/$1.log 2>&1; }
 ev t_v1_last runs/teacher_v1_pinch_hack/teacher_last.pt & ev t_v2_last runs/teacher_v2_flat_sticks/teacher_last.pt & fg f_v0_last runs/flick_v0_noprec/flick_last.pt & wait

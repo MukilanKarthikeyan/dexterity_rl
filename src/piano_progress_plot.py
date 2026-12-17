@@ -15,7 +15,7 @@ V = [("p1", "#928374", [("piano_v1", 0, "-")], "RoboPianist reward, unweighted k
      ("p3 Twinkle", "#689d6a", [("piano_v3_twinkle", 0, "-")], "one piece only: memorises (0.75)"),
      ("p4", "#d79921", [("piano_v4", 0, "-"), ("piano_v4c", 22 / 60, "-")], "typing ports, score's finger, 30% real music"),
      ("p5", "#d65d0e", [("piano_v5", 0, "-")], "from p4: 60% real music, curriculum bar 0.4"),
-     ("p6", "#fb4934", [("piano_v6", 0, "-")], "notes as a list in the wrist frame, 2 s ahead")]
+     ("p6", "#fb4934", [("piano_v6", 0, "-"), ("piano_v6r", 165, "--")], "notes as a list in the wrist frame, 2 s ahead")]
 
 
 def log(run):

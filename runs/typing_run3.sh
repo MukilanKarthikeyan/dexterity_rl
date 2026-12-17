@@ -1,7 +1,7 @@
 #!/bin/bash
 # typing t3: same reward as t2, prompts from a typing-test corpus (data/typing_corpus_train.txt) plus random words and letter strings,
 # prompt length 4 -> 40 words; renders every 20 min with a 1/4-speed clip and the held-out 2000-character typing test.
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 while pgrep -f "typing_render[.]py --ckpt runs/typing_v2" >/dev/null; do sleep 20; done     # let t2's final render finish first
 $C 8G $P src/typing_render.py --loop runs/typing_v3 --every 20 --slow 4 > runs/logs/typing_v3_renders.log 2>&1 &
 $C 24G $P src/typing_ppo.py --out runs/typing_v3 --workers 6 --per_worker 8 --horizon 64 --max_minutes 300 --reward_v t2 \

@@ -8,7 +8,7 @@
 # PPO: same PPO as p1-p6, 48 envs. Each run has a render loop on its own piece every 60 min.
 cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 until grep -q "piano v6 done" runs/logs/piano_run6.log 2>/dev/null; do
-  pgrep -f "bash runs/piano_run6.sh" > /dev/null || break; sleep 60; done
+  pgrep -f "bash runs/piano_run6r?.sh" > /dev/null || break; sleep 60; done
 echo "expert cost start $(date)"
 for song in twinkle-right nocturne-rousseau; do
   s=${song%%-*}

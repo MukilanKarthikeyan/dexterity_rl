@@ -1,6 +1,6 @@
 #!/bin/bash
 # overnight: v4 teacher fine-tune (lift curriculum) -> student distillation -> eval
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl
 C=~/lio_eval/bin/capped
 echo "teacher start $(date)"
 $C 60G .venv/bin/python src/ppo.py --out runs/teacher_v4 --init runs/teacher_v3_lowlift/teacher_last.pt --pool data/pinch_states_pitch15.pkl --p_pool 0.3 --max_minutes 480 > runs/logs/teacher_v4.log 2>&1

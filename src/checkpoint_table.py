@@ -39,11 +39,13 @@ def registered():
     rows = []
     for c in m:
         steps = f"{c['steps'] / 1e6:.1f}M" if c.get("steps") else (f"iter {c['iter']}" if c.get("iter") else "–")
-        rows.append(f"<tr><td data-l='Task'>{e(c['task'])}</td><td data-l='Tag'><code>{e(c['tag'])}</code></td>"
+        lic = {"yes": "Commercial OK", "attribution": "Commercial OK with attribution", "no": "<b>Non-commercial</b> (research only)"}.get(
+            c.get("commercial_use"), "<b>Unknown</b>: check before commercial use")
+        rows.append(f"<tr><td data-l='Task'>{e(c['task'])}</td><td data-l='Tag'><code>{e(c['tag'])}</code></td><td data-l='Licence'>{lic}</td>"
                     f"<td data-l='File'><code>{e(disp(os.path.join(ROOT, c['file'])))}</code></td><td data-l='Size' class='n'>{mb(c['bytes'])}</td>"
                     f"<td data-l='Steps' class='n'>{steps}</td><td data-l='Evaluation'>{e(ev(c))}</td>"
                     f"<td data-l='Source'><code>{e(c['source'])}</code></td><td data-l='Notes'>{e(c.get('notes') or '')}</td></tr>")
-    return len(m), ("<table class='stack'><thead><tr><th>Task</th><th>Tag</th><th>File</th><th class='n'>Size</th><th class='n'>Steps</th>"
+    return len(m), ("<table class='stack'><thead><tr><th>Task</th><th>Tag</th><th>Licence</th><th>File</th><th class='n'>Size</th><th class='n'>Steps</th>"
                     "<th>Evaluation</th><th>Copied from</th><th>Notes</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
 
 
@@ -72,7 +74,7 @@ def folders():
 if __name__ == "__main__":
     nr, reg = registered(); n, b, nd, fol = folders()
     print(f"""<h3 style="margin-top:8px">Registered checkpoints ({nr})</h3>
-<p class="cap">The tagged copies to use. Paths are on the training machine; each <code>.pt</code> has a <code>.json</code> record beside it, and all are listed in <code>~/chopsticks/checkpoints/MANIFEST.json</code>.</p>
+<p class="cap">The tagged copies to use. Paths are on the training machine; each <code>.pt</code> has a <code>.json</code> record beside it, and all are listed in <code>~/dexterity_rl/checkpoints/MANIFEST.json</code>. Licence is the strictest licence among a model's training data (<code>data/LICENSES.json</code>): every model may be used for research; non-commercial ones (trained on music21's corpus, which includes the Essen folk songs licensed for non-commercial use only) may not be used commercially.</p>
 <div class="scroll">{reg}</div>
 <h3 style="margin-top:24px">Every checkpoint saved during training ({n} files in {nd} folders, {mb(b)})</h3>
 <p class="cap">Raw training outputs, not copied or tagged. Numbered files are <code>&lt;prefix&gt;_&lt;iteration&gt;.pt</code> (for example <code>teacher_03700.pt</code>, <code>piano_02600.pt</code>); <code>*_last.pt</code> is the final weights of a run and <code>*_best.pt</code> its best training success. Weights are not in git. Listed {dt.datetime.now():%b %d %H:%M} PST.</p>

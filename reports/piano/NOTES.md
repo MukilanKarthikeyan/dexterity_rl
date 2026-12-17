@@ -1,5 +1,7 @@
 # Robot pianist: model, bottleneck, and what each version tried
 
+Shorthand (F1, H1′, p1–p6, …), the training formula and the curriculum: [GLOSSARY.md](GLOSSARY.md).
+
 ![progress](progress.png)
 
 `progress.png` / `progress.svg` come from `python src/piano_progress_plot.py` (gruvbox colours, one per version). Rerun it after
@@ -113,3 +115,5 @@ read). Or it fails if experts are too expensive to train in the numbers needed.
 
 Step 0 (queued behind p6, `runs/expert_cost_run.sh`): the cost of one expert, SAC (DroQ-style) vs PPO. Both run on
 Twinkle (right hand) and the Nocturne (both hands), 6 h each, same reward and event observation.
+
+Design of the next experiment (FürElise fingering + transformer student): see NEXT_EXPERIMENT.md (running note).

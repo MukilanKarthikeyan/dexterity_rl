@@ -8,6 +8,7 @@
   "nut-bolt",
   "juggling"
  ],
+ "licences": "commercial_use is the strictest licence among data_sources (data/LICENSES.json)",
  "checkpoints": [
   {
    "task": "chopsticks",
@@ -37,7 +38,13 @@
      "pill": 0.2
     }
    },
-   "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)"
+   "notes": "deployable policy distilled from teacher-v4 by DAgger (60 rounds)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -67,7 +74,13 @@
      "pill": 0.48
     }
    },
-   "notes": "distilled from teacher-v5 (171 min) by DAgger"
+   "notes": "distilled from teacher-v5 (171 min) by DAgger",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -87,7 +100,13 @@
    "inputs": "privileged state (142)",
    "params": 475317,
    "eval": null,
-   "notes": "superseded: pinched sideways for reward, never lifted"
+   "notes": "superseded: pinched sideways for reward, never lifted",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -107,7 +126,13 @@
    "inputs": "privileged state (142)",
    "params": 475317,
    "eval": null,
-   "notes": "superseded: laid both sticks flat on the table"
+   "notes": "superseded: laid both sticks flat on the table",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -139,7 +164,13 @@
      "pill": 0.0
     }
    },
-   "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4"
+   "notes": "superseded: carried objects at ~2 cm, 0% at 6 cm; start point of v4",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -172,7 +203,13 @@
      "pill": 0.52
     }
    },
-   "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm"
+   "notes": "superseded by teacher-v5: lift curriculum reached 5 cm; pills 52% at 6 cm",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -205,7 +242,13 @@
      "pill": 0.583
     }
    },
-   "notes": "mid-run snapshot of v5: 35% at 6 cm (v4 was 18%)"
+   "notes": "mid-run snapshot of v5: 35% at 6 cm (v4 was 18%)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -238,7 +281,13 @@
      "pill": 0.76
     }
    },
-   "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)"
+   "notes": "end of v5 (4 h): 43% at 6 cm, but objects dropped in 21% of episodes (cubes 44%)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -271,7 +320,13 @@
      "pill": 0.56
     }
    },
-   "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min"
+   "notes": "v5 checkpoint with the best training success (171 min): 36% at 6 cm, 8% object drops; same file as teacher-v5-171min",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -304,7 +359,13 @@
      "pill": 0.64
     }
    },
-   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (best checkpoint)"
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (best checkpoint)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "chopsticks",
@@ -337,7 +398,13 @@
      "pill": 0.68
     }
    },
-   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (last checkpoint)"
+   "notes": "teacher-v5 (171 min) + object-drop penalty 60 and slip penalty 2/step, 4 h (last checkpoint)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "chopstick-videos"
+   ],
+   "commercial_use": "attribution"
   },
   {
    "task": "flicking",
@@ -355,7 +422,12 @@
    "inputs": "privileged state + velocity command (109)",
    "params": 446645,
    "eval": null,
-   "notes": "first 4 min, before the precision curriculum; start point of flick-v1"
+   "notes": "first 4 min, before the precision curriculum; start point of flick-v1",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -385,7 +457,12 @@
      "episodes": 40
     }
    },
-   "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled"
+   "notes": "47 min: carrom 1.0 deg median aim error, 10% pocketed; football elevation not yet controlled",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -418,7 +495,12 @@
      "episodes": 30
     }
    },
-   "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals"
+   "notes": "59 min of v2: carrom 24% pocketed, football 37% field goals",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "flicking",
@@ -451,7 +533,12 @@
      "episodes": 40
     }
    },
-   "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals"
+   "notes": "flick-v1 continued with per-game precision curricula, 60% football, low-angle football planner; carrom pocketing + paper-football field goals",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "typing",
@@ -469,7 +556,13 @@
    "inputs": "privileged state (286)",
    "params": 629225,
    "eval": null,
-   "notes": "reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2."
+   "notes": "reward t1, 21 min: completes every prompt at ~105 wpm but drums on several keys at once; 47% press accuracy. Start point of t2.",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "typing",
@@ -487,7 +580,13 @@
    "inputs": "privileged state (286)",
    "params": 629225,
    "eval": null,
-   "notes": "reward t2 (accuracy-weighted), continued from typing-t1-mash"
+   "notes": "reward t2 (accuracy-weighted), continued from typing-t1-mash",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "typing",
@@ -505,7 +604,13 @@
    "inputs": "privileged state (286)",
    "params": 629225,
    "eval": null,
-   "notes": "reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2"
+   "notes": "reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "pianist",
@@ -523,7 +628,12 @@
    "inputs": "privileged state (1306)",
    "params": 1673705,
    "eval": null,
-   "notes": "reward p3, continued 8 h from piano-p3"
+   "notes": "reward p3, continued 8 h from piano-p3",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "pianist",
@@ -541,7 +651,13 @@
    "inputs": "privileged state (1306)",
    "params": 1673705,
    "eval": null,
-   "notes": "reward p3, Twinkle (right hand) only"
+   "notes": "reward p3, Twinkle (right hand) only",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "pianist",
@@ -559,7 +675,12 @@
    "inputs": "privileged state (1306)",
    "params": 1673705,
    "eval": null,
-   "notes": "reward p3, random five-finger exercises"
+   "notes": "reward p3, random five-finger exercises",
+   "data_sources": [
+    "base-sim",
+    "generated"
+   ],
+   "commercial_use": "yes"
   },
   {
    "task": "pianist",
@@ -577,7 +698,14 @@
    "inputs": "privileged state (1306)",
    "params": 1673705,
    "eval": null,
-   "notes": "reward p4, exercises + scales + real-music corpus (auto-fingered)"
+   "notes": "reward p4, exercises + scales + real-music corpus (auto-fingered)",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
   },
   {
    "task": "pianist",
@@ -595,7 +723,39 @@
    "inputs": "privileged state (1306)",
    "params": 1673705,
    "eval": null,
-   "notes": "reward p4, continued from piano-p4-corpus: 60% real-music excerpts, curriculum bar F1 0.4"
+   "notes": "reward p4, continued from piano-p4-corpus: 60% real-music excerpts, curriculum bar F1 0.4",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
+  },
+  {
+   "task": "pianist",
+   "tag": "piano-p6-events",
+   "file": "checkpoints/pianist/piano-p6-events.pt",
+   "source": "runs/piano_v6r/piano_last.pt",
+   "sha256": "a6150203b4af6d712a361d2b3b907b969f3c26cac02fa11e0ed75ba4ad0d1d65",
+   "bytes": 5579829,
+   "registered": "2026-12-15T21:29:56-08:00",
+   "steps": 56125440,
+   "iter": 18269,
+   "obs_dim": 1030,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "proprioception + wrist-frame keys + note list (1030)",
+   "params": 1391081,
+   "eval": null,
+   "notes": "reward p4, notes as a list in the wrist frame (2 s ahead), from scratch; 60% real music, curriculum bar 0.4; resumed once after a power loss at 165 min",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "piano-own-pieces",
+    "music21-corpus"
+   ],
+   "commercial_use": "no"
   }
  ]
 }

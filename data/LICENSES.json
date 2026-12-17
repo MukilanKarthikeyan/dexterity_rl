@@ -1,0 +1,67 @@
+{
+ "about": "Licences of everything a model can learn from. checkpoints/LICENSES.json lists which of these sources each registered checkpoint was trained on; ckpt_registry.py derives each model's commercial-use status from that (the strictest source wins: no > unknown > attribution > yes). Status values: yes = commercial use allowed; attribution = allowed with credit (and share-alike where noted); no = non-commercial only; unknown = not established. Research use is allowed for every source here. Checked 2026-12-15; this is a record for tracking, not legal advice.",
+ "sources": {
+  "base-sim": {
+   "what": "Simulation code and assets every model depends on: MuJoCo, Wuji hand models (wuji-description, wuji-hand-description), RoboPianist piano model and code, PyTorch, own code",
+   "licence": "Apache-2.0 (MuJoCo, RoboPianist, wuji-mjlab), MIT (Wuji descriptions, wuji-retargeting), BSD (PyTorch)",
+   "commercial": "yes",
+   "evidence": "third_party_dl/*/LICENSE"
+  },
+  "generated": {
+   "what": "Procedurally generated training tasks: chopstick objects, flicking games, piano five-finger exercises and scales, typing random words/letters",
+   "licence": "own",
+   "commercial": "yes",
+   "evidence": "src/*_env.py, src/piano_music.py"
+  },
+  "chopstick-videos": {
+   "what": "5 Wikimedia Commons cooking videos -> MediaPipe hand landmarks -> retargeted grip prior (data/prior)",
+   "licence": "CC0 x3 (Saimmx), CC BY-SA 4.0 (Tail furry, black beans), CC BY 3.0 (leekumkeekitchen); MediaPipe hand_landmarker Apache-2.0",
+   "commercial": "attribution",
+   "evidence": "data/videos/urls.txt; Wikimedia Commons API extmetadata. CC BY-SA may require share-alike for derived works.",
+   "attribution": "Tail furry (CC BY-SA 4.0); leekumkeekitchen (CC BY 3.0); Saimmx (CC0)"
+  },
+  "typing-corpus": {
+   "what": "Typing passages data/typing_corpus_{train,test}.txt and the common-word list in src/typing_env.py",
+   "licence": "own text (written for this repo); a word list is not copyrightable",
+   "commercial": "yes",
+   "evidence": "git history of data/typing_corpus_train.txt"
+  },
+  "piano-own-pieces": {
+   "what": "Pieces typed into src/piano_music.py: scales, chord progression, twinkle-right (public-domain melody)",
+   "licence": "own / public domain",
+   "commercial": "yes",
+   "evidence": "src/piano_music.py pieces()"
+  },
+  "rousseau-midi": {
+   "what": "RoboPianist's two Rousseau MIDI snippets (twinkle-rousseau, nocturne-rousseau)",
+   "licence": "used with Rousseau's permission for the RoboPianist benchmark; no licence for other use",
+   "commercial": "unknown",
+   "evidence": "third_party_dl/robopianist/robopianist/music/data/README.md"
+  },
+  "music21-corpus": {
+   "what": "data/piano_corpus.json, built from music21's bundled corpus: Bach chorales 368, Essen folk songs 1288, O'Neill 221, Ryan's Mammoth 191, Aird's Airs 200, string quartets 31 (Haydn, Mozart, Beethoven; Humdrum encodings), piano pieces 12",
+   "licence": "per piece. Essen folk songs: permission for NON-COMMERCIAL distribution and use only. Corpus licence: 'some encodings may not be used for commercial uses'. CCARH Humdrum encodings: copyright CCARH. Clara Schumann: CC BY-SA 4.0. Some CC0 / public domain.",
+   "commercial": "no",
+   "evidence": ".venv/.../music21/corpus/license.txt and essenFolksong/license.txt; per-piece scan 2026-12-15"
+  },
+  "furelise": {
+   "what": "FurElise dataset (rcwang/for_elise): 153 pieces, human 3D hand motion, MIDI, audio",
+   "licence": "CC BY-NC 4.0",
+   "commercial": "no",
+   "evidence": "third_party_dl/for_elise/README.md"
+  },
+  "pig": {
+   "what": "PIG piano fingering dataset (Nakamura et al.), not downloaded yet",
+   "licence": "registration required; terms not yet read (RoboPianist: cannot be redistributed due to licensing restrictions)",
+   "commercial": "unknown",
+   "evidence": "third_party_dl/robopianist/docs/dataset.md"
+  },
+  "giantmidi": {
+   "what": "GiantMIDI-Piano v1.2 (third_party_dl/giantmidi): 10,855 piano MIDI files transcribed from YouTube recordings; the 20 RP1M test songs are our full-tempo benchmark (evaluation only, not training)",
+   "licence": "CC BY 4.0 (dataset); the transcribed recordings' own rights are not addressed by the dataset",
+   "commercial": "unknown",
+   "evidence": "github.com/bytedance/GiantMIDI-Piano README (License: CC BY 4.0), disclaimer.md",
+   "attribution": "Kong, Li, Chen, Wang: GiantMIDI-Piano (2020)"
+  }
+ }
+}

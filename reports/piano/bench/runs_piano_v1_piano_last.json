@@ -1,0 +1,465 @@
+{
+ "ckpt": "runs/piano_v1/piano_last.pt",
+ "bench": "rp1m20",
+ "clip_s": 27.5,
+ "summary": {
+  "asis": {
+   "mean_f1": 0.0184792054299905,
+   "precision": 0.2142854110550724,
+   "recall": 0.010135792934777751,
+   "songs": 20
+  },
+  "wuji": {
+   "mean_f1": 0.013162734605447743,
+   "precision": 0.23858110903544424,
+   "recall": 0.0071620972148735695,
+   "songs": 20
+  }
+ },
+ "per_song": {
+  "asis": {
+   "IsmagilovTimurSpringSketches": {
+    "ret": 667.6259365974179,
+    "precision": 0.6666666666666666,
+    "recall": 0.0008988764044943821,
+    "f1": 0.0017953321364452427,
+    "level": 0.0,
+    "notes": 110.0,
+    "energy": 0.008054621605134578,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "JohnsonCharlesLeslieGoldenSpiderRag": {
+    "ret": 765.1634933275226,
+    "precision": 0.5454545454545454,
+    "recall": 0.0038363171355498722,
+    "f1": 0.007619047619047619,
+    "level": 0.0,
+    "notes": 410.0,
+    "energy": 0.01037382706604978,
+    "unstable": 0.0,
+    "played": 3.0
+   },
+   "JoseffyRafaelValseDesDames": {
+    "ret": 618.8542049018369,
+    "precision": 0.16753926701570682,
+    "recall": 0.01260835303388495,
+    "f1": 0.02345181385122756,
+    "level": 0.0,
+    "notes": 208.0,
+    "energy": 0.008097407747050804,
+    "unstable": 0.0,
+    "played": 15.0
+   },
+   "KiefertCarlPastoral": {
+    "ret": 575.6454160574465,
+    "precision": 0.3798767967145791,
+    "recall": 0.057435579012728964,
+    "f1": 0.09978425026968717,
+    "level": 0.0,
+    "notes": 230.0,
+    "energy": 0.012170559764919238,
+    "unstable": 0.0,
+    "played": 53.0
+   },
+   "KleberHenryTheFancyPolka": {
+    "ret": 746.1066003211859,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 310.0,
+    "energy": 0.008050830735209001,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "KockKarlMelancholie": {
+    "ret": 633.61079285778,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 299.0,
+    "energy": 0.005736075428636209,
+    "unstable": 0.0,
+    "played": 5.0
+   },
+   "LackTheodoreMenuetDuXviiimeSiecleOp36": {
+    "ret": 633.754979453708,
+    "precision": 0.3395061728395062,
+    "recall": 0.024154589371980676,
+    "f1": 0.045100451004510045,
+    "level": 0.0,
+    "notes": 88.0,
+    "energy": 0.005274027119345538,
+    "unstable": 0.0,
+    "played": 10.0
+   },
+   "LecocqCharlesLeJourEtLaNuit": {
+    "ret": 674.3161694800361,
+    "precision": 0.21468926553672316,
+    "recall": 0.013868613138686132,
+    "f1": 0.026054165238258487,
+    "level": 0.0,
+    "notes": 149.0,
+    "energy": 0.00604180453213277,
+    "unstable": 0.0,
+    "played": 20.0
+   },
+   "LefebureWelyLouisJamesAlfredApresLaChass": {
+    "ret": 502.32933554161986,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 359.0,
+    "energy": 0.0058412439576636,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "LindgreenCharlesFirstCourtship": {
+    "ret": 606.1597453499971,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 258.0,
+    "energy": 0.006378633396866565,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "LisztFranzRomanceOublieeS527": {
+    "ret": 601.9365456275219,
+    "precision": 0.6506024096385542,
+    "recall": 0.06801007556675064,
+    "f1": 0.12314709236031927,
+    "level": 0.0,
+    "notes": 48.0,
+    "energy": 0.003434299122546435,
+    "unstable": 0.0,
+    "played": 8.0
+   },
+   "MacchiClaudioRomanzaSenzaParole1": {
+    "ret": 651.4469482846022,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 186.0,
+    "energy": 0.00481651054007682,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "MarcouPaulLeCosaqueOp15": {
+    "ret": 579.3350335989037,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 345.0,
+    "energy": 0.007226949602774812,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "MasonWilliamAPastoralNovelette": {
+    "ret": 690.2300630281534,
+    "precision": 0.1891891891891892,
+    "recall": 0.007731958762886598,
+    "f1": 0.014856738592147152,
+    "level": 0.0,
+    "notes": 137.0,
+    "energy": 0.005410306037542946,
+    "unstable": 0.0,
+    "played": 14.0
+   },
+   "MattheyUlissePensieroOstinato": {
+    "ret": 644.7861692476125,
+    "precision": 0.46551724137931033,
+    "recall": 0.011387600168705188,
+    "f1": 0.022231370934540962,
+    "level": 0.0,
+    "notes": 122.0,
+    "energy": 0.006114598630022922,
+    "unstable": 0.0,
+    "played": 8.0
+   },
+   "MayerlBillyJosephEgyptianSuite": {
+    "ret": 551.6998235913107,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 265.0,
+    "energy": 0.006469375408549386,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "MendelssohnFelixScherzoWoo2": {
+    "ret": 524.2689058182976,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 296.0,
+    "energy": 0.006000203194271322,
+    "unstable": 0.0,
+    "played": 4.0
+   },
+   "MozartWolfgangAmadeusAllegroInCMajorK484": {
+    "ret": 854.8634360520313,
+    "precision": 0.5,
+    "recall": 0.001863932898415657,
+    "f1": 0.0037140204271123487,
+    "level": 0.0,
+    "notes": 266.0,
+    "energy": 0.005323937016773949,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "NegriCesareAlemanaDamore": {
+    "ret": 657.6610114560616,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 211.0,
+    "energy": 0.004095925072667941,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "OkellyJosephEn1795Op52": {
+    "ret": 635.6333014625976,
+    "precision": 0.16666666666666666,
+    "recall": 0.0009199632014719411,
+    "f1": 0.001829826166514181,
+    "level": 0.0,
+    "notes": 240.0,
+    "energy": 0.006132466382931983,
+    "unstable": 0.0,
+    "played": 2.0
+   }
+  },
+  "wuji": {
+   "IsmagilovTimurSpringSketches": {
+    "ret": 825.3903635805868,
+    "precision": 0.4,
+    "recall": 0.0019258545979778526,
+    "f1": 0.003833253473885961,
+    "level": 0.0,
+    "notes": 105.0,
+    "energy": 0.004289281133120002,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "JohnsonCharlesLeslieGoldenSpiderRag": {
+    "ret": 790.7235430964273,
+    "precision": 0.5833333333333334,
+    "recall": 0.005794701986754967,
+    "f1": 0.011475409836065575,
+    "level": 0.0,
+    "notes": 323.0,
+    "energy": 0.007785310728617652,
+    "unstable": 0.0,
+    "played": 3.0
+   },
+   "JoseffyRafaelValseDesDames": {
+    "ret": 718.0072285657276,
+    "precision": 0.22857142857142856,
+    "recall": 0.004132231404958678,
+    "f1": 0.008117706747843734,
+    "level": 0.0,
+    "notes": 174.0,
+    "energy": 0.007496823734924812,
+    "unstable": 0.0,
+    "played": 11.0
+   },
+   "KiefertCarlPastoral": {
+    "ret": 612.2306392434865,
+    "precision": 0.3930885529157667,
+    "recall": 0.06226479644201163,
+    "f1": 0.10750147666863556,
+    "level": 0.0,
+    "notes": 211.0,
+    "energy": 0.011635079425670302,
+    "unstable": 0.0,
+    "played": 55.0
+   },
+   "KleberHenryTheFancyPolka": {
+    "ret": 761.402419720712,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 291.0,
+    "energy": 0.007928593031128554,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "KockKarlMelancholie": {
+    "ret": 718.4156532072374,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 162.0,
+    "energy": 0.0050397414857933686,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "LackTheodoreMenuetDuXviiimeSiecleOp36": {
+    "ret": 636.2935763293901,
+    "precision": 0.3395061728395062,
+    "recall": 0.024390243902439025,
+    "f1": 0.04551096400496483,
+    "level": 0.0,
+    "notes": 86.0,
+    "energy": 0.005164004640191537,
+    "unstable": 0.0,
+    "played": 10.0
+   },
+   "LecocqCharlesLeJourEtLaNuit": {
+    "ret": 747.1569751050588,
+    "precision": 0.4583333333333333,
+    "recall": 0.0090311986863711,
+    "f1": 0.017713365539452495,
+    "level": 0.0,
+    "notes": 131.0,
+    "energy": 0.0039911457644791724,
+    "unstable": 0.0,
+    "played": 5.0
+   },
+   "LefebureWelyLouisJamesAlfredApresLaChass": {
+    "ret": 526.9172213413555,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 278.0,
+    "energy": 0.005267384351065555,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "LindgreenCharlesFirstCourtship": {
+    "ret": 613.8979633846119,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 233.0,
+    "energy": 0.00656803344326438,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "LisztFranzRomanceOublieeS527": {
+    "ret": 786.5037647220793,
+    "precision": 0.1276595744680851,
+    "recall": 0.007556675062972292,
+    "f1": 0.014268727705112963,
+    "level": 0.0,
+    "notes": 48.0,
+    "energy": 0.00270811538210391,
+    "unstable": 0.0,
+    "played": 10.0
+   },
+   "MacchiClaudioRomanzaSenzaParole1": {
+    "ret": 684.2656714400823,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 134.0,
+    "energy": 0.0043655855000273806,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "MarcouPaulLeCosaqueOp15": {
+    "ret": 588.2680916017094,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 285.0,
+    "energy": 0.00727528795718639,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "MasonWilliamAPastoralNovelette": {
+    "ret": 724.609911413778,
+    "precision": 0.07936507936507936,
+    "recall": 0.0020973154362416107,
+    "f1": 0.004086636697997548,
+    "level": 0.0,
+    "notes": 128.0,
+    "energy": 0.0053639214972977635,
+    "unstable": 0.0,
+    "played": 11.0
+   },
+   "MattheyUlissePensieroOstinato": {
+    "ret": 730.7414065775282,
+    "precision": 0.6617647058823529,
+    "recall": 0.02122641509433962,
+    "f1": 0.04113345521023766,
+    "level": 0.0,
+    "notes": 107.0,
+    "energy": 0.004248353662867882,
+    "unstable": 0.0,
+    "played": 7.0
+   },
+   "MayerlBillyJosephEgyptianSuite": {
+    "ret": 602.1561438226424,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 195.0,
+    "energy": 0.004990064838800258,
+    "unstable": 0.0,
+    "played": 0.0
+   },
+   "MendelssohnFelixScherzoWoo2": {
+    "ret": 536.1522520411786,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 265.0,
+    "energy": 0.005561179502729234,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "MozartWolfgangAmadeusAllegroInCMajorK484": {
+    "ret": 854.1775307400255,
+    "precision": 0.5,
+    "recall": 0.0018726591760299626,
+    "f1": 0.0037313432835820895,
+    "level": 0.0,
+    "notes": 265.0,
+    "energy": 0.005303904656170604,
+    "unstable": 0.0,
+    "played": 2.0
+   },
+   "NegriCesareAlemanaDamore": {
+    "ret": 813.1045967886189,
+    "precision": 1.0,
+    "recall": 0.0029498525073746312,
+    "f1": 0.0058823529411764705,
+    "level": 0.0,
+    "notes": 175.0,
+    "energy": 0.0039330044281861674,
+    "unstable": 0.0,
+    "played": 1.0
+   },
+   "OkellyJosephEn1795Op52": {
+    "ret": 632.8238142595036,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "level": 0.0,
+    "notes": 225.0,
+    "energy": 0.0061406077840807614,
+    "unstable": 0.0,
+    "played": 2.0
+   }
+  }
+ }
+}

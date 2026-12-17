@@ -1,6 +1,6 @@
 #!/bin/bash
 # registers runs still in progress once they finish: chopsticks/teacher-v5, flicking/flick-v1 (after a games evaluation)
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; P=.venv/bin/python
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; P=.venv/bin/python
 while pgrep -f continue_v5.sh >/dev/null; do sleep 60; done
 T=runs/teacher_v5/teacher_best.pt; [ -f $T ] || T=runs/teacher_v5/teacher_last.pt
 [ -f $T ] && $P src/ckpt_registry.py register --task chopsticks --tag teacher-v5 --src $T --eval runs/eval_teacher_v5/eval.json --inputs "privileged state (142)" --notes "teacher-v4 continued 4 h from the 5 cm lift stage"

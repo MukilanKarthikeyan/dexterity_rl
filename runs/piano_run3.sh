@@ -3,7 +3,7 @@
 # on time, -1 per wrong key; fingers steered to their next key; wrist 12 mm lower). Two runs side by side:
 #   piano_v3_twinkle: Twinkle (right hand) only, RoboPianist-style, as a check that these hands can play a piece at all
 #   piano_v3:         one policy for all music, random five-finger exercises with the level curriculum
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 $C 8G $P src/piano_render.py --loop runs/piano_v3_twinkle --every 30 > runs/logs/piano_v3_twinkle_renders.log 2>&1 &
 $C 8G $P src/piano_render.py --loop runs/piano_v3 --every 30 > runs/logs/piano_v3_renders.log 2>&1 &
 $C 16G $P src/piano_ppo.py --out runs/piano_v3_twinkle --workers 4 --per_worker 8 --horizon 64 --max_minutes 360 --reward_v p3 --piece twinkle-right > runs/logs/piano_v3_twinkle.log 2>&1 &

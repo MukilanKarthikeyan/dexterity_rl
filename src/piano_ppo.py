@@ -102,13 +102,14 @@ def train(a):
         if it % 100 == 0: torch.save(ck, os.path.join(a.out, f"piano_{it:05d}.pt"))
         torch.save(ck, os.path.join(a.out, "piano_last.pt"))
         if a.max_minutes and row["time_min"] > a.max_minutes: break
+        if a.max_steps and total >= a.max_steps: break
     venv.close()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/piano_v1"); ap.add_argument("--workers", type=int, default=6); ap.add_argument("--per_worker", type=int, default=8)
-    ap.add_argument("--horizon", type=int, default=64); ap.add_argument("--max_minutes", type=float, default=0); ap.add_argument("--reward_v", default="p1")
+    ap.add_argument("--horizon", type=int, default=64); ap.add_argument("--max_minutes", type=float, default=0); ap.add_argument("--max_steps", type=float, default=0); ap.add_argument("--reward_v", default="p1")
     ap.add_argument("--weighted", action="store_true", help="hammer action: loudness from strike speed, too-slow presses are silent")
     ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--gamma", type=float, default=0.99); ap.add_argument("--lam", type=float, default=0.95)
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)

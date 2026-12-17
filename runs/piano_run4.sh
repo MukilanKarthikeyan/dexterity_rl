@@ -4,7 +4,7 @@
 #                  real music too: 30% excerpts from the music21 corpus (Bach chorales, piano pieces, quartet reductions, folk
 #                  tunes; auto-fingered; held-out pieces never trained on), 20% G/A/E scales, 50% five-finger exercises.
 #   piano_v3_cont: the p3 general policy continued for another 8 h (started separately; this script waits for it).
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 $C 8G $P src/piano_render.py --loop runs/piano_v4c --every 30 > runs/logs/piano_v4c_renders.log 2>&1 &
 $C 24G $P src/piano_ppo.py --out runs/piano_v4c --workers 6 --per_worker 8 --horizon 64 --max_minutes 480 --reward_v p4 \
    --p_corpus 0.3 --p_scale 0.2 --init runs/piano_v4/piano_last.pt > runs/logs/piano_v4c.log 2>&1

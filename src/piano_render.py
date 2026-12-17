@@ -172,9 +172,10 @@ if __name__ == "__main__":
     if a.loop:
         done = set()
         while True:
-            cks = sorted(glob.glob(os.path.join(a.loop, "piano_[0-9]*.pt")))
+            # sort by iteration number: a text sort put piano_97000 after piano_100500 and the SAC loops stopped at 97000
+            cks = sorted(glob.glob(os.path.join(a.loop, "piano_[0-9]*.pt")), key=lambda f: int(os.path.basename(f)[6:-3]))
             if cks and cks[-1] not in done:
-                ck = cks[-1]; done.add(ck); it = os.path.basename(ck)[6:11]
+                ck = cks[-1]; done.add(ck); it = os.path.basename(ck)[6:-3]
                 try: render(ck, os.path.join(a.loop, "renders", f"it{it}"), a.piece, a.slow, not a.no_video)
                 except Exception as e: print("render failed", ck, e, flush=True)
             last = os.path.join(a.loop, "piano_last.pt")

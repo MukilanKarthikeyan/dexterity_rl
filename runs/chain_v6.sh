@@ -1,6 +1,6 @@
 #!/bin/bash
 # 1) camera student distilled from teacher-v5 (171 min); 2) teacher v6 = teacher-v5 + drop/slip penalties. Each evaluated and registered.
-cd /home/mukilan/chopsticks; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python; T5=checkpoints/chopsticks/teacher-v5.pt
+cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python; T5=checkpoints/chopsticks/teacher-v5.pt
 echo "distill start $(date)"
 $C 60G $P src/distill.py --teacher $T5 --out runs/student_v5 --max_minutes 150 > runs/logs/student_v5.log 2>&1
 S=runs/student_v5/student_best.pt; [ -f $S ] || S=runs/student_v5/student_last.pt

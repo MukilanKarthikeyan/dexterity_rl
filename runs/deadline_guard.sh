@@ -4,7 +4,7 @@
 # Order: wrapper scripts first (so they cannot start a next stage), then the python jobs (SIGTERM, then SIGKILL).
 # ppo.py / piano_ppo.py save *_last.pt every iteration, so a stop loses at most one iteration.
 U=$(id -un)
-LOG=/home/mukilan/chopsticks/runs/logs/deadline_guard.log
+LOG=/home/mukilan/dexterity_rl/runs/logs/deadline_guard.log
 echo "=== deadline guard $(date)" >> $LOG
 pat_sh='bash (\./)?runs/[A-Za-z0-9_./-]+\.sh'
 pat_py='python[0-9.]* (-u )?src/[A-Za-z0-9_]*(ppo|train|distill|student|render|eval|ablation|pickup)[A-Za-z0-9_]*\.py'

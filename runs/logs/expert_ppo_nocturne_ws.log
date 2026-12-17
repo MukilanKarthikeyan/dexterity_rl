@@ -1,0 +1,905 @@
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+WARNINGimpratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+alue
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v
+alue
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+WARNINGimpratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+alue
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v
+alue
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+WARNINGimpratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+alue
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent v
+alue
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+iter=0 steps=3072 time_min=0.0677 fps=757 episodes=2 ret=-2.97 value_loss=51 kl=151 std=0.219 f1=0 precision=0 recall=0 energy=0.0824 notes=0 right_finger=0 fingers_used=0 level=0 n_cur=2 unstable=0
+iter=10 steps=33792 time_min=0.671 fps=839 episodes=48 ret=613 value_loss=2.53 kl=0.0318 std=0.219 f1=0.597 precision=0.593 recall=0.618 energy=0.0468 notes=13.3 right_finger=0.284 fingers_used=4.35 level=0 n_cur=48 unstable=0
+iter=20 steps=64512 time_min=1.27 fps=844 episodes=48 ret=613 value_loss=10.7 kl=0.0212 std=0.219 f1=0.597 precision=0.593 recall=0.618 energy=0.0468 notes=13.3 right_finger=0.284 fingers_used=4.35 level=0 n_cur=48 unstable=0
+iter=30 steps=95232 time_min=1.89 fps=838 episodes=50 ret=613 value_loss=6.92 kl=0.0183 std=0.219 f1=0.578 precision=0.583 recall=0.597 energy=0.0474 notes=17.4 right_finger=0.282 fingers_used=4.52 level=0 n_cur=50 unstable=0
+iter=40 steps=125952 time_min=2.46 fps=852 episodes=96 ret=629 value_loss=8.13 kl=0.028 std=0.219 f1=0.362 precision=0.475 recall=0.348 energy=0.0543 notes=65.1 right_finger=0.255 fingers_used=6.38 level=0 n_cur=96 unstable=0
+iter=50 steps=156672 time_min=3.08 fps=847 episodes=96 ret=629 value_loss=5.12 kl=0.0359 std=0.219 f1=0.362 precision=0.475 recall=0.348 energy=0.0543 notes=65.1 right_finger=0.255 fingers_used=6.38 level=0 n_cur=96 unstable=0
+iter=60 steps=187392 time_min=3.7 fps=844 episodes=98 ret=630 value_loss=4.19 kl=0.0207 std=0.219 f1=0.358 precision=0.473 recall=0.343 energy=0.0544 notes=66.2 right_finger=0.253 fingers_used=6.4 level=0 n_cur=98 unstable=0
+iter=70 steps=218112 time_min=4.27 fps=852 episodes=144 ret=641 value_loss=6.12 kl=0.0131 std=0.219 f1=0.284 precision=0.442 recall=0.258 energy=0.0566 notes=82.4 right_finger=0.242 fingers_used=7.08 level=0 n_cur=144 unstable=0
+iter=80 steps=248832 time_min=4.9 fps=847 episodes=144 ret=641 value_loss=3.66 kl=0.0201 std=0.219 f1=0.284 precision=0.442 recall=0.258 energy=0.0566 notes=82.4 right_finger=0.242 fingers_used=7.08 level=0 n_cur=144 unstable=0
+iter=90 steps=279552 time_min=5.51 fps=845 episodes=156 ret=644 value_loss=3.57 kl=0.021 std=0.219 f1=0.271 precision=0.438 recall=0.243 energy=0.0569 notes=85.1 right_finger=0.24 fingers_used=7.15 level=0 n_cur=156 unstable=0
+iter=100 steps=310272 time_min=6.07 fps=852 episodes=192 ret=658 value_loss=5 kl=0.0169 std=0.219 f1=0.244 precision=0.431 recall=0.211 energy=0.0575 notes=91.1 right_finger=0.242 fingers_used=7.38 level=0 n_cur=192 unstable=0
+iter=110 steps=340992 time_min=6.7 fps=848 episodes=192 ret=658 value_loss=5.35 kl=0.0202 std=0.219 f1=0.244 precision=0.431 recall=0.211 energy=0.0575 notes=91.1 right_finger=0.242 fingers_used=7.38 level=0 n_cur=192 unstable=0
+iter=120 steps=371712 time_min=7.32 fps=847 episodes=239 ret=675 value_loss=0.903 kl=0.0166 std=0.219 f1=0.222 precision=0.431 recall=0.185 energy=0.0578 notes=96.2 right_finger=0.242 fingers_used=7.57 level=0 n_cur=239 unstable=0
+iter=130 steps=402432 time_min=7.89 fps=850 episodes=240 ret=676 value_loss=3 kl=0.0235 std=0.219 f1=0.221 precision=0.431 recall=0.185 energy=0.0578 notes=96.3 right_finger=0.242 fingers_used=7.58 level=0 n_cur=240 unstable=0
+iter=140 steps=433152 time_min=8.52 fps=848 episodes=240 ret=676 value_loss=4.27 kl=0.0147 std=0.219 f1=0.221 precision=0.431 recall=0.185 energy=0.0578 notes=96.3 right_finger=0.242 fingers_used=7.58 level=0 n_cur=240 unstable=0
+iter=150 steps=463872 time_min=9.11 fps=848 episodes=288 ret=690 value_loss=0.502 kl=0.0407 std=0.219 f1=0.206 precision=0.431 recall=0.167 energy=0.0579 notes=99.7 right_finger=0.243 fingers_used=7.72 level=0 n_cur=288 unstable=0
+iter=160 steps=494592 time_min=9.71 fps=849 episodes=288 ret=690 value_loss=3.25 kl=0.0235 std=0.219 f1=0.206 precision=0.431 recall=0.167 energy=0.0579 notes=99.7 right_finger=0.243 fingers_used=7.72 level=0 n_cur=288 unstable=0
+iter=170 steps=525312 time_min=10.3 fps=848 episodes=290 ret=691 value_loss=5.48 kl=0.0108 std=0.219 f1=0.206 precision=0.43 recall=0.166 energy=0.0579 notes=99.8 right_finger=0.243 fingers_used=7.73 level=0 n_cur=290 unstable=0
+iter=180 steps=556032 time_min=10.9 fps=850 episodes=336 ret=706 value_loss=2.06 kl=0.0206 std=0.219 f1=0.197 precision=0.435 recall=0.155 energy=0.0579 notes=102 right_finger=0.242 fingers_used=7.85 level=0 n_cur=336 unstable=0
+iter=190 steps=586752 time_min=11.5 fps=850 episodes=336 ret=706 value_loss=3 kl=0.0281 std=0.219 f1=0.197 precision=0.435 recall=0.155 energy=0.0579 notes=102 right_finger=0.242 fingers_used=7.85 level=0 n_cur=336 unstable=0
+iter=200 steps=617472 time_min=12.1 fps=848 episodes=338 ret=707 value_loss=2.92 kl=0.0241 std=0.219 f1=0.197 precision=0.435 recall=0.155 energy=0.0579 notes=102 right_finger=0.242 fingers_used=7.86 level=0 n_cur=338 unstable=0
+iter=210 steps=648192 time_min=12.7 fps=851 episodes=384 ret=725 value_loss=14.1 kl=0.00987 std=0.219 f1=0.191 precision=0.443 recall=0.147 energy=0.0578 notes=104 right_finger=0.243 fingers_used=7.95 level=0 n_cur=384 unstable=0
+iter=220 steps=678912 time_min=13.3 fps=850 episodes=384 ret=725 value_loss=4.79 kl=0.0201 std=0.219 f1=0.191 precision=0.443 recall=0.147 energy=0.0578 notes=104 right_finger=0.243 fingers_used=7.95 level=0 n_cur=384 unstable=0
+iter=230 steps=709632 time_min=13.9 fps=849 episodes=388 ret=726 value_loss=2.74 kl=0.0139 std=0.219 f1=0.191 precision=0.443 recall=0.146 energy=0.0578 notes=104 right_finger=0.243 fingers_used=7.94 level=0 n_cur=388 unstable=0
+iter=240 steps=740352 time_min=14.5 fps=851 episodes=432 ret=744 value_loss=2.47 kl=0.0146 std=0.219 f1=0.187 precision=0.452 recall=0.141 energy=0.0576 notes=105 right_finger=0.245 fingers_used=7.99 level=0 n_cur=432 unstable=0
+iter=250 steps=771072 time_min=15.1 fps=850 episodes=432 ret=744 value_loss=5.12 kl=0.0184 std=0.219 f1=0.187 precision=0.452 recall=0.141 energy=0.0576 notes=105 right_finger=0.245 fingers_used=7.99 level=0 n_cur=432 unstable=0
+iter=260 steps=801792 time_min=15.7 fps=850 episodes=469 ret=757 value_loss=2.92 kl=0.0145 std=0.219 f1=0.185 precision=0.458 recall=0.137 energy=0.0575 notes=106 right_finger=0.246 fingers_used=8.02 level=0 n_cur=469 unstable=0
+iter=270 steps=832512 time_min=16.3 fps=852 episodes=480 ret=761 value_loss=3.54 kl=0.0186 std=0.219 f1=0.185 precision=0.461 recall=0.136 energy=0.0574 notes=107 right_finger=0.246 fingers_used=8.03 level=0 n_cur=480 unstable=0
+iter=280 steps=863232 time_min=16.9 fps=850 episodes=480 ret=761 value_loss=2.52 kl=0.0205 std=0.219 f1=0.185 precision=0.461 recall=0.136 energy=0.0574 notes=107 right_finger=0.246 fingers_used=8.03 level=0 n_cur=480 unstable=0
+iter=290 steps=893952 time_min=17.5 fps=851 episodes=528 ret=778 value_loss=0.381 kl=0.0148 std=0.219 f1=0.183 precision=0.47 recall=0.133 energy=0.0572 notes=108 right_finger=0.247 fingers_used=8.05 level=0 n_cur=528 unstable=0
+iter=300 steps=924672 time_min=18.1 fps=852 episodes=528 ret=778 value_loss=2.78 kl=0.0178 std=0.219 f1=0.183 precision=0.47 recall=0.133 energy=0.0572 notes=108 right_finger=0.247 fingers_used=8.05 level=0 n_cur=528 unstable=0
+iter=310 steps=955392 time_min=18.7 fps=851 episodes=530 ret=778 value_loss=5.7 kl=0.0119 std=0.219 f1=0.183 precision=0.471 recall=0.133 energy=0.0572 notes=108 right_finger=0.247 fingers_used=8.04 level=0 n_cur=530 unstable=0
+iter=320 steps=986112 time_min=19.3 fps=852 episodes=576 ret=793 value_loss=0.338 kl=0.0205 std=0.218 f1=0.182 precision=0.48 recall=0.13 energy=0.057 notes=108 right_finger=0.25 fingers_used=8.05 level=0 n_cur=576 unstable=0
+iter=330 steps=1016832 time_min=19.9 fps=852 episodes=576 ret=793 value_loss=2.2 kl=0.017 std=0.218 f1=0.182 precision=0.48 recall=0.13 energy=0.057 notes=108 right_finger=0.25 fingers_used=8.05 level=0 n_cur=576 unstable=0
+iter=340 steps=1047552 time_min=20.5 fps=851 episodes=578 ret=793 value_loss=4.55 kl=0.016 std=0.218 f1=0.182 precision=0.481 recall=0.13 energy=0.057 notes=108 right_finger=0.25 fingers_used=8.05 level=0 n_cur=578 unstable=0
+iter=350 steps=1078272 time_min=21.1 fps=853 episodes=624 ret=807 value_loss=12.3 kl=0.0281 std=0.218 f1=0.181 precision=0.49 recall=0.127 energy=0.0567 notes=109 right_finger=0.253 fingers_used=8.06 level=0 n_cur=624 unstable=0
+iter=360 steps=1108992 time_min=21.7 fps=852 episodes=624 ret=807 value_loss=3.8 kl=0.0167 std=0.218 f1=0.181 precision=0.49 recall=0.127 energy=0.0567 notes=109 right_finger=0.253 fingers_used=8.06 level=0 n_cur=624 unstable=0
+iter=370 steps=1139712 time_min=22.3 fps=852 episodes=626 ret=808 value_loss=3.3 kl=0.0168 std=0.218 f1=0.181 precision=0.49 recall=0.127 energy=0.0567 notes=109 right_finger=0.253 fingers_used=8.06 level=0 n_cur=626 unstable=0
+iter=380 steps=1170432 time_min=22.8 fps=854 episodes=672 ret=820 value_loss=6.88 kl=0.0152 std=0.218 f1=0.18 precision=0.498 recall=0.125 energy=0.0565 notes=110 right_finger=0.255 fingers_used=8.06 level=0 n_cur=672 unstable=0
+iter=390 steps=1201152 time_min=23.5 fps=853 episodes=672 ret=820 value_loss=6.87 kl=0.0163 std=0.218 f1=0.18 precision=0.498 recall=0.125 energy=0.0565 notes=110 right_finger=0.255 fingers_used=8.06 level=0 n_cur=672 unstable=0
+iter=400 steps=1231872 time_min=24.1 fps=852 episodes=683 ret=822 value_loss=3.46 kl=0.0201 std=0.218 f1=0.18 precision=0.5 recall=0.125 energy=0.0565 notes=110 right_finger=0.256 fingers_used=8.06 level=0 n_cur=683 unstable=0
+iter=410 steps=1262592 time_min=24.6 fps=854 episodes=720 ret=832 value_loss=7.56 kl=0.0121 std=0.218 f1=0.18 precision=0.507 recall=0.124 energy=0.0563 notes=110 right_finger=0.257 fingers_used=8.07 level=0 n_cur=720 unstable=0
+iter=420 steps=1293312 time_min=25.3 fps=853 episodes=720 ret=832 value_loss=2.48 kl=0.0219 std=0.218 f1=0.18 precision=0.507 recall=0.124 energy=0.0563 notes=110 right_finger=0.257 fingers_used=8.07 level=0 n_cur=720 unstable=0
+iter=430 steps=1324032 time_min=25.9 fps=853 episodes=766 ret=843 value_loss=0.836 kl=0.0134 std=0.218 f1=0.18 precision=0.515 recall=0.122 energy=0.0562 notes=110 right_finger=0.26 fingers_used=8.05 level=0 n_cur=766 unstable=0
+iter=440 steps=1354752 time_min=26.4 fps=854 episodes=768 ret=843 value_loss=3.65 kl=0.0127 std=0.218 f1=0.18 precision=0.515 recall=0.122 energy=0.0562 notes=111 right_finger=0.26 fingers_used=8.05 level=0 n_cur=768 unstable=0
+iter=450 steps=1385472 time_min=27.1 fps=853 episodes=768 ret=843 value_loss=3.17 kl=0.0175 std=0.218 f1=0.18 precision=0.515 recall=0.122 energy=0.0562 notes=111 right_finger=0.26 fingers_used=8.05 level=0 n_cur=768 unstable=0
+iter=460 steps=1416192 time_min=27.7 fps=853 episodes=800 ret=863 value_loss=0.683 kl=0.0141 std=0.218 f1=0.174 precision=0.523 recall=0.114 energy=0.056 notes=113 right_finger=0.263 fingers_used=8.12 level=0 n_cur=800 unstable=0
+iter=470 steps=1446912 time_min=28.3 fps=853 episodes=800 ret=863 value_loss=2.59 kl=0.0161 std=0.218 f1=0.174 precision=0.523 recall=0.114 energy=0.056 notes=113 right_finger=0.263 fingers_used=8.12 level=0 n_cur=800 unstable=0
+iter=480 steps=1477632 time_min=28.9 fps=853 episodes=800 ret=864 value_loss=4.96 kl=0.0133 std=0.218 f1=0.173 precision=0.523 recall=0.112 energy=0.056 notes=113 right_finger=0.263 fingers_used=8.13 level=0 n_cur=800 unstable=0
+iter=490 steps=1508352 time_min=29.5 fps=853 episodes=800 ret=887 value_loss=2.42 kl=0.0151 std=0.218 f1=0.158 precision=0.532 recall=0.093 energy=0.0562 notes=117 right_finger=0.264 fingers_used=8.27 level=0 n_cur=800 unstable=0
+iter=500 steps=1539072 time_min=30.1 fps=853 episodes=800 ret=887 value_loss=2.25 kl=0.0145 std=0.218 f1=0.158 precision=0.532 recall=0.093 energy=0.0562 notes=117 right_finger=0.264 fingers_used=8.27 level=0 n_cur=800 unstable=0
+iter=510 steps=1569792 time_min=30.7 fps=853 episodes=800 ret=888 value_loss=2.8 kl=0.0262 std=0.218 f1=0.158 precision=0.533 recall=0.0931 energy=0.0561 notes=117 right_finger=0.265 fingers_used=8.27 level=0 n_cur=800 unstable=0
+iter=520 steps=1600512 time_min=31.3 fps=853 episodes=800 ret=912 value_loss=36.4 kl=0.00957 std=0.218 f1=0.163 precision=0.551 recall=0.0955 energy=0.0556 notes=117 right_finger=0.268 fingers_used=8.25 level=0 n_cur=800 unstable=0
+iter=530 steps=1631232 time_min=31.9 fps=853 episodes=800 ret=912 value_loss=4.71 kl=0.0129 std=0.218 f1=0.163 precision=0.551 recall=0.0955 energy=0.0556 notes=117 right_finger=0.268 fingers_used=8.25 level=0 n_cur=800 unstable=0
+iter=540 steps=1661952 time_min=32.5 fps=852 episodes=800 ret=914 value_loss=4.43 kl=0.014 std=0.218 f1=0.163 precision=0.553 recall=0.0957 energy=0.0555 notes=117 right_finger=0.269 fingers_used=8.25 level=0 n_cur=800 unstable=0
+iter=550 steps=1692672 time_min=33.1 fps=853 episodes=800 ret=937 value_loss=11.1 kl=0.0112 std=0.218 f1=0.167 precision=0.571 recall=0.0982 energy=0.055 notes=117 right_finger=0.273 fingers_used=8.2 level=0 n_cur=800 unstable=0
+iter=560 steps=1723392 time_min=33.7 fps=852 episodes=800 ret=937 value_loss=4.68 kl=0.0135 std=0.218 f1=0.167 precision=0.571 recall=0.0982 energy=0.055 notes=117 right_finger=0.273 fingers_used=8.2 level=0 n_cur=800 unstable=0
+iter=570 steps=1754112 time_min=34.4 fps=851 episodes=800 ret=953 value_loss=3.18 kl=0.0173 std=0.218 f1=0.171 precision=0.583 recall=0.1 energy=0.0547 notes=117 right_finger=0.276 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=580 steps=1784832 time_min=34.9 fps=851 episodes=800 ret=958 value_loss=3.64 kl=0.0218 std=0.218 f1=0.172 precision=0.588 recall=0.101 energy=0.0546 notes=117 right_finger=0.277 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=590 steps=1815552 time_min=35.6 fps=850 episodes=800 ret=958 value_loss=2.74 kl=0.0184 std=0.218 f1=0.172 precision=0.588 recall=0.101 energy=0.0546 notes=117 right_finger=0.277 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=600 steps=1846272 time_min=36.2 fps=850 episodes=800 ret=978 value_loss=1.28 kl=0.0206 std=0.218 f1=0.177 precision=0.602 recall=0.104 energy=0.0542 notes=117 right_finger=0.279 fingers_used=8.1 level=0 n_cur=800 unstable=0
+iter=610 steps=1876992 time_min=36.8 fps=850 episodes=800 ret=978 value_loss=2.67 kl=0.0159 std=0.218 f1=0.177 precision=0.602 recall=0.104 energy=0.0542 notes=117 right_finger=0.279 fingers_used=8.1 level=0 n_cur=800 unstable=0
+iter=620 steps=1907712 time_min=37.4 fps=850 episodes=800 ret=979 value_loss=4.74 kl=0.0158 std=0.218 f1=0.177 precision=0.603 recall=0.104 energy=0.0541 notes=117 right_finger=0.279 fingers_used=8.1 level=0 n_cur=800 unstable=0
+iter=630 steps=1938432 time_min=38 fps=850 episodes=800 ret=999 value_loss=0.874 kl=0.0182 std=0.218 f1=0.182 precision=0.619 recall=0.107 energy=0.0537 notes=117 right_finger=0.281 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=640 steps=1969152 time_min=38.6 fps=849 episodes=800 ret=999 value_loss=2.84 kl=0.0157 std=0.218 f1=0.182 precision=0.619 recall=0.107 energy=0.0537 notes=117 right_finger=0.281 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=650 steps=1999872 time_min=39.3 fps=849 episodes=800 ret=1e+03 value_loss=4.68 kl=0.0139 std=0.218 f1=0.183 precision=0.62 recall=0.107 energy=0.0537 notes=117 right_finger=0.282 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=660 steps=2030592 time_min=39.9 fps=849 episodes=800 ret=1.02e+03 value_loss=10.3 kl=0.0164 std=0.218 f1=0.188 precision=0.635 recall=0.11 energy=0.0533 notes=117 right_finger=0.285 fingers_used=7.97 level=0 n_cur=800 unstable=0
+iter=670 steps=2061312 time_min=40.5 fps=849 episodes=800 ret=1.02e+03 value_loss=3.69 kl=0.016 std=0.218 f1=0.188 precision=0.635 recall=0.11 energy=0.0533 notes=117 right_finger=0.285 fingers_used=7.97 level=0 n_cur=800 unstable=0
+iter=680 steps=2092032 time_min=41.1 fps=848 episodes=800 ret=1.02e+03 value_loss=3.2 kl=0.0223 std=0.218 f1=0.188 precision=0.636 recall=0.11 energy=0.0533 notes=117 right_finger=0.285 fingers_used=7.97 level=0 n_cur=800 unstable=0
+iter=690 steps=2122752 time_min=41.7 fps=849 episodes=800 ret=1.03e+03 value_loss=15.5 kl=0.012 std=0.218 f1=0.193 precision=0.649 recall=0.113 energy=0.053 notes=117 right_finger=0.288 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=700 steps=2153472 time_min=42.3 fps=848 episodes=800 ret=1.03e+03 value_loss=5.21 kl=0.0116 std=0.218 f1=0.193 precision=0.649 recall=0.113 energy=0.053 notes=117 right_finger=0.288 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=710 steps=2184192 time_min=43 fps=847 episodes=800 ret=1.04e+03 value_loss=3.23 kl=0.0212 std=0.218 f1=0.194 precision=0.652 recall=0.114 energy=0.0529 notes=117 right_finger=0.288 fingers_used=7.9 level=0 n_cur=800 unstable=0
+iter=720 steps=2214912 time_min=43.5 fps=848 episodes=800 ret=1.05e+03 value_loss=6.65 kl=0.015 std=0.218 f1=0.198 precision=0.663 recall=0.117 energy=0.0526 notes=117 right_finger=0.288 fingers_used=7.86 level=0 n_cur=800 unstable=0
+iter=730 steps=2245632 time_min=44.2 fps=847 episodes=800 ret=1.05e+03 value_loss=4.48 kl=0.0133 std=0.218 f1=0.198 precision=0.663 recall=0.117 energy=0.0526 notes=117 right_finger=0.288 fingers_used=7.86 level=0 n_cur=800 unstable=0
+iter=740 steps=2276352 time_min=44.8 fps=847 episodes=800 ret=1.06e+03 value_loss=1.54 kl=0.0221 std=0.218 f1=0.203 precision=0.675 recall=0.12 energy=0.0523 notes=117 right_finger=0.289 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=750 steps=2307072 time_min=45.4 fps=847 episodes=800 ret=1.06e+03 value_loss=2.81 kl=0.0288 std=0.218 f1=0.203 precision=0.675 recall=0.12 energy=0.0523 notes=117 right_finger=0.289 fingers_used=7.8 level=0 n_cur=800 unstable=0
+iter=760 steps=2337792 time_min=46 fps=847 episodes=800 ret=1.06e+03 value_loss=2.71 kl=0.0152 std=0.218 f1=0.203 precision=0.675 recall=0.12 energy=0.0523 notes=117 right_finger=0.289 fingers_used=7.8 level=0 n_cur=800 unstable=0
+iter=770 steps=2368512 time_min=46.6 fps=847 episodes=800 ret=1.08e+03 value_loss=1 kl=0.0742 std=0.218 f1=0.208 precision=0.685 recall=0.123 energy=0.052 notes=117 right_finger=0.29 fingers_used=7.76 level=0 n_cur=800 unstable=0
+iter=780 steps=2399232 time_min=47.2 fps=847 episodes=800 ret=1.08e+03 value_loss=2.79 kl=0.0169 std=0.218 f1=0.208 precision=0.685 recall=0.123 energy=0.052 notes=117 right_finger=0.29 fingers_used=7.76 level=0 n_cur=800 unstable=0
+iter=790 steps=2429952 time_min=47.8 fps=847 episodes=800 ret=1.08e+03 value_loss=4.95 kl=0.0115 std=0.218 f1=0.208 precision=0.686 recall=0.123 energy=0.052 notes=117 right_finger=0.29 fingers_used=7.76 level=0 n_cur=800 unstable=0
+iter=800 steps=2460672 time_min=48.4 fps=847 episodes=800 ret=1.09e+03 value_loss=8.35 kl=0.0192 std=0.217 f1=0.214 precision=0.695 recall=0.127 energy=0.0517 notes=117 right_finger=0.29 fingers_used=7.71 level=0 n_cur=800 unstable=0
+iter=810 steps=2491392 time_min=49 fps=847 episodes=800 ret=1.09e+03 value_loss=2.32 kl=0.021 std=0.217 f1=0.214 precision=0.695 recall=0.127 energy=0.0517 notes=117 right_finger=0.29 fingers_used=7.71 level=0 n_cur=800 unstable=0
+iter=820 steps=2522112 time_min=49.6 fps=847 episodes=800 ret=1.09e+03 value_loss=2.78 kl=0.0158 std=0.217 f1=0.214 precision=0.696 recall=0.127 energy=0.0517 notes=117 right_finger=0.291 fingers_used=7.71 level=0 n_cur=800 unstable=0
+iter=830 steps=2552832 time_min=50.2 fps=848 episodes=800 ret=1.1e+03 value_loss=52.8 kl=0.0138 std=0.217 f1=0.22 precision=0.705 recall=0.13 energy=0.0515 notes=117 right_finger=0.29 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=840 steps=2583552 time_min=50.8 fps=848 episodes=800 ret=1.1e+03 value_loss=4.18 kl=0.0131 std=0.217 f1=0.22 precision=0.705 recall=0.13 energy=0.0515 notes=117 right_finger=0.29 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=850 steps=2614272 time_min=51.4 fps=847 episodes=800 ret=1.1e+03 value_loss=4.65 kl=0.0121 std=0.217 f1=0.22 precision=0.706 recall=0.131 energy=0.0515 notes=117 right_finger=0.29 fingers_used=7.65 level=0 n_cur=800 unstable=0
+iter=860 steps=2644992 time_min=52 fps=848 episodes=800 ret=1.12e+03 value_loss=15.9 kl=0.0103 std=0.217 f1=0.225 precision=0.714 recall=0.134 energy=0.0512 notes=117 right_finger=0.29 fingers_used=7.61 level=0 n_cur=800 unstable=0
+iter=870 steps=2675712 time_min=52.6 fps=848 episodes=800 ret=1.12e+03 value_loss=4.23 kl=0.0104 std=0.217 f1=0.225 precision=0.714 recall=0.134 energy=0.0512 notes=117 right_finger=0.29 fingers_used=7.61 level=0 n_cur=800 unstable=0
+iter=880 steps=2706432 time_min=53.2 fps=847 episodes=800 ret=1.12e+03 value_loss=4.6 kl=0.0159 std=0.217 f1=0.229 precision=0.719 recall=0.136 energy=0.051 notes=117 right_finger=0.292 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=890 steps=2737152 time_min=53.8 fps=848 episodes=800 ret=1.13e+03 value_loss=4.04 kl=0.016 std=0.217 f1=0.231 precision=0.721 recall=0.137 energy=0.0509 notes=117 right_finger=0.291 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=900 steps=2767872 time_min=54.4 fps=848 episodes=800 ret=1.13e+03 value_loss=1.7 kl=0.0145 std=0.217 f1=0.231 precision=0.721 recall=0.137 energy=0.0509 notes=117 right_finger=0.291 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=910 steps=2798592 time_min=55 fps=848 episodes=800 ret=1.14e+03 value_loss=0.807 kl=0.0104 std=0.217 f1=0.236 precision=0.728 recall=0.141 energy=0.0506 notes=117 right_finger=0.291 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=920 steps=2829312 time_min=55.6 fps=848 episodes=800 ret=1.14e+03 value_loss=2.4 kl=0.0174 std=0.217 f1=0.236 precision=0.728 recall=0.141 energy=0.0506 notes=117 right_finger=0.291 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=930 steps=2860032 time_min=56.2 fps=848 episodes=800 ret=1.14e+03 value_loss=3.06 kl=0.0154 std=0.217 f1=0.236 precision=0.728 recall=0.141 energy=0.0506 notes=117 right_finger=0.29 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=940 steps=2890752 time_min=56.8 fps=848 episodes=800 ret=1.15e+03 value_loss=0.59 kl=0.00998 std=0.217 f1=0.24 precision=0.734 recall=0.144 energy=0.0504 notes=117 right_finger=0.29 fingers_used=7.48 level=0 n_cur=800 unstable=0
+iter=950 steps=2921472 time_min=57.4 fps=848 episodes=800 ret=1.15e+03 value_loss=2.11 kl=0.0151 std=0.217 f1=0.24 precision=0.734 recall=0.144 energy=0.0504 notes=117 right_finger=0.29 fingers_used=7.48 level=0 n_cur=800 unstable=0
+iter=960 steps=2952192 time_min=58.1 fps=848 episodes=800 ret=1.15e+03 value_loss=3.44 kl=0.0148 std=0.217 f1=0.24 precision=0.734 recall=0.144 energy=0.0504 notes=117 right_finger=0.29 fingers_used=7.48 level=0 n_cur=800 unstable=0
+iter=970 steps=2982912 time_min=58.6 fps=848 episodes=800 ret=1.16e+03 value_loss=12.8 kl=0.0152 std=0.217 f1=0.245 precision=0.739 recall=0.147 energy=0.0501 notes=117 right_finger=0.29 fingers_used=7.44 level=0 n_cur=800 unstable=0
+iter=980 steps=3013632 time_min=59.2 fps=848 episodes=800 ret=1.16e+03 value_loss=3.45 kl=0.0206 std=0.217 f1=0.245 precision=0.739 recall=0.147 energy=0.0501 notes=117 right_finger=0.29 fingers_used=7.44 level=0 n_cur=800 unstable=0
+iter=990 steps=3044352 time_min=59.9 fps=847 episodes=800 ret=1.16e+03 value_loss=2.7 kl=0.0191 std=0.217 f1=0.245 precision=0.739 recall=0.147 energy=0.0501 notes=117 right_finger=0.29 fingers_used=7.44 level=0 n_cur=800 unstable=0
+iter=1000 steps=3075072 time_min=60.4 fps=848 episodes=800 ret=1.16e+03 value_loss=15.3 kl=0.0139 std=0.217 f1=0.249 precision=0.742 recall=0.15 energy=0.0499 notes=117 right_finger=0.292 fingers_used=7.43 level=0 n_cur=800 unstable=0
+iter=1010 steps=3105792 time_min=61.1 fps=848 episodes=800 ret=1.16e+03 value_loss=5.98 kl=0.0191 std=0.217 f1=0.249 precision=0.742 recall=0.15 energy=0.0499 notes=117 right_finger=0.292 fingers_used=7.43 level=0 n_cur=800 unstable=0
+iter=1020 steps=3136512 time_min=61.7 fps=847 episodes=800 ret=1.17e+03 value_loss=3.62 kl=0.0144 std=0.217 f1=0.25 precision=0.743 recall=0.15 energy=0.0498 notes=117 right_finger=0.292 fingers_used=7.42 level=0 n_cur=800 unstable=0
+iter=1030 steps=3167232 time_min=62.3 fps=848 episodes=800 ret=1.17e+03 value_loss=6.03 kl=0.0134 std=0.217 f1=0.254 precision=0.746 recall=0.153 energy=0.0497 notes=117 right_finger=0.293 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1040 steps=3197952 time_min=62.9 fps=847 episodes=800 ret=1.17e+03 value_loss=2.9 kl=0.0173 std=0.217 f1=0.254 precision=0.746 recall=0.153 energy=0.0497 notes=117 right_finger=0.293 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1050 steps=3228672 time_min=63.5 fps=847 episodes=800 ret=1.18e+03 value_loss=1.05 kl=0.00962 std=0.217 f1=0.258 precision=0.752 recall=0.156 energy=0.0494 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1060 steps=3259392 time_min=64.1 fps=848 episodes=800 ret=1.18e+03 value_loss=2.62 kl=0.0182 std=0.217 f1=0.258 precision=0.752 recall=0.156 energy=0.0494 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1070 steps=3290112 time_min=64.7 fps=847 episodes=800 ret=1.18e+03 value_loss=1.92 kl=0.0148 std=0.217 f1=0.258 precision=0.752 recall=0.156 energy=0.0494 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1080 steps=3320832 time_min=65.3 fps=848 episodes=800 ret=1.19e+03 value_loss=0.897 kl=0.00916 std=0.217 f1=0.263 precision=0.759 recall=0.159 energy=0.0492 notes=117 right_finger=0.295 fingers_used=7.38 level=0 n_cur=800 unstable=0
+iter=1090 steps=3351552 time_min=65.9 fps=848 episodes=800 ret=1.19e+03 value_loss=2.48 kl=0.0159 std=0.217 f1=0.263 precision=0.759 recall=0.159 energy=0.0492 notes=117 right_finger=0.295 fingers_used=7.38 level=0 n_cur=800 unstable=0
+iter=1100 steps=3382272 time_min=66.5 fps=848 episodes=800 ret=1.19e+03 value_loss=3.14 kl=0.0178 std=0.217 f1=0.263 precision=0.759 recall=0.159 energy=0.0492 notes=117 right_finger=0.296 fingers_used=7.38 level=0 n_cur=800 unstable=0
+iter=1110 steps=3412992 time_min=67.1 fps=848 episodes=800 ret=1.2e+03 value_loss=6.5 kl=0.0186 std=0.217 f1=0.266 precision=0.762 recall=0.161 energy=0.049 notes=117 right_finger=0.295 fingers_used=7.39 level=0 n_cur=800 unstable=0
+iter=1120 steps=3443712 time_min=67.7 fps=848 episodes=800 ret=1.2e+03 value_loss=2.51 kl=0.0193 std=0.217 f1=0.266 precision=0.762 recall=0.161 energy=0.049 notes=117 right_finger=0.295 fingers_used=7.39 level=0 n_cur=800 unstable=0
+iter=1130 steps=3474432 time_min=68.3 fps=847 episodes=800 ret=1.2e+03 value_loss=1.92 kl=0.0164 std=0.217 f1=0.266 precision=0.762 recall=0.162 energy=0.049 notes=117 right_finger=0.295 fingers_used=7.38 level=0 n_cur=800 unstable=0
+iter=1140 steps=3505152 time_min=68.9 fps=848 episodes=800 ret=1.2e+03 value_loss=47.9 kl=0.0293 std=0.217 f1=0.27 precision=0.764 recall=0.164 energy=0.0488 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1150 steps=3535872 time_min=69.5 fps=848 episodes=800 ret=1.2e+03 value_loss=4.95 kl=0.0141 std=0.217 f1=0.27 precision=0.764 recall=0.164 energy=0.0488 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1160 steps=3566592 time_min=70.1 fps=847 episodes=800 ret=1.21e+03 value_loss=3.9 kl=0.0157 std=0.217 f1=0.27 precision=0.764 recall=0.164 energy=0.0488 notes=117 right_finger=0.295 fingers_used=7.4 level=0 n_cur=800 unstable=0
+iter=1170 steps=3597312 time_min=70.7 fps=848 episodes=800 ret=1.21e+03 value_loss=13.7 kl=0.014 std=0.217 f1=0.274 precision=0.767 recall=0.167 energy=0.0486 notes=117 right_finger=0.295 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1180 steps=3628032 time_min=71.3 fps=848 episodes=800 ret=1.21e+03 value_loss=6.14 kl=0.0151 std=0.217 f1=0.274 precision=0.767 recall=0.167 energy=0.0486 notes=117 right_finger=0.295 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1190 steps=3658752 time_min=72 fps=847 episodes=800 ret=1.22e+03 value_loss=5.86 kl=0.0175 std=0.217 f1=0.275 precision=0.767 recall=0.168 energy=0.0485 notes=117 right_finger=0.296 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1200 steps=3689472 time_min=72.5 fps=848 episodes=800 ret=1.22e+03 value_loss=3.18 kl=0.0176 std=0.217 f1=0.276 precision=0.768 recall=0.169 energy=0.0484 notes=117 right_finger=0.297 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1210 steps=3720192 time_min=73.1 fps=848 episodes=800 ret=1.22e+03 value_loss=2.62 kl=0.0182 std=0.217 f1=0.276 precision=0.768 recall=0.169 energy=0.0484 notes=117 right_finger=0.297 fingers_used=7.41 level=0 n_cur=800 unstable=0
+iter=1220 steps=3750912 time_min=73.7 fps=848 episodes=800 ret=1.23e+03 value_loss=1.13 kl=0.00983 std=0.217 f1=0.279 precision=0.77 recall=0.171 energy=0.0483 notes=117 right_finger=0.299 fingers_used=7.42 level=0 n_cur=800 unstable=0
+iter=1230 steps=3781632 time_min=74.3 fps=848 episodes=800 ret=1.23e+03 value_loss=2.59 kl=0.0128 std=0.217 f1=0.279 precision=0.77 recall=0.171 energy=0.0483 notes=117 right_finger=0.299 fingers_used=7.42 level=0 n_cur=800 unstable=0
+iter=1240 steps=3812352 time_min=75 fps=848 episodes=800 ret=1.23e+03 value_loss=3.34 kl=0.0166 std=0.217 f1=0.279 precision=0.77 recall=0.171 energy=0.0483 notes=117 right_finger=0.299 fingers_used=7.42 level=0 n_cur=800 unstable=0
+iter=1250 steps=3843072 time_min=75.5 fps=848 episodes=800 ret=1.23e+03 value_loss=1.46 kl=0.0155 std=0.216 f1=0.283 precision=0.774 recall=0.173 energy=0.0481 notes=117 right_finger=0.3 fingers_used=7.43 level=0 n_cur=800 unstable=0
+iter=1260 steps=3873792 time_min=76.1 fps=848 episodes=800 ret=1.23e+03 value_loss=2.75 kl=0.0171 std=0.216 f1=0.283 precision=0.774 recall=0.173 energy=0.0481 notes=117 right_finger=0.3 fingers_used=7.43 level=0 n_cur=800 unstable=0
+iter=1270 steps=3904512 time_min=76.8 fps=848 episodes=800 ret=1.23e+03 value_loss=2.26 kl=0.0166 std=0.216 f1=0.283 precision=0.774 recall=0.173 energy=0.0481 notes=117 right_finger=0.301 fingers_used=7.43 level=0 n_cur=800 unstable=0
+iter=1280 steps=3935232 time_min=77.3 fps=848 episodes=800 ret=1.24e+03 value_loss=13.5 kl=0.0156 std=0.216 f1=0.285 precision=0.776 recall=0.175 energy=0.048 notes=117 right_finger=0.304 fingers_used=7.46 level=0 n_cur=800 unstable=0
+iter=1290 steps=3965952 time_min=78 fps=848 episodes=800 ret=1.24e+03 value_loss=3.17 kl=0.018 std=0.216 f1=0.285 precision=0.776 recall=0.175 energy=0.048 notes=117 right_finger=0.304 fingers_used=7.46 level=0 n_cur=800 unstable=0
+iter=1300 steps=3996672 time_min=78.6 fps=847 episodes=800 ret=1.24e+03 value_loss=3.26 kl=0.02 std=0.216 f1=0.286 precision=0.776 recall=0.175 energy=0.048 notes=117 right_finger=0.305 fingers_used=7.46 level=0 n_cur=800 unstable=0
+iter=1310 steps=4027392 time_min=79.2 fps=848 episodes=800 ret=1.25e+03 value_loss=18.5 kl=0.0102 std=0.216 f1=0.289 precision=0.777 recall=0.177 energy=0.0479 notes=117 right_finger=0.309 fingers_used=7.49 level=0 n_cur=800 unstable=0
+iter=1320 steps=4058112 time_min=79.8 fps=847 episodes=800 ret=1.25e+03 value_loss=5.54 kl=0.00877 std=0.216 f1=0.289 precision=0.777 recall=0.177 energy=0.0479 notes=117 right_finger=0.309 fingers_used=7.49 level=0 n_cur=800 unstable=0
+iter=1330 steps=4088832 time_min=80.4 fps=847 episodes=800 ret=1.25e+03 value_loss=4.56 kl=0.0158 std=0.216 f1=0.289 precision=0.778 recall=0.178 energy=0.0479 notes=117 right_finger=0.31 fingers_used=7.49 level=0 n_cur=800 unstable=0
+iter=1340 steps=4119552 time_min=81 fps=847 episodes=800 ret=1.25e+03 value_loss=5.22 kl=0.0144 std=0.216 f1=0.292 precision=0.779 recall=0.18 energy=0.0478 notes=117 right_finger=0.312 fingers_used=7.5 level=0 n_cur=800 unstable=0
+iter=1350 steps=4150272 time_min=81.7 fps=847 episodes=800 ret=1.25e+03 value_loss=3.56 kl=0.0136 std=0.216 f1=0.292 precision=0.779 recall=0.18 energy=0.0478 notes=117 right_finger=0.312 fingers_used=7.5 level=0 n_cur=800 unstable=0
+iter=1360 steps=4180992 time_min=82.3 fps=847 episodes=800 ret=1.26e+03 value_loss=1.05 kl=0.00879 std=0.216 f1=0.296 precision=0.782 recall=0.182 energy=0.0478 notes=117 right_finger=0.315 fingers_used=7.52 level=0 n_cur=800 unstable=0
+iter=1370 steps=4211712 time_min=82.9 fps=847 episodes=800 ret=1.26e+03 value_loss=2.11 kl=0.0165 std=0.216 f1=0.296 precision=0.782 recall=0.183 energy=0.0477 notes=117 right_finger=0.315 fingers_used=7.51 level=0 n_cur=800 unstable=0
+iter=1380 steps=4242432 time_min=83.5 fps=846 episodes=800 ret=1.26e+03 value_loss=2.97 kl=0.0159 std=0.216 f1=0.296 precision=0.782 recall=0.183 energy=0.0477 notes=117 right_finger=0.315 fingers_used=7.51 level=0 n_cur=800 unstable=0
+iter=1390 steps=4273152 time_min=84.1 fps=846 episodes=800 ret=1.27e+03 value_loss=0.896 kl=0.0123 std=0.216 f1=0.3 precision=0.785 recall=0.185 energy=0.0477 notes=117 right_finger=0.32 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=1400 steps=4303872 time_min=84.8 fps=846 episodes=800 ret=1.27e+03 value_loss=2.32 kl=0.0149 std=0.216 f1=0.3 precision=0.785 recall=0.185 energy=0.0477 notes=117 right_finger=0.32 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=1410 steps=4334592 time_min=85.4 fps=846 episodes=800 ret=1.27e+03 value_loss=3.51 kl=0.0129 std=0.216 f1=0.3 precision=0.785 recall=0.185 energy=0.0477 notes=117 right_finger=0.32 fingers_used=7.54 level=0 n_cur=800 unstable=0
+iter=1420 steps=4365312 time_min=86 fps=846 episodes=800 ret=1.28e+03 value_loss=5.39 kl=0.0179 std=0.216 f1=0.303 precision=0.787 recall=0.188 energy=0.0476 notes=117 right_finger=0.324 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=1430 steps=4396032 time_min=86.6 fps=846 episodes=800 ret=1.28e+03 value_loss=3.47 kl=0.014 std=0.216 f1=0.303 precision=0.787 recall=0.188 energy=0.0476 notes=117 right_finger=0.324 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=1440 steps=4426752 time_min=87.2 fps=846 episodes=800 ret=1.28e+03 value_loss=2.5 kl=0.0183 std=0.216 f1=0.303 precision=0.788 recall=0.188 energy=0.0476 notes=117 right_finger=0.324 fingers_used=7.57 level=0 n_cur=800 unstable=0
+iter=1450 steps=4457472 time_min=87.8 fps=846 episodes=800 ret=1.28e+03 value_loss=53.8 kl=0.0444 std=0.216 f1=0.306 precision=0.789 recall=0.19 energy=0.0476 notes=117 right_finger=0.327 fingers_used=7.58 level=0 n_cur=800 unstable=0
+iter=1460 steps=4488192 time_min=88.4 fps=846 episodes=800 ret=1.28e+03 value_loss=2.58 kl=0.019 std=0.216 f1=0.306 precision=0.789 recall=0.19 energy=0.0476 notes=117 right_finger=0.327 fingers_used=7.58 level=0 n_cur=800 unstable=0
+iter=1470 steps=4518912 time_min=89 fps=846 episodes=800 ret=1.28e+03 value_loss=5.63 kl=0.0188 std=0.216 f1=0.306 precision=0.79 recall=0.19 energy=0.0476 notes=117 right_finger=0.328 fingers_used=7.58 level=0 n_cur=800 unstable=0
+iter=1480 steps=4549632 time_min=89.6 fps=846 episodes=800 ret=1.29e+03 value_loss=9.13 kl=0.0114 std=0.216 f1=0.31 precision=0.792 recall=0.193 energy=0.0476 notes=117 right_finger=0.329 fingers_used=7.59 level=0 n_cur=800 unstable=0
+iter=1490 steps=4580352 time_min=90.3 fps=846 episodes=800 ret=1.29e+03 value_loss=5.39 kl=0.0219 std=0.216 f1=0.31 precision=0.792 recall=0.193 energy=0.0476 notes=117 right_finger=0.329 fingers_used=7.59 level=0 n_cur=800 unstable=0
+iter=1500 steps=4611072 time_min=90.9 fps=845 episodes=800 ret=1.3e+03 value_loss=4.82 kl=0.0137 std=0.216 f1=0.311 precision=0.793 recall=0.194 energy=0.0476 notes=117 right_finger=0.331 fingers_used=7.6 level=0 n_cur=800 unstable=0
+iter=1510 steps=4641792 time_min=91.5 fps=846 episodes=800 ret=1.3e+03 value_loss=3.2 kl=0.0213 std=0.216 f1=0.313 precision=0.793 recall=0.195 energy=0.0476 notes=117 right_finger=0.332 fingers_used=7.61 level=0 n_cur=800 unstable=0
+iter=1520 steps=4672512 time_min=92.1 fps=845 episodes=800 ret=1.3e+03 value_loss=2.53 kl=0.0101 std=0.216 f1=0.313 precision=0.793 recall=0.195 energy=0.0476 notes=117 right_finger=0.332 fingers_used=7.61 level=0 n_cur=800 unstable=0
+iter=1530 steps=4703232 time_min=92.7 fps=845 episodes=800 ret=1.31e+03 value_loss=0.845 kl=0.00602 std=0.216 f1=0.316 precision=0.795 recall=0.197 energy=0.0475 notes=117 right_finger=0.337 fingers_used=7.64 level=0 n_cur=800 unstable=0
+iter=1540 steps=4733952 time_min=93.3 fps=845 episodes=800 ret=1.31e+03 value_loss=2.82 kl=0.016 std=0.216 f1=0.316 precision=0.795 recall=0.197 energy=0.0475 notes=117 right_finger=0.337 fingers_used=7.64 level=0 n_cur=800 unstable=0
+iter=1550 steps=4764672 time_min=94 fps=845 episodes=800 ret=1.31e+03 value_loss=2.56 kl=0.0149 std=0.216 f1=0.316 precision=0.795 recall=0.197 energy=0.0475 notes=117 right_finger=0.337 fingers_used=7.64 level=0 n_cur=800 unstable=0
+iter=1560 steps=4795392 time_min=94.5 fps=845 episodes=800 ret=1.31e+03 value_loss=0.931 kl=0.0178 std=0.216 f1=0.319 precision=0.797 recall=0.199 energy=0.0475 notes=117 right_finger=0.343 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1570 steps=4826112 time_min=95.1 fps=846 episodes=800 ret=1.31e+03 value_loss=2.64 kl=0.0192 std=0.216 f1=0.319 precision=0.797 recall=0.199 energy=0.0475 notes=117 right_finger=0.343 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1580 steps=4856832 time_min=95.8 fps=845 episodes=800 ret=1.31e+03 value_loss=1.93 kl=0.0184 std=0.216 f1=0.319 precision=0.797 recall=0.199 energy=0.0475 notes=117 right_finger=0.343 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1590 steps=4887552 time_min=96.3 fps=846 episodes=800 ret=1.32e+03 value_loss=19.1 kl=0.0291 std=0.216 f1=0.322 precision=0.801 recall=0.201 energy=0.0475 notes=117 right_finger=0.348 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1600 steps=4918272 time_min=96.9 fps=846 episodes=800 ret=1.32e+03 value_loss=3.71 kl=0.02 std=0.216 f1=0.322 precision=0.801 recall=0.201 energy=0.0475 notes=117 right_finger=0.348 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1610 steps=4948992 time_min=97.6 fps=845 episodes=800 ret=1.32e+03 value_loss=2.23 kl=0.0159 std=0.216 f1=0.322 precision=0.801 recall=0.202 energy=0.0475 notes=117 right_finger=0.348 fingers_used=7.66 level=0 n_cur=800 unstable=0
+iter=1620 steps=4979712 time_min=98.1 fps=846 episodes=800 ret=1.33e+03 value_loss=28.4 kl=0.0139 std=0.216 f1=0.325 precision=0.804 recall=0.204 energy=0.0475 notes=117 right_finger=0.354 fingers_used=7.67 level=0 n_cur=800 unstable=0
+iter=1630 steps=5010432 time_min=98.7 fps=846 episodes=800 ret=1.33e+03 value_loss=3.85 kl=0.0107 std=0.216 f1=0.325 precision=0.804 recall=0.204 energy=0.0475 notes=117 right_finger=0.354 fingers_used=7.67 level=0 n_cur=800 unstable=0
+iter=1640 steps=5041152 time_min=99.4 fps=846 episodes=800 ret=1.33e+03 value_loss=4.34 kl=0.0206 std=0.216 f1=0.325 precision=0.805 recall=0.204 energy=0.0475 notes=117 right_finger=0.357 fingers_used=7.67 level=0 n_cur=800 unstable=0
+iter=1650 steps=5071872 time_min=99.9 fps=846 episodes=800 ret=1.34e+03 value_loss=9.26 kl=0.014 std=0.216 f1=0.328 precision=0.807 recall=0.206 energy=0.0475 notes=117 right_finger=0.361 fingers_used=7.67 level=0 n_cur=800 unstable=0
+iter=1660 steps=5102592 time_min=101 fps=846 episodes=800 ret=1.34e+03 value_loss=4.07 kl=0.0171 std=0.216 f1=0.328 precision=0.807 recall=0.206 energy=0.0475 notes=117 right_finger=0.361 fingers_used=7.67 level=0 n_cur=800 unstable=0
+iter=1670 steps=5133312 time_min=101 fps=846 episodes=800 ret=1.34e+03 value_loss=0.915 kl=0.015 std=0.216 f1=0.331 precision=0.809 recall=0.208 energy=0.0475 notes=117 right_finger=0.367 fingers_used=7.68 level=0 n_cur=800 unstable=0
+iter=1680 steps=5164032 time_min=102 fps=846 episodes=800 ret=1.34e+03 value_loss=2.08 kl=0.0198 std=0.216 f1=0.331 precision=0.809 recall=0.209 energy=0.0475 notes=117 right_finger=0.367 fingers_used=7.68 level=0 n_cur=800 unstable=0
+iter=1690 steps=5194752 time_min=102 fps=846 episodes=800 ret=1.34e+03 value_loss=1.77 kl=0.0163 std=0.216 f1=0.331 precision=0.809 recall=0.209 energy=0.0475 notes=117 right_finger=0.367 fingers_used=7.68 level=0 n_cur=800 unstable=0
+iter=1700 steps=5225472 time_min=103 fps=846 episodes=800 ret=1.35e+03 value_loss=0.697 kl=0.0129 std=0.216 f1=0.335 precision=0.812 recall=0.211 energy=0.0475 notes=117 right_finger=0.372 fingers_used=7.7 level=0 n_cur=800 unstable=0
+iter=1710 steps=5256192 time_min=104 fps=846 episodes=800 ret=1.35e+03 value_loss=2.75 kl=0.019 std=0.216 f1=0.335 precision=0.812 recall=0.211 energy=0.0475 notes=117 right_finger=0.372 fingers_used=7.7 level=0 n_cur=800 unstable=0
+iter=1720 steps=5286912 time_min=104 fps=846 episodes=800 ret=1.35e+03 value_loss=2.84 kl=0.0121 std=0.215 f1=0.335 precision=0.812 recall=0.211 energy=0.0475 notes=117 right_finger=0.372 fingers_used=7.7 level=0 n_cur=800 unstable=0
+iter=1730 steps=5317632 time_min=105 fps=846 episodes=800 ret=1.36e+03 value_loss=2.78 kl=0.023 std=0.215 f1=0.338 precision=0.815 recall=0.213 energy=0.0475 notes=117 right_finger=0.377 fingers_used=7.72 level=0 n_cur=800 unstable=0
+iter=1740 steps=5348352 time_min=105 fps=846 episodes=800 ret=1.36e+03 value_loss=2.23 kl=0.023 std=0.215 f1=0.338 precision=0.815 recall=0.213 energy=0.0475 notes=117 right_finger=0.377 fingers_used=7.72 level=0 n_cur=800 unstable=0
+iter=1750 steps=5379072 time_min=106 fps=846 episodes=800 ret=1.36e+03 value_loss=2.4 kl=0.0253 std=0.215 f1=0.338 precision=0.816 recall=0.213 energy=0.0475 notes=117 right_finger=0.377 fingers_used=7.72 level=0 n_cur=800 unstable=0
+iter=1760 steps=5409792 time_min=107 fps=846 episodes=800 ret=1.37e+03 value_loss=46.9 kl=0.0174 std=0.215 f1=0.341 precision=0.82 recall=0.215 energy=0.0474 notes=117 right_finger=0.381 fingers_used=7.73 level=0 n_cur=800 unstable=0
+iter=1770 steps=5440512 time_min=107 fps=846 episodes=800 ret=1.37e+03 value_loss=3.05 kl=0.0143 std=0.215 f1=0.341 precision=0.82 recall=0.215 energy=0.0474 notes=117 right_finger=0.381 fingers_used=7.73 level=0 n_cur=800 unstable=0
+iter=1780 steps=5471232 time_min=108 fps=846 episodes=800 ret=1.37e+03 value_loss=3.55 kl=0.0176 std=0.215 f1=0.341 precision=0.82 recall=0.216 energy=0.0474 notes=117 right_finger=0.381 fingers_used=7.73 level=0 n_cur=800 unstable=0
+iter=1790 steps=5501952 time_min=108 fps=846 episodes=800 ret=1.38e+03 value_loss=15.3 kl=0.00733 std=0.215 f1=0.344 precision=0.824 recall=0.217 energy=0.0474 notes=117 right_finger=0.383 fingers_used=7.75 level=0 n_cur=800 unstable=0
+iter=1800 steps=5532672 time_min=109 fps=846 episodes=800 ret=1.38e+03 value_loss=5.7 kl=0.0141 std=0.215 f1=0.344 precision=0.824 recall=0.217 energy=0.0474 notes=117 right_finger=0.383 fingers_used=7.75 level=0 n_cur=800 unstable=0
+iter=1810 steps=5563392 time_min=110 fps=846 episodes=800 ret=1.38e+03 value_loss=4.32 kl=0.0215 std=0.215 f1=0.345 precision=0.826 recall=0.219 energy=0.0473 notes=117 right_finger=0.385 fingers_used=7.77 level=0 n_cur=800 unstable=0
+iter=1820 steps=5594112 time_min=110 fps=847 episodes=800 ret=1.38e+03 value_loss=2.31 kl=0.0144 std=0.215 f1=0.346 precision=0.827 recall=0.219 energy=0.0473 notes=117 right_finger=0.387 fingers_used=7.78 level=0 n_cur=800 unstable=0
+iter=1830 steps=5624832 time_min=111 fps=846 episodes=800 ret=1.38e+03 value_loss=2.4 kl=0.0322 std=0.215 f1=0.346 precision=0.827 recall=0.219 energy=0.0473 notes=117 right_finger=0.387 fingers_used=7.78 level=0 n_cur=800 unstable=0
+iter=1840 steps=5655552 time_min=111 fps=847 episodes=800 ret=1.39e+03 value_loss=0.675 kl=0.0161 std=0.215 f1=0.348 precision=0.83 recall=0.221 energy=0.0473 notes=117 right_finger=0.391 fingers_used=7.78 level=0 n_cur=800 unstable=0
+iter=1850 steps=5686272 time_min=112 fps=847 episodes=800 ret=1.39e+03 value_loss=2.4 kl=0.019 std=0.215 f1=0.348 precision=0.83 recall=0.221 energy=0.0473 notes=117 right_finger=0.391 fingers_used=7.78 level=0 n_cur=800 unstable=0
+iter=1860 steps=5716992 time_min=113 fps=847 episodes=800 ret=1.39e+03 value_loss=3.42 kl=0.0223 std=0.215 f1=0.348 precision=0.83 recall=0.221 energy=0.0473 notes=117 right_finger=0.391 fingers_used=7.78 level=0 n_cur=800 unstable=0
+iter=1870 steps=5747712 time_min=113 fps=847 episodes=800 ret=1.4e+03 value_loss=0.537 kl=0.0143 std=0.215 f1=0.351 precision=0.833 recall=0.222 energy=0.0472 notes=117 right_finger=0.394 fingers_used=7.79 level=0 n_cur=800 unstable=0
+iter=1880 steps=5778432 time_min=114 fps=847 episodes=800 ret=1.4e+03 value_loss=2.4 kl=0.0197 std=0.215 f1=0.351 precision=0.833 recall=0.222 energy=0.0472 notes=117 right_finger=0.394 fingers_used=7.79 level=0 n_cur=800 unstable=0
+iter=1890 steps=5809152 time_min=114 fps=847 episodes=800 ret=1.4e+03 value_loss=2.42 kl=0.0156 std=0.215 f1=0.351 precision=0.834 recall=0.223 energy=0.0472 notes=117 right_finger=0.394 fingers_used=7.79 level=0 n_cur=800 unstable=0
+iter=1900 steps=5839872 time_min=115 fps=847 episodes=800 ret=1.4e+03 value_loss=19.2 kl=0.0151 std=0.215 f1=0.354 precision=0.836 recall=0.224 energy=0.0471 notes=117 right_finger=0.4 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=1910 steps=5870592 time_min=116 fps=847 episodes=800 ret=1.4e+03 value_loss=2.73 kl=0.0178 std=0.215 f1=0.354 precision=0.836 recall=0.224 energy=0.0471 notes=117 right_finger=0.4 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=1920 steps=5901312 time_min=116 fps=847 episodes=800 ret=1.41e+03 value_loss=2.73 kl=0.0184 std=0.215 f1=0.354 precision=0.837 recall=0.224 energy=0.0471 notes=117 right_finger=0.4 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=1930 steps=5932032 time_min=117 fps=847 episodes=800 ret=1.41e+03 value_loss=42.5 kl=0.0145 std=0.215 f1=0.356 precision=0.84 recall=0.226 energy=0.047 notes=117 right_finger=0.402 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=1940 steps=5962752 time_min=117 fps=847 episodes=800 ret=1.41e+03 value_loss=4.73 kl=0.00925 std=0.215 f1=0.356 precision=0.84 recall=0.226 energy=0.047 notes=117 right_finger=0.402 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=1950 steps=5993472 time_min=118 fps=847 episodes=800 ret=1.41e+03 value_loss=3.94 kl=0.0154 std=0.215 f1=0.357 precision=0.841 recall=0.226 energy=0.0469 notes=117 right_finger=0.404 fingers_used=7.81 level=0 n_cur=800 unstable=0
+iter=1960 steps=6024192 time_min=118 fps=847 episodes=800 ret=1.42e+03 value_loss=4.6 kl=0.0142 std=0.215 f1=0.36 precision=0.844 recall=0.229 energy=0.0468 notes=117 right_finger=0.406 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=1970 steps=6054912 time_min=119 fps=847 episodes=800 ret=1.42e+03 value_loss=5.8 kl=0.0117 std=0.215 f1=0.36 precision=0.844 recall=0.229 energy=0.0468 notes=117 right_finger=0.406 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=1980 steps=6085632 time_min=120 fps=847 episodes=800 ret=1.43e+03 value_loss=1.27 kl=0.0113 std=0.215 f1=0.363 precision=0.846 recall=0.231 energy=0.0468 notes=117 right_finger=0.411 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=1990 steps=6116352 time_min=120 fps=847 episodes=800 ret=1.43e+03 value_loss=2.13 kl=0.0133 std=0.215 f1=0.363 precision=0.846 recall=0.231 energy=0.0468 notes=117 right_finger=0.411 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=2000 steps=6147072 time_min=121 fps=847 episodes=800 ret=1.43e+03 value_loss=2.59 kl=0.0127 std=0.215 f1=0.363 precision=0.846 recall=0.231 energy=0.0468 notes=117 right_finger=0.411 fingers_used=7.82 level=0 n_cur=800 unstable=0
+iter=2010 steps=6177792 time_min=122 fps=847 episodes=800 ret=1.43e+03 value_loss=1.2 kl=0.0123 std=0.215 f1=0.367 precision=0.849 recall=0.234 energy=0.0466 notes=117 right_finger=0.415 fingers_used=7.84 level=0 n_cur=800 unstable=0
+iter=2020 steps=6208512 time_min=122 fps=847 episodes=800 ret=1.43e+03 value_loss=2.49 kl=0.0157 std=0.215 f1=0.367 precision=0.849 recall=0.234 energy=0.0466 notes=117 right_finger=0.415 fingers_used=7.84 level=0 n_cur=800 unstable=0
+iter=2030 steps=6239232 time_min=123 fps=847 episodes=800 ret=1.43e+03 value_loss=3.73 kl=0.0143 std=0.215 f1=0.367 precision=0.849 recall=0.234 energy=0.0466 notes=117 right_finger=0.415 fingers_used=7.84 level=0 n_cur=800 unstable=0
+iter=2040 steps=6269952 time_min=123 fps=847 episodes=800 ret=1.44e+03 value_loss=1.85 kl=0.0133 std=0.215 f1=0.37 precision=0.85 recall=0.237 energy=0.0465 notes=117 right_finger=0.417 fingers_used=7.87 level=0 n_cur=800 unstable=0
+iter=2050 steps=6300672 time_min=124 fps=847 episodes=800 ret=1.44e+03 value_loss=3.72 kl=0.015 std=0.215 f1=0.37 precision=0.85 recall=0.237 energy=0.0465 notes=117 right_finger=0.417 fingers_used=7.87 level=0 n_cur=800 unstable=0
+iter=2060 steps=6331392 time_min=125 fps=847 episodes=800 ret=1.44e+03 value_loss=1.11 kl=0.0204 std=0.215 f1=0.37 precision=0.851 recall=0.237 energy=0.0465 notes=117 right_finger=0.417 fingers_used=7.87 level=0 n_cur=800 unstable=0
+iter=2070 steps=6362112 time_min=125 fps=847 episodes=800 ret=1.45e+03 value_loss=51 kl=0.0137 std=0.215 f1=0.373 precision=0.851 recall=0.239 energy=0.0464 notes=117 right_finger=0.419 fingers_used=7.88 level=0 n_cur=800 unstable=0
+iter=2080 steps=6392832 time_min=126 fps=847 episodes=800 ret=1.45e+03 value_loss=2.81 kl=0.0229 std=0.215 f1=0.373 precision=0.851 recall=0.239 energy=0.0464 notes=117 right_finger=0.419 fingers_used=7.88 level=0 n_cur=800 unstable=0
+iter=2090 steps=6423552 time_min=126 fps=847 episodes=800 ret=1.45e+03 value_loss=2.53 kl=0.0164 std=0.215 f1=0.373 precision=0.851 recall=0.239 energy=0.0464 notes=117 right_finger=0.419 fingers_used=7.88 level=0 n_cur=800 unstable=0
+iter=2100 steps=6454272 time_min=127 fps=847 episodes=800 ret=1.45e+03 value_loss=15.9 kl=0.00706 std=0.215 f1=0.376 precision=0.854 recall=0.242 energy=0.0463 notes=117 right_finger=0.422 fingers_used=7.91 level=0 n_cur=800 unstable=0
+iter=2110 steps=6484992 time_min=128 fps=847 episodes=800 ret=1.45e+03 value_loss=4.39 kl=0.019 std=0.215 f1=0.376 precision=0.854 recall=0.242 energy=0.0463 notes=117 right_finger=0.422 fingers_used=7.91 level=0 n_cur=800 unstable=0
+iter=2120 steps=6515712 time_min=128 fps=847 episodes=800 ret=1.46e+03 value_loss=7.09 kl=0.0205 std=0.215 f1=0.378 precision=0.855 recall=0.243 energy=0.0462 notes=117 right_finger=0.423 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2130 steps=6546432 time_min=129 fps=847 episodes=800 ret=1.46e+03 value_loss=2.82 kl=0.0129 std=0.215 f1=0.38 precision=0.857 recall=0.244 energy=0.0461 notes=117 right_finger=0.424 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2140 steps=6577152 time_min=129 fps=847 episodes=800 ret=1.46e+03 value_loss=2.15 kl=0.0146 std=0.215 f1=0.38 precision=0.857 recall=0.244 energy=0.0461 notes=117 right_finger=0.424 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2150 steps=6607872 time_min=130 fps=847 episodes=800 ret=1.47e+03 value_loss=1.26 kl=0.00883 std=0.215 f1=0.382 precision=0.86 recall=0.246 energy=0.0459 notes=117 right_finger=0.428 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2160 steps=6638592 time_min=131 fps=847 episodes=800 ret=1.47e+03 value_loss=2.46 kl=0.0209 std=0.215 f1=0.382 precision=0.86 recall=0.246 energy=0.0459 notes=117 right_finger=0.428 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2170 steps=6669312 time_min=131 fps=847 episodes=800 ret=1.47e+03 value_loss=3.33 kl=0.0132 std=0.215 f1=0.382 precision=0.86 recall=0.246 energy=0.0459 notes=117 right_finger=0.428 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2180 steps=6700032 time_min=132 fps=847 episodes=800 ret=1.47e+03 value_loss=0.581 kl=0.011 std=0.215 f1=0.386 precision=0.862 recall=0.249 energy=0.0457 notes=117 right_finger=0.43 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2190 steps=6730752 time_min=133 fps=847 episodes=800 ret=1.47e+03 value_loss=2.42 kl=0.0201 std=0.215 f1=0.386 precision=0.862 recall=0.249 energy=0.0457 notes=117 right_finger=0.43 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2200 steps=6761472 time_min=133 fps=846 episodes=800 ret=1.47e+03 value_loss=2.44 kl=0.0161 std=0.215 f1=0.386 precision=0.862 recall=0.249 energy=0.0457 notes=117 right_finger=0.43 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2210 steps=6792192 time_min=134 fps=847 episodes=800 ret=1.48e+03 value_loss=11.8 kl=0.0124 std=0.215 f1=0.389 precision=0.863 recall=0.251 energy=0.0456 notes=117 right_finger=0.435 fingers_used=7.91 level=0 n_cur=800 unstable=0
+iter=2220 steps=6822912 time_min=134 fps=846 episodes=800 ret=1.48e+03 value_loss=2.39 kl=0.0224 std=0.214 f1=0.389 precision=0.863 recall=0.251 energy=0.0456 notes=117 right_finger=0.435 fingers_used=7.91 level=0 n_cur=800 unstable=0
+iter=2230 steps=6853632 time_min=135 fps=846 episodes=800 ret=1.48e+03 value_loss=4.07 kl=0.0166 std=0.214 f1=0.389 precision=0.863 recall=0.251 energy=0.0456 notes=117 right_finger=0.435 fingers_used=7.91 level=0 n_cur=800 unstable=0
+iter=2240 steps=6884352 time_min=136 fps=846 episodes=800 ret=1.48e+03 value_loss=29 kl=0.00873 std=0.214 f1=0.392 precision=0.864 recall=0.254 energy=0.0454 notes=117 right_finger=0.438 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2250 steps=6915072 time_min=136 fps=846 episodes=800 ret=1.48e+03 value_loss=4.3 kl=0.0107 std=0.214 f1=0.392 precision=0.864 recall=0.254 energy=0.0454 notes=117 right_finger=0.438 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2260 steps=6945792 time_min=137 fps=846 episodes=800 ret=1.48e+03 value_loss=2.96 kl=0.0129 std=0.214 f1=0.392 precision=0.864 recall=0.254 energy=0.0454 notes=117 right_finger=0.439 fingers_used=7.92 level=0 n_cur=800 unstable=0
+iter=2270 steps=6976512 time_min=137 fps=846 episodes=800 ret=1.49e+03 value_loss=9.56 kl=0.0152 std=0.214 f1=0.395 precision=0.864 recall=0.256 energy=0.0452 notes=117 right_finger=0.441 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2280 steps=7007232 time_min=138 fps=846 episodes=800 ret=1.49e+03 value_loss=5.49 kl=0.0128 std=0.214 f1=0.395 precision=0.864 recall=0.256 energy=0.0452 notes=117 right_finger=0.441 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2290 steps=7037952 time_min=139 fps=846 episodes=800 ret=1.49e+03 value_loss=1.47 kl=0.0185 std=0.214 f1=0.398 precision=0.864 recall=0.258 energy=0.0451 notes=117 right_finger=0.443 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2300 steps=7068672 time_min=139 fps=846 episodes=800 ret=1.49e+03 value_loss=3.61 kl=0.02 std=0.214 f1=0.398 precision=0.864 recall=0.259 energy=0.0451 notes=117 right_finger=0.444 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2310 steps=7099392 time_min=140 fps=846 episodes=800 ret=1.49e+03 value_loss=2.23 kl=0.0134 std=0.214 f1=0.398 precision=0.864 recall=0.259 energy=0.0451 notes=117 right_finger=0.444 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2320 steps=7130112 time_min=141 fps=846 episodes=800 ret=1.5e+03 value_loss=0.567 kl=0.0148 std=0.214 f1=0.401 precision=0.865 recall=0.261 energy=0.0449 notes=117 right_finger=0.447 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2330 steps=7160832 time_min=141 fps=846 episodes=800 ret=1.5e+03 value_loss=2.17 kl=0.0217 std=0.214 f1=0.401 precision=0.865 recall=0.261 energy=0.0449 notes=117 right_finger=0.447 fingers_used=7.94 level=0 n_cur=800 unstable=0
+iter=2340 steps=7191552 time_min=142 fps=846 episodes=800 ret=1.5e+03 value_loss=2.1 kl=0.0183 std=0.214 f1=0.401 precision=0.865 recall=0.262 energy=0.0449 notes=117 right_finger=0.447 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2350 steps=7222272 time_min=142 fps=846 episodes=800 ret=1.5e+03 value_loss=2.37 kl=0.0224 std=0.214 f1=0.404 precision=0.867 recall=0.264 energy=0.0448 notes=117 right_finger=0.45 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2360 steps=7252992 time_min=143 fps=846 episodes=800 ret=1.5e+03 value_loss=2.67 kl=0.0147 std=0.214 f1=0.404 precision=0.867 recall=0.264 energy=0.0448 notes=117 right_finger=0.45 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2370 steps=7283712 time_min=144 fps=846 episodes=800 ret=1.51e+03 value_loss=1.23 kl=0.0207 std=0.214 f1=0.405 precision=0.867 recall=0.264 energy=0.0448 notes=117 right_finger=0.45 fingers_used=7.93 level=0 n_cur=800 unstable=0
+iter=2380 steps=7314432 time_min=144 fps=846 episodes=800 ret=1.51e+03 value_loss=15.3 kl=0.0132 std=0.214 f1=0.407 precision=0.869 recall=0.266 energy=0.0447 notes=117 right_finger=0.452 fingers_used=7.95 level=0 n_cur=800 unstable=0
+iter=2390 steps=7345152 time_min=145 fps=846 episodes=800 ret=1.51e+03 value_loss=2.3 kl=0.0164 std=0.214 f1=0.407 precision=0.869 recall=0.266 energy=0.0447 notes=117 right_finger=0.452 fingers_used=7.95 level=0 n_cur=800 unstable=0
+iter=2400 steps=7375872 time_min=145 fps=846 episodes=800 ret=1.51e+03 value_loss=2.5 kl=0.016 std=0.214 f1=0.407 precision=0.869 recall=0.266 energy=0.0447 notes=117 right_finger=0.452 fingers_used=7.95 level=0 n_cur=800 unstable=0
+iter=2410 steps=7406592 time_min=146 fps=846 episodes=800 ret=1.52e+03 value_loss=11.6 kl=0.0101 std=0.214 f1=0.41 precision=0.872 recall=0.268 energy=0.0446 notes=117 right_finger=0.451 fingers_used=7.98 level=0 n_cur=800 unstable=0
+iter=2420 steps=7437312 time_min=147 fps=846 episodes=800 ret=1.52e+03 value_loss=4.76 kl=0.0159 std=0.214 f1=0.41 precision=0.872 recall=0.268 energy=0.0446 notes=117 right_finger=0.451 fingers_used=7.98 level=0 n_cur=800 unstable=0
+iter=2430 steps=7468032 time_min=147 fps=846 episodes=800 ret=1.52e+03 value_loss=4.12 kl=0.0186 std=0.214 f1=0.411 precision=0.872 recall=0.269 energy=0.0446 notes=117 right_finger=0.453 fingers_used=7.99 level=0 n_cur=800 unstable=0
+iter=2440 steps=7498752 time_min=148 fps=846 episodes=800 ret=1.52e+03 value_loss=4.32 kl=0.0185 std=0.214 f1=0.412 precision=0.873 recall=0.27 energy=0.0445 notes=117 right_finger=0.453 fingers_used=7.99 level=0 n_cur=800 unstable=0
+iter=2450 steps=7529472 time_min=148 fps=846 episodes=800 ret=1.52e+03 value_loss=2.39 kl=0.0238 std=0.214 f1=0.412 precision=0.873 recall=0.27 energy=0.0445 notes=117 right_finger=0.453 fingers_used=7.99 level=0 n_cur=800 unstable=0
+iter=2460 steps=7560192 time_min=149 fps=846 episodes=800 ret=1.53e+03 value_loss=0.325 kl=0.0122 std=0.214 f1=0.414 precision=0.876 recall=0.271 energy=0.0444 notes=117 right_finger=0.454 fingers_used=8.02 level=0 n_cur=800 unstable=0
+iter=2470 steps=7590912 time_min=150 fps=846 episodes=800 ret=1.53e+03 value_loss=2.21 kl=0.018 std=0.214 f1=0.414 precision=0.876 recall=0.271 energy=0.0444 notes=117 right_finger=0.454 fingers_used=8.02 level=0 n_cur=800 unstable=0
+iter=2480 steps=7621632 time_min=150 fps=846 episodes=800 ret=1.53e+03 value_loss=3.2 kl=0.0158 std=0.214 f1=0.414 precision=0.876 recall=0.272 energy=0.0444 notes=117 right_finger=0.454 fingers_used=8.02 level=0 n_cur=800 unstable=0
+iter=2490 steps=7652352 time_min=151 fps=846 episodes=800 ret=1.53e+03 value_loss=0.988 kl=0.0483 std=0.214 f1=0.417 precision=0.879 recall=0.273 energy=0.0443 notes=117 right_finger=0.455 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=2500 steps=7683072 time_min=151 fps=846 episodes=800 ret=1.53e+03 value_loss=2.14 kl=0.0184 std=0.214 f1=0.417 precision=0.879 recall=0.273 energy=0.0443 notes=117 right_finger=0.455 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=2510 steps=7713792 time_min=152 fps=846 episodes=800 ret=1.53e+03 value_loss=1.91 kl=0.0161 std=0.214 f1=0.417 precision=0.879 recall=0.273 energy=0.0443 notes=117 right_finger=0.455 fingers_used=8.04 level=0 n_cur=800 unstable=0
+iter=2520 steps=7744512 time_min=153 fps=846 episodes=800 ret=1.54e+03 value_loss=10.3 kl=0.0209 std=0.214 f1=0.419 precision=0.882 recall=0.275 energy=0.0442 notes=117 right_finger=0.457 fingers_used=8.05 level=0 n_cur=800 unstable=0
+iter=2530 steps=7775232 time_min=153 fps=846 episodes=800 ret=1.54e+03 value_loss=2.98 kl=0.0175 std=0.214 f1=0.419 precision=0.882 recall=0.275 energy=0.0442 notes=117 right_finger=0.457 fingers_used=8.05 level=0 n_cur=800 unstable=0
+iter=2540 steps=7805952 time_min=154 fps=846 episodes=800 ret=1.54e+03 value_loss=2.46 kl=0.0124 std=0.214 f1=0.419 precision=0.882 recall=0.275 energy=0.0442 notes=117 right_finger=0.457 fingers_used=8.05 level=0 n_cur=800 unstable=0
+iter=2550 steps=7836672 time_min=154 fps=846 episodes=800 ret=1.54e+03 value_loss=32.4 kl=0.0221 std=0.214 f1=0.421 precision=0.885 recall=0.277 energy=0.0441 notes=117 right_finger=0.458 fingers_used=8.06 level=0 n_cur=800 unstable=0
+iter=2560 steps=7867392 time_min=155 fps=846 episodes=800 ret=1.54e+03 value_loss=7.01 kl=0.015 std=0.214 f1=0.421 precision=0.885 recall=0.277 energy=0.0441 notes=117 right_finger=0.458 fingers_used=8.06 level=0 n_cur=800 unstable=0
+iter=2570 steps=7898112 time_min=156 fps=846 episodes=800 ret=1.54e+03 value_loss=3.2 kl=0.0187 std=0.214 f1=0.422 precision=0.885 recall=0.277 energy=0.044 notes=117 right_finger=0.458 fingers_used=8.07 level=0 n_cur=800 unstable=0
+iter=2580 steps=7928832 time_min=156 fps=846 episodes=800 ret=1.55e+03 value_loss=4.14 kl=0.0157 std=0.214 f1=0.423 precision=0.886 recall=0.278 energy=0.0439 notes=117 right_finger=0.459 fingers_used=8.07 level=0 n_cur=800 unstable=0
+iter=2590 steps=7959552 time_min=157 fps=846 episodes=800 ret=1.55e+03 value_loss=6.51 kl=0.0101 std=0.214 f1=0.423 precision=0.886 recall=0.278 energy=0.0439 notes=117 right_finger=0.459 fingers_used=8.07 level=0 n_cur=800 unstable=0
+iter=2600 steps=7990272 time_min=157 fps=846 episodes=800 ret=1.55e+03 value_loss=0.846 kl=0.0227 std=0.214 f1=0.425 precision=0.887 recall=0.28 energy=0.0439 notes=117 right_finger=0.46 fingers_used=8.08 level=0 n_cur=800 unstable=0
+iter=2610 steps=8020992 time_min=158 fps=847 episodes=800 ret=1.55e+03 value_loss=2.14 kl=0.0186 std=0.214 f1=0.426 precision=0.887 recall=0.28 energy=0.0439 notes=117 right_finger=0.461 fingers_used=8.08 level=0 n_cur=800 unstable=0
+iter=2620 steps=8051712 time_min=159 fps=846 episodes=800 ret=1.55e+03 value_loss=1.85 kl=0.0202 std=0.214 f1=0.426 precision=0.887 recall=0.28 energy=0.0439 notes=117 right_finger=0.461 fingers_used=8.08 level=0 n_cur=800 unstable=0
+iter=2630 steps=8082432 time_min=159 fps=847 episodes=800 ret=1.56e+03 value_loss=0.679 kl=0.0145 std=0.214 f1=0.428 precision=0.889 recall=0.282 energy=0.0438 notes=117 right_finger=0.461 fingers_used=8.11 level=0 n_cur=800 unstable=0
+iter=2640 steps=8113152 time_min=160 fps=847 episodes=800 ret=1.56e+03 value_loss=1.91 kl=0.0159 std=0.214 f1=0.428 precision=0.889 recall=0.282 energy=0.0438 notes=117 right_finger=0.461 fingers_used=8.11 level=0 n_cur=800 unstable=0
+iter=2650 steps=8143872 time_min=160 fps=847 episodes=800 ret=1.56e+03 value_loss=3.8 kl=0.0174 std=0.214 f1=0.428 precision=0.889 recall=0.282 energy=0.0438 notes=117 right_finger=0.461 fingers_used=8.11 level=0 n_cur=800 unstable=0
+iter=2660 steps=8174592 time_min=161 fps=847 episodes=800 ret=1.56e+03 value_loss=2.72 kl=0.00781 std=0.214 f1=0.431 precision=0.892 recall=0.284 energy=0.0437 notes=117 right_finger=0.462 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2670 steps=8205312 time_min=161 fps=847 episodes=800 ret=1.56e+03 value_loss=2.86 kl=0.025 std=0.214 f1=0.431 precision=0.892 recall=0.284 energy=0.0437 notes=117 right_finger=0.462 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2680 steps=8236032 time_min=162 fps=847 episodes=800 ret=1.56e+03 value_loss=1.43 kl=0.0127 std=0.214 f1=0.431 precision=0.892 recall=0.284 energy=0.0437 notes=117 right_finger=0.462 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2690 steps=8266752 time_min=163 fps=847 episodes=800 ret=1.57e+03 value_loss=34 kl=0.013 std=0.214 f1=0.433 precision=0.893 recall=0.286 energy=0.0436 notes=117 right_finger=0.462 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2700 steps=8297472 time_min=163 fps=847 episodes=800 ret=1.57e+03 value_loss=3.87 kl=0.0144 std=0.214 f1=0.433 precision=0.893 recall=0.286 energy=0.0436 notes=117 right_finger=0.462 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2710 steps=8328192 time_min=164 fps=847 episodes=800 ret=1.57e+03 value_loss=3.14 kl=0.016 std=0.214 f1=0.433 precision=0.893 recall=0.286 energy=0.0436 notes=117 right_finger=0.462 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2720 steps=8358912 time_min=164 fps=847 episodes=800 ret=1.57e+03 value_loss=8.73 kl=0.00901 std=0.214 f1=0.435 precision=0.894 recall=0.287 energy=0.0435 notes=117 right_finger=0.464 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2730 steps=8389632 time_min=165 fps=847 episodes=800 ret=1.57e+03 value_loss=6.94 kl=0.0204 std=0.213 f1=0.435 precision=0.894 recall=0.287 energy=0.0435 notes=117 right_finger=0.464 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2740 steps=8420352 time_min=166 fps=847 episodes=800 ret=1.57e+03 value_loss=4.64 kl=0.0185 std=0.213 f1=0.435 precision=0.894 recall=0.288 energy=0.0435 notes=117 right_finger=0.465 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2750 steps=8451072 time_min=166 fps=847 episodes=800 ret=1.58e+03 value_loss=3.44 kl=0.0254 std=0.213 f1=0.437 precision=0.896 recall=0.289 energy=0.0434 notes=117 right_finger=0.466 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=2760 steps=8481792 time_min=167 fps=847 episodes=800 ret=1.58e+03 value_loss=3.08 kl=0.0118 std=0.213 f1=0.437 precision=0.896 recall=0.289 energy=0.0434 notes=117 right_finger=0.466 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=2770 steps=8512512 time_min=167 fps=847 episodes=800 ret=1.58e+03 value_loss=0.46 kl=0.0143 std=0.213 f1=0.439 precision=0.899 recall=0.29 energy=0.0433 notes=117 right_finger=0.467 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2780 steps=8543232 time_min=168 fps=847 episodes=800 ret=1.58e+03 value_loss=2.76 kl=0.0118 std=0.213 f1=0.439 precision=0.899 recall=0.29 energy=0.0433 notes=117 right_finger=0.467 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2790 steps=8573952 time_min=169 fps=847 episodes=800 ret=1.58e+03 value_loss=4.04 kl=0.0193 std=0.213 f1=0.439 precision=0.899 recall=0.29 energy=0.0433 notes=117 right_finger=0.467 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2800 steps=8604672 time_min=169 fps=847 episodes=800 ret=1.59e+03 value_loss=0.944 kl=0.00993 std=0.213 f1=0.441 precision=0.9 recall=0.292 energy=0.0432 notes=117 right_finger=0.469 fingers_used=8.19 level=0 n_cur=800 unstable=0
+iter=2810 steps=8635392 time_min=170 fps=847 episodes=800 ret=1.59e+03 value_loss=3.27 kl=0.017 std=0.213 f1=0.441 precision=0.9 recall=0.292 energy=0.0432 notes=117 right_finger=0.469 fingers_used=8.19 level=0 n_cur=800 unstable=0
+iter=2820 steps=8666112 time_min=170 fps=847 episodes=800 ret=1.59e+03 value_loss=2.47 kl=0.0198 std=0.213 f1=0.441 precision=0.9 recall=0.292 energy=0.0432 notes=117 right_finger=0.469 fingers_used=8.19 level=0 n_cur=800 unstable=0
+iter=2830 steps=8696832 time_min=171 fps=847 episodes=800 ret=1.59e+03 value_loss=13.2 kl=0.00983 std=0.213 f1=0.443 precision=0.9 recall=0.294 energy=0.0431 notes=117 right_finger=0.472 fingers_used=8.18 level=0 n_cur=800 unstable=0
+iter=2840 steps=8727552 time_min=172 fps=847 episodes=800 ret=1.59e+03 value_loss=2.38 kl=0.0207 std=0.213 f1=0.443 precision=0.9 recall=0.294 energy=0.0431 notes=117 right_finger=0.472 fingers_used=8.18 level=0 n_cur=800 unstable=0
+iter=2850 steps=8758272 time_min=172 fps=847 episodes=800 ret=1.59e+03 value_loss=1.27 kl=0.0161 std=0.213 f1=0.443 precision=0.9 recall=0.294 energy=0.0431 notes=117 right_finger=0.472 fingers_used=8.17 level=0 n_cur=800 unstable=0
+iter=2860 steps=8788992 time_min=173 fps=847 episodes=800 ret=1.59e+03 value_loss=34.7 kl=0.0172 std=0.213 f1=0.445 precision=0.901 recall=0.296 energy=0.043 notes=117 right_finger=0.474 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2870 steps=8819712 time_min=173 fps=847 episodes=800 ret=1.59e+03 value_loss=7.76 kl=0.0149 std=0.213 f1=0.445 precision=0.901 recall=0.296 energy=0.043 notes=117 right_finger=0.474 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2880 steps=8850432 time_min=174 fps=847 episodes=800 ret=1.59e+03 value_loss=2.33 kl=0.0146 std=0.213 f1=0.445 precision=0.901 recall=0.296 energy=0.043 notes=117 right_finger=0.475 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2890 steps=8881152 time_min=175 fps=847 episodes=800 ret=1.6e+03 value_loss=4.92 kl=0.0238 std=0.213 f1=0.447 precision=0.901 recall=0.297 energy=0.0428 notes=117 right_finger=0.477 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2900 steps=8911872 time_min=175 fps=847 episodes=800 ret=1.6e+03 value_loss=7 kl=0.0131 std=0.213 f1=0.447 precision=0.901 recall=0.297 energy=0.0428 notes=117 right_finger=0.477 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2910 steps=8942592 time_min=176 fps=847 episodes=800 ret=1.6e+03 value_loss=0.7 kl=0.0178 std=0.213 f1=0.449 precision=0.902 recall=0.299 energy=0.0427 notes=117 right_finger=0.48 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=2920 steps=8973312 time_min=177 fps=847 episodes=800 ret=1.6e+03 value_loss=3.9 kl=0.0132 std=0.213 f1=0.45 precision=0.902 recall=0.3 energy=0.0427 notes=117 right_finger=0.481 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=2930 steps=9004032 time_min=177 fps=847 episodes=800 ret=1.6e+03 value_loss=1.98 kl=0.0189 std=0.213 f1=0.45 precision=0.902 recall=0.3 energy=0.0427 notes=117 right_finger=0.481 fingers_used=8.16 level=0 n_cur=800 unstable=0
+iter=2940 steps=9034752 time_min=178 fps=847 episodes=800 ret=1.61e+03 value_loss=0.86 kl=0.0225 std=0.213 f1=0.452 precision=0.901 recall=0.302 energy=0.0426 notes=117 right_finger=0.483 fingers_used=8.14 level=0 n_cur=800 unstable=0
+iter=2950 steps=9065472 time_min=178 fps=847 episodes=800 ret=1.61e+03 value_loss=2.52 kl=0.0175 std=0.213 f1=0.452 precision=0.901 recall=0.302 energy=0.0426 notes=117 right_finger=0.483 fingers_used=8.14 level=0 n_cur=800 unstable=0
+iter=2960 steps=9096192 time_min=179 fps=847 episodes=800 ret=1.61e+03 value_loss=3.14 kl=0.0143 std=0.213 f1=0.452 precision=0.901 recall=0.302 energy=0.0426 notes=117 right_finger=0.484 fingers_used=8.15 level=0 n_cur=800 unstable=0
+iter=2970 steps=9126912 time_min=180 fps=847 episodes=800 ret=1.61e+03 value_loss=1.72 kl=0.0143 std=0.213 f1=0.454 precision=0.9 recall=0.304 energy=0.0425 notes=117 right_finger=0.486 fingers_used=8.15 level=0 n_cur=800 unstable=0
+[capped] rc=0 peak=4096MiB oom_kill=0
