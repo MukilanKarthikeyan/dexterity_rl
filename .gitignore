@@ -28,3 +28,6 @@ data/piano_corpus.json
 data/furelise_notes.json
 data/furelise_notes_nearest.json
 site_picker/media/
+# demo archive for GitHub (built by src/export_picks.py; uploaded by hand)
+github_archive/
+runs/github_rerender/

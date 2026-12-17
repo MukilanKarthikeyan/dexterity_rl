@@ -52,6 +52,7 @@ def need_main():
 
 # ------------------------------------------------------------------ geometry
 def tess(gtype, size, n=32):
+    gtype = G(int(gtype))                               # numpy ints don't compare equal to the pybind enum inside `in (...)`
     if gtype == G.mjGEOM_BOX:
         x, y, z = size; v = np.array([[sx * x, sy * y, sz * z] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
         return v, np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
@@ -134,8 +135,14 @@ def resolve(path):
 
 
 def load(ckpt):
+    """PPO teachers/experts (ActorCritic), SAC piano experts (tanh actor) and camera students (distill.Student, recurrent)"""
     ckpt = resolve(ckpt)
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
+    if ck.get("algo") == "sac":
+        need_main(); from piano_sac import load_actor; return ck, load_actor(ckpt, torch.device("cpu"))
+    if "prop_dim" in ck:
+        from distill import Student
+        pol = Student(ck["prop_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval(); return ck, pol
     pol = ActorCritic(ck["obs_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval(); return ck, pol
 
 
@@ -144,12 +151,14 @@ def make_env(task, ck=None, obj_set=""):
         import env as E
         kw = dict((ck or {}).get("env_kw") or {})
         if obj_set: kw["obj_set"] = obj_set
+        if "prop_dim" in (ck or {}):                    # students see the 4 wrist/scene cameras
+            from distill import IMG; return E.ChopstickEnv(seed=0, render=True, img=IMG, **kw), kw
         return E.ChopstickEnv(seed=0, **kw), kw
     need_main()
     if task == "typing":
         import typing_env as TE; return TE.TypingEnv(seed=123, reward_v=(ck or {}).get("reward_v", "t1")), {}
     import piano_env as PE
-    return PE.PianoEnv(seed=0, reward_v=(ck or {}).get("reward_v", "p1"), weighted=(ck or {}).get("weighted", False)), {}
+    return PE.PianoEnv(seed=0, reward_v=(ck or {}).get("reward_v", "p1"), weighted=(ck or {}).get("weighted", False), obs_v=(ck or {}).get("obs_v", "grid")), {}
 
 
 # ------------------------------------------------------------------ rig
@@ -231,7 +240,13 @@ def notes_frame(Gm, on, t, xs, black, look=75, W=1600, H=420):
 def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, piece=None):
     ck, pol = load(ckpt); e, kw = make_env(task, ck, obj_set); m, d = e.m, e.d
     fps = int(round(1 / (0.04 if task != "typing" else 0.02)))          # one frame per policy step: chopsticks/piano 25 Hz, typing 50 Hz
-    act = lambda o: pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).detach().numpy()
+    hid = [None]
+
+    def act(o):
+        if "prop_dim" in ck:                            # recurrent camera student: images + proprioception, keeps its hidden state
+            im = torch.tensor(e.render_cams())[None, None]; pr = torch.tensor(e.proprio(), dtype=torch.float32)[None, None]
+            a_, hid[0] = pol(im, pr, hid[0]); return a_[0, 0].clamp(-1, 1).detach().numpy()
+        return pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).detach().numpy()
     seqdir = os.path.join(OUT, name + "_seq"); shutil.rmtree(seqdir, ignore_errors=True)
     if task == "chopsticks":
         import env as E

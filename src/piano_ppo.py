@@ -89,7 +89,7 @@ def train(a):
         row = dict(iter=it, steps=total, time_min=(time.time() - t0) / 60, fps=total / (time.time() - t0), episodes=len(rec),
                    ret=np.mean([e["ret"] for e in rec]) if rec else 0, policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item())
         cur = [e for e in rec if e["level"] == lvl]
-        for k in ("f1", "precision", "recall", "energy", "notes") + (("sf1", "sprecision", "srecall") if a.weighted else ()) + (("right_finger", "fingers_used") if a.reward_v == "p4" else ()):
+        for k in ("f1", "precision", "recall", "energy", "notes") + (("sf1", "sprecision", "srecall") if a.weighted else ()) + (("right_finger", "fingers_used", "posture") if a.reward_v in ("p4", "p4s") else ()):
             row[k] = np.mean([e[k] for e in cur]) if cur else np.nan
         row["level"] = lvl; row["n_cur"] = len(cur)
         if len(cur) >= 300 and lvl < a.max_level and row["sf1" if a.weighted else "f1"] > a.adv_at:     # weighted: the notes must sound

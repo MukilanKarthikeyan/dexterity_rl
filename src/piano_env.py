@@ -63,6 +63,7 @@ P4 = dict(
            ("Smoothness", "−0.01·Σ(a − a_prev)²", "typing's"),
            ("Energy", "as p1", "RoboPianist")])
 REWARD_VERSIONS["p4"] = P4
+REWARD_VERSIONS["p4s"] = P4         # p4 + posture: idle fingers pulled to the ready pose, finger-joint speed penalised
 FSCALE = 1.0               # p4 finger action range (rad) about the ready pose; typing used 0.7, piano keys need a deeper press
 WRIST_DOWN = 0.012          # p3: ready pose 12 mm lower, so a modest finger bend reaches the bottom of a key
 
@@ -71,7 +72,7 @@ class PianoEnv:
     def __init__(self, seed=0, render=False, reward_v="p1", weighted=False, obs_v="grid"):
         self.rng = np.random.default_rng(seed); self.reward_v = reward_v; self.weighted = weighted
         self.obs_v = obs_v          # "grid": RoboPianist's 88-key x 0.4 s roll (p1-p5); "events": notes as a list in the wrist frame (p6)
-        self.p4 = reward_v == "p4"
+        self.p4 = reward_v in ("p4", "p4s"); self.posture = reward_v == "p4s"
         # p4 (from typing): 50 Hz control; the piano roll lookahead still covers 0.4 s (10 rows, every 2nd step)
         self.dt, self.nsub, self.stride = (0.02, 10, 2) if self.p4 else (DT_CTRL, N_SUB, 1)
         self.p_scale = 0.3 if self.p4 else 0.0; self.p_corpus = 0.0
@@ -79,6 +80,7 @@ class PianoEnv:
         self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
         self.wrist_a = {s: [m.actuator(f"a_{s}_{j}").id for j in ("wx", "wy", "wz", "wr1", "wr2", "wr3")] for s in "lr"}
+        self.fing_dof = np.array([m.jnt_dofadr[m.actuator_trnid[a_, 0]] for s_ in "lr" for a_ in self.fing_a[s_]])
         self.act_ids = np.array(self.fing_a["l"] + self.wrist_a["l"] + self.fing_a["r"] + self.wrist_a["r"]); self.act_dim = len(self.act_ids)
         self.x_act = np.array([self.act_ids.tolist().index(self.wrist_a[s][0]) for s in "lr"])      # action slots of the sideways slides
         c0 = np.zeros(m.nu); lo, hi = np.zeros(m.nu), np.zeros(m.nu)
@@ -89,7 +91,7 @@ class PianoEnv:
                     lo[a], hi[a] = m.actuator_ctrlrange[a]
             for j, a in zip(("wx", "wy", "wz", "wr1", "wr2", "wr3"), self.wrist_a[s]):
                 r = m.jnt_range[m.joint(f"{s}_{j}").id]; lo[a], hi[a] = r * (1.0 if j[1] in "xyz" else 0.7)
-        if reward_v in ("p3", "p4"):
+        if reward_v in ("p3", "p4", "p4s"):
             for s_ in "lr": c0[self.wrist_a[s_][2]] -= WRIST_DOWN
         if self.p4:                                        # typing-style action scale: fingers ±FSCALE rad about the ready pose (typing: 0.7)
             for s_ in "lr":
@@ -175,7 +177,8 @@ class PianoEnv:
             info = dict(ret=self.ep["ret"], precision=P, recall=R, f1=2 * P * R / max(P + R, 1e-9), level=self.level, notes=len(self.notes),
                         energy=self.ep["energy"] / self.t, unstable=float(unstable))
             if self.p4:                                         # finger use: share of notes played with the score's finger
-                info.update(right_finger=self.nf_right / max(self.nf_total, 1), fingers_used=float(np.sum(self.used > 0)))
+                info.update(right_finger=self.nf_right / max(self.nf_total, 1), fingers_used=float(np.sum(self.used > 0)),
+                            posture=self.ep.get("posture", 0.0) / max(self.t, 1))
             if self.weighted:                                   # sounded notes: struck hard enough to hit the string
                 sP = self.stp / max(self.stp + self.sfp, 1); sR = self.stp / max(self.son, 1)
                 info.update(sf1=2 * sP * sR / max(sP + sR, 1e-9), sprecision=sP, srecall=sR)
@@ -217,7 +220,7 @@ class PianoEnv:
             who = int(np.argmin(np.linalg.norm(tips_now - d.site_xpos[self.key_site[k]], axis=1)))
             self.nf_total += 1; self.used[who] += 1
             if want and who in want: self.nf_right += 1
-            elif want: bonus *= 0.4
+            elif want: bonus *= 0.2 if self.posture else 0.4         # p4s: the score's finger matters more
             kp += bonus
         if bad.any(): kp -= 1.0 * float(bad.sum()); self.clean = False
         h = int(round(0.2 / self.dt)); F2 = self.F[t:t + h + 1]; f = np.full(10, -1)
@@ -233,6 +236,15 @@ class PianoEnv:
             hgt = np.maximum(0.0, tips[~act, 2] - top - 0.01)
             fing += 0.1 * float(np.mean(1 - np.tanh(hgt / 0.02)))
         fing -= 0.01 * float(np.sum((a - self.prev_a) ** 2))
+        if self.posture:                                            # p4s: tendon fingers stay near the relaxed ready pose
+            # finger j's 4 actions: right fingers 0-4 -> a[26 + 4j:], left fingers 5-9 -> a[4(j - 5):] (action 0 = ready pose)
+            fa = np.stack([a[26 + 4 * j:30 + 4 * j] if j < 5 else a[4 * (j - 5):4 * (j - 5) + 4] for j in range(10)])
+            dev = np.mean(fa ** 2, axis=1)                          # per finger, 0 at the ready pose, 1 at the limits
+            jv = self.d.qvel[self.fing_dof]
+            pen = 0.3 * float(np.mean(dev[~act])) if (~act).any() else 0.0      # idle fingers: strong pull back to ready
+            pen += 0.05 * float(np.mean(dev[act])) if act.any() else 0.0         # playing fingers: only a mild pull
+            pen += 0.0005 * float(np.mean(jv ** 2))                               # fast finger-joint motion
+            fing -= pen; self.ep["posture"] = self.ep.get("posture", 0.0) + float(np.mean(dev))
         return kp, fing
 
     def reward(self, a):
