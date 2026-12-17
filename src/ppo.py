@@ -129,7 +129,7 @@ def train(args):
         sd = torch.load(args.init, map_location=dev, weights_only=False)["model"]
         if sd["norm.mean"].shape[0] != venv.obs_dim: load_padded(ac, sd); print(f"warm start {args.init}: obs {sd['norm.mean'].shape[0]} -> {venv.obs_dim} (zero-padded)", flush=True)
         else: ac.load_state_dict(sd)
-    if args.task == "sort": venv.set_attr(level=args.level, p_carry=args.p_carry); level = args.level
+    if args.task == "sort": venv.set_attr(level=args.level, p_carry=args.p_carry, assist=args.assist); level = args.level
     opt = torch.optim.Adam(ac.parameters(), lr=args.lr)
     lr = args.lr; N, T = venv.n, args.horizon
     log_f = open(os.path.join(args.out, "train_log.csv"), "w", newline=""); W = None
@@ -238,6 +238,7 @@ if __name__ == "__main__":
     ap.add_argument("--obj_w", default="1,1,1,2"); ap.add_argument("--adv_at", type=float, default=0.4); ap.add_argument("--drop_pen", type=float, default=15.0); ap.add_argument("--slip_pen", type=float, default=0.0)
     ap.add_argument("--grip", default="current", choices=["current", "textbook"]); ap.add_argument("--hand", default="open", choices=["open", "fixed"])
     ap.add_argument("--task", default="chopsticks", choices=["chopsticks", "pickup", "sort"]); ap.add_argument("--level", type=int, default=0, help="sort: starting curriculum level (distractors)")
+    ap.add_argument("--assist", type=float, default=0.0, help="sort: >0 = scripted carry/place scaffold, policy wrist action scaled by this as a residual")
     ap.add_argument("--p_carry", type=float, default=0.0, help="sort: fraction of episodes started mid-carry (data/sort_carry_states.pkl)")
     ap.add_argument("--obj_set", default="small", choices=["small", "medium"]); ap.add_argument("--max_steps", type=float, default=0, help="stop after this many env steps (0 = no limit)")
     train(ap.parse_args())

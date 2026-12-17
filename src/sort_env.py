@@ -157,10 +157,39 @@ class SortEnv(E.ChopstickEnv):
         self.wrist_tgt = d.ctrl[self.wu].copy(); self.prev_a = np.zeros(self.act_dim)
         self.nbad = d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number
         self.t = 0; self.hold = 0; self.success = False; self.prev_air = False; self.was_lifted = False
-        self.cleared = False; self.carried_over = False; self.settle = 0; self.wrong_n = 0; self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None
+        self.cleared = False; self.carried_over = False; self.settle = 0; self.wrong_n = 0; self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None; self.t_over = 0
         self.ep = dict(ret=0.0, max_lift=0.0, fmax=0.0, f_tip_mean=[], drop_cs=False, drop_obj=False, cleared=False, over=False,
                        released_in=False, wrong=False, flicked=False, hand_touch=False, back_in_src=0)
         return self._obs_teacher()
+
+    # ---------------- scripted carry/place scaffold (v4): the policy's action is a residual on a simple controller
+    # that, once the object is lifted clear of the rim, carries it ~3 cm above the rim to its bowl, lowers it to ~1 cm above
+    # the bowl floor and opens the sticks along the grip's open/close synergy. Pure RL (v1-v3) lifted well but never learned
+    # to lower and let go; this controller alone sorts ~55-60% of objects that start right over the bowl.
+    assist = 0.0
+    _u_open = None
+
+    def _scaffold(self, a):
+        if self.assist <= 0 or not self.cleared: return a
+        if self._u_open is None: self._u_open = np.load(os.path.join(scene.ROOT, "data/prior/synergy_current.npy"))
+        op = self.d.xpos[self.objs[self.obj][0]]; tb = self.bowl_xy(self.target_bowl)
+        bottom = op[2] - self.obj_rest_h; dxy = np.linalg.norm(op[:2] - tb)
+        base = np.zeros_like(a); w = 0.0
+        base[:2] = np.clip((tb - op[:2]) / 0.008 * 0.5, -0.5, 0.5)
+        if dxy > 0.012 and not self.carried_over:
+            base[2] = np.clip((scene.TABLE_Z + WALL_H + 0.03 - bottom) / 0.008 * 0.5, -0.5, 0.5)
+        else:
+            goal = scene.TABLE_Z + FLOOR_T + 0.01
+            base[2] = np.clip((goal - bottom) / 0.008 * 0.5, -0.5, 0.5)
+            self.t_over = getattr(self, "t_over", 0) + 1
+            if bottom - goal < 0.004 or self.t_over > 40: w = 1.0
+        out = a.copy(); out[:3] = base[:3] + self.assist * a[:3]           # wrist translation: controller + learned residual
+        out[6:] = (1 - w) * a[6:] + w * self._u_open                       # fingers: policy, except while releasing
+        return np.clip(out, -1, 1)
+
+    def step(self, a):
+        if self.assist > 0 and not self.cleared: self.t_over = 0
+        return super().step(self._scaffold(np.clip(a, -1, 1)))
 
     # ---------------- mid-carry starts (v3): episodes begin with the object already held clear of the rim, somewhere on a
     # carry toward its bowl (states harvested by sort_harvest.py), so lowering + releasing get practised every episode.
@@ -179,7 +208,7 @@ class SortEnv(E.ChopstickEnv):
         self.prev_a = np.zeros(self.act_dim); self.nbad = d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number
         self.t = 0; self.hold = 0; self.success = False; self.prev_air = True; self.was_lifted = True
         self.cleared = True; self.carried_over = bool(s["carried_over"]); self.settle = 0; self.wrong_n = 0
-        self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None
+        self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None; self.t_over = 0
         self.ep = dict(ret=0.0, max_lift=0.0, fmax=0.0, f_tip_mean=[], drop_cs=False, drop_obj=False, cleared=True, over=False,
                        released_in=False, wrong=False, flicked=False, hand_touch=False, back_in_src=0, from_pool=True)
         return self._obs_teacher()
