@@ -1,0 +1,79 @@
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+  fe057-prelude-in-a-major-op-28-no-7-andantino F1 0.229  precision 0.664  recall 0.138  right finger 0.71, 3 fingers
+rendered iter 500: mean F1 0.229 on RoboPianist's pieces
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+  fe057-prelude-in-a-major-op-28-no-7-andantino F1 0.402  precision 0.810  recall 0.268  right finger 0.88, 7 fingers
+rendered iter 1100: mean F1 0.402 on RoboPianist's pieces
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+  fe057-prelude-in-a-major-op-28-no-7-andantino F1 0.568  precision 0.874  recall 0.421  right finger 0.69, 8 fingers
+rendered iter 1700: mean F1 0.568 on RoboPianist's pieces
+WARNING: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-left', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/src/piano_env.py:79: UserWarning: Attach conflict when attaching 'wujihand2_1-right', policy is 'warning'
+impratio: parent has 1 (default), child has 10, keeping parent value
+cone: parent has 0 (default), child has 1, keeping parent value
+  self.m = PS.build(cams=render, weighted=weighted).compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+  fe057-prelude-in-a-major-op-28-no-7-andantino F1 0.617  precision 0.905  recall 0.469  right finger 0.70, 8 fingers
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+rendered iter 2032: mean F1 0.617 on RoboPianist's pieces
+[capped] rc=0 peak=2634MiB oom_kill=0

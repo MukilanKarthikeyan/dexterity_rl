@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_fe095-preludes-nos-1-2-3/piano_last.pt",
+ "iter": 2107,
+ "steps": 6475776,
+ "level": 0,
+ "pieces": {
+  "fe095-preludes-nos-1-2-3": {
+   "ret": 1948.4335157039447,
+   "precision": 0.8375451263537906,
+   "recall": 0.6590909090909091,
+   "f1": 0.7376788553259142,
+   "level": 0.0,
+   "notes": 72.0,
+   "energy": 0.012664429870348994,
+   "unstable": 0.0,
+   "right_finger": 0.7894736842105263,
+   "fingers_used": 6.0,
+   "played": 48.0
+  }
+ },
+ "mean_f1": 0.7376788553259142,
+ "heldout_f1": null
+}

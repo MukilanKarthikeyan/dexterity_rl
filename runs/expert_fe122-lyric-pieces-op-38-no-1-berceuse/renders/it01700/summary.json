@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_fe122-lyric-pieces-op-38-no-1-berceuse/piano_01700.pt",
+ "iter": 1700,
+ "steps": 5225472,
+ "level": 0,
+ "pieces": {
+  "fe122-lyric-pieces-op-38-no-1-berceuse": {
+   "ret": 2063.851946462818,
+   "precision": 0.9350706713780919,
+   "recall": 0.6739891754218402,
+   "f1": 0.7833487511563367,
+   "level": 0.0,
+   "notes": 97.0,
+   "energy": 0.012087535136118962,
+   "unstable": 0.0,
+   "right_finger": 0.9545454545454546,
+   "fingers_used": 9.0,
+   "played": 55.0
+  }
+ },
+ "mean_f1": 0.7833487511563367,
+ "heldout_f1": null
+}

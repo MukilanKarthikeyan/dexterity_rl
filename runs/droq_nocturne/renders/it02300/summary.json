@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/droq_nocturne/piano_02300.pt",
+ "iter": 2300,
+ "steps": 27600,
+ "level": 0,
+ "pieces": {
+  "nocturne-rousseau": {
+   "ret": 186.72037904517452,
+   "precision": 0.09330143540669857,
+   "recall": 0.011450381679389313,
+   "f1": 0.02039748953974895,
+   "level": 0.0,
+   "notes": 117.0,
+   "energy": 0.018917592965350283,
+   "unstable": 0.0,
+   "right_finger": 0.0,
+   "fingers_used": 2.0,
+   "played": 22.0
+  }
+ },
+ "mean_f1": 0.02039748953974895,
+ "heldout_f1": null
+}

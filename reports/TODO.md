@@ -1,6 +1,6 @@
 # Project queue (updated 2026-12-16)
 
-## Tonight (until 00:10 PST / 03:10 EST, own jobs only)
+## Done overnight 2026-12-16 (results in reports/piano/NEXT_EXPERIMENT.md log)
 1. Throughput probe: 2, 4, 6 PPO experts at once (`runs/throughput_probe.sh`).
 2. Full DroQ (UTD 20) on the Nocturne (`runs/overnight_1216.sh`, out `runs/droq_nocturne`).
 3. Expert wave 1 started on the first K FürElise clips (same script; K from the probe). Each stops by 23:40 and resumes later.
@@ -8,7 +8,7 @@
 ## Next
 - Picker: user marks git / no git in the clip-picker artifact; re-render the picked clips with the single-hand visual fix
   (`render_style.style_hands`: collision meshes hidden, blue links) and pack them with the charts for GitHub.
-- Expert wave 1: finish to F1 ≥ 0.9 or ~8 h each, keep the best checkpoint by render; leave out experts under 0.8.
+- Expert wave 1: resume the 6 started experts (render F1 0.62–0.81 after 3.5 h) with --init from their piano_last.pt, and start the other 7; finish to F1 ≥ 0.9 or ~8 h each, keep the best checkpoint by render; leave out experts under 0.8.
 - Student transformer: BC then DAgger on wave 1, on the GPU while the CPU trains waves 2–4.
 - Expert waves 2–4 up to 50 clips (`data/expert_clips.json`); score the benchmark after each wave.
 - Fine-tune the student on its own best rollouts (CPL or AWR), once a student exists.

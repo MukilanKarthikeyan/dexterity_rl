@@ -204,6 +204,12 @@ What this means for us:
   Add noise during expert training.
 
 ## Log
+- 2026-12-17: **Overnight 12-16 (20:09–00:00 PST).** Throughput probe: 2/4/6 PPO experts at once = 1740/2620/3140 env steps/s
+  total (870/655/520 each); 6 chosen. Expert wave 1, first 6 FürElise clips, 211 min each (~6.4 M steps), render F1 1 h → 2 h → 3 h → final:
+  Grieg Berceuse 0.37/0.69/0.78/**0.81**; Mahler 0.29/0.57/0.64/0.77; Gershwin 0.29/0.67/0.68/0.74; Bach BWV 808 iv 0.24/0.54/0.63/0.70;
+  BWV 808 ii 0.17/0.49/0.60/0.65; Chopin op. 28 no. 7 0.23/0.40/0.57/0.62. All still rising; resume each to F1 ≥ 0.9 (8 h cap).
+  These 24 s clips learn ~2× faster per step than the 35 s Nocturne (0.65 at 5.8 M). Full DroQ (UTD 20): 9 env steps/s,
+  118 k steps in 3.5 h, render 0.03; not viable in wall-clock time on this machine. Licence: experts are NON-COMMERCIAL (FürElise).
 - 2026-12-16: warm start from p6 failed (render 0.48 vs from-scratch 0.72 at 9.2 M steps). Fixed the render loop's
   checkpoint sort, which had hidden SAC's last 3 h; recovered the SAC curve. Added GLOSSARY.md.
 - 2026-12-16: Step 0 done (table above). Easy piece ≈ 1 h; Nocturne doesn't reach 0.8 in 6 h with either algorithm.

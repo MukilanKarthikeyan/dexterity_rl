@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_fe040-in-meines-vaters-garten/piano_01800.pt",
+ "iter": 1800,
+ "steps": 5532672,
+ "level": 0,
+ "pieces": {
+  "fe040-in-meines-vaters-garten": {
+   "ret": 1824.6962624015594,
+   "precision": 0.8261700095510984,
+   "recall": 0.5223429951690821,
+   "f1": 0.6400295967443581,
+   "level": 0.0,
+   "notes": 107.0,
+   "energy": 0.0159285778617753,
+   "unstable": 0.0,
+   "right_finger": 0.9821428571428571,
+   "fingers_used": 5.0,
+   "played": 69.0
+  }
+ },
+ "mean_f1": 0.6400295967443581,
+ "heldout_f1": null
+}

@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_fe057-prelude-in-a-major-op-28-no-7-andantino/piano_01700.pt",
+ "iter": 1700,
+ "steps": 5225472,
+ "level": 0,
+ "pieces": {
+  "fe057-prelude-in-a-major-op-28-no-7-andantino": {
+   "ret": 1250.3525474161984,
+   "precision": 0.8742791234140715,
+   "recall": 0.42087729039422545,
+   "f1": 0.568215892053973,
+   "level": 0.0,
+   "notes": 80.0,
+   "energy": 0.012274338224816593,
+   "unstable": 0.0,
+   "right_finger": 0.6875,
+   "fingers_used": 8.0,
+   "played": 39.0
+  }
+ },
+ "mean_f1": 0.568215892053973,
+ "heldout_f1": null
+}

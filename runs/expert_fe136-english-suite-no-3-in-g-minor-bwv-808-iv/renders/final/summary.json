@@ -1,0 +1,23 @@
+{
+ "ckpt": "runs/expert_fe136-english-suite-no-3-in-g-minor-bwv-808-iv/piano_last.pt",
+ "iter": 2051,
+ "steps": 6303744,
+ "level": 0,
+ "pieces": {
+  "fe136-english-suite-no-3-in-g-minor-bwv-808-iv": {
+   "ret": 1985.5934324841487,
+   "precision": 0.9004543577034283,
+   "recall": 0.5702328014648183,
+   "f1": 0.698270339525945,
+   "level": 0.0,
+   "notes": 87.0,
+   "energy": 0.01151166519150836,
+   "unstable": 0.0,
+   "right_finger": 0.8,
+   "fingers_used": 10.0,
+   "played": 49.0
+  }
+ },
+ "mean_f1": 0.698270339525945,
+ "heldout_f1": null
+}
