@@ -34,7 +34,7 @@ class ChopstickEnv:
           obj_set: "small" (0.6-2.4 cm, the task) | "medium" (3-5 cm, irregular proportions, like the demo video's objects)"""
         assert grip in GRIPS and hand in ("open", "fixed") and obj_set in ("small", "medium")
         self.grip, self.hand, self.obj_set = grip, hand, obj_set
-        self.m = scene.build(pretty=pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+        self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.d_scratch = mujoco.MjData(m)    # mj_setConst works in a scratch MjData so the live state is untouched
         self.rng = np.random.default_rng(seed)
         P = np.load(os.path.join(scene.ROOT, "data/prior/grip_prior.npz"))
@@ -73,6 +73,10 @@ class ChopstickEnv:
         self.cam_ids = [m.camera(c).id for c in scene.CAM_NAMES]
         self.base_friction = {k: m.geom_friction[v[3]].copy() for k, v in {**self.cs, **self.objs}.items()}
         self.obs_dim = len(self._obs_teacher(dummy=True))
+
+    def build_spec(self, pretty):
+        """Scene spec; subclasses (sort_env) add geometry here."""
+        return scene.build(pretty=pretty)
 
     # ---------------- helpers
     def _tip_height(self, G, wh):
