@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grip ablation viewer</title>
+<meta name="claude:search" content="A video viewer for a robot-hand chopstick experiment comparing four training arms (two grips times free or fixed fingers). Pick an arm, a training stage and an object to play a high-resolution clip, or compare all four arms side by side at the same moment. Laid out like an engineering datasheet with a colour per arm, a 2x2 matrix of results and a success grid of arms by training stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an experiment log a robotics team scans and then digs into
+   IDEA engineering datasheet: a 2x2 test matrix with a colour per arm, a film viewer, an outcome grid
+   PICTURE the clip itself, large, with the arm's colour framing it; the 2x2 matrix is the map that drives it
+   COLOUR white ground, black ink, cobalt title strip; arms A blue, B magenta, C green, D orange
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT title strip; matrix left + player right on a laptop; stacked title, player, matrix, grid on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mut:light-dark(#5b6170,#9aa2b8);--line:light-dark(#d9dce5,#262c40);--zone:light-dark(#eef2ff,#121831);--strip:#1240e0;
+--A:#3a91e8;--B:#c45ac8;--C:#5aa83a;--D:#e3823e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.strip{background:var(--strip);color:#fff;padding:22px max(5vw,16px) 20px}
+.strip h1{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:700;max-width:30ch;text-wrap:balance}
+.strip p{margin:8px 0 0;max-width:78ch;color:#dfe6ff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;padding-top:24px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{order:2}.stage{order:1}}
+.lbl{font-size:13px;color:var(--mut);margin:0 0 6px}
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.mx .h{font-size:13px;color:var(--mut);align-self:end;padding:0 2px}
+.mx .r{font-size:13px;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.arm{appearance:none;border:2px solid var(--line);background:var(--zone);color:var(--ink);border-radius:8px;padding:10px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.arm b{font:700 26px/1 "Space Grotesk",sans-serif;color:var(--c)}
+.arm .n{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.arm .s{display:block;font-variant-numeric:tabular-nums;font-size:14px;margin-top:6px;white-space:nowrap}
+.arm[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.arm:focus-visible,button:focus-visible{outline:3px solid var(--strip);outline-offset:2px}
+.ctl{margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--strip);height:32px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stage{display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.bar h2{font-size:22px}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:6px;padding:1px 8px;margin-right:6px}
+.out{font-weight:600;white-space:nowrap}.ok{color:#2f8a2f}.no{color:#c0392b}
+.vid{border:3px solid var(--c);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:1280/540}
+.vid video{display:block;width:100%;height:100%}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.quad{grid-template-columns:minmax(0,1fr)}}
+.q{display:flex;flex-direction:column;gap:4px}.q .cap{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--zone);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;font:inherit;font-size:15px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--strip);border-color:var(--strip);color:#fff}
+.note{font-size:13px;color:var(--mut)}
+.grid{margin-top:34px}
+.gt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.gt th,.gt td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;font-size:14px}
+.gt th:first-child,.gt td:first-child{text-align:left;white-space:nowrap}
+.cell{appearance:none;border:2px solid transparent;background:none;cursor:pointer;width:100%;min-height:40px;border-radius:6px;font:inherit;font-size:14px;color:var(--ink)}
+.cell .d{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.cell[aria-current=true]{border-color:var(--ink)}
+.res{margin:34px 0 48px}
+.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rt th,.rt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;font-size:15px}
+.rt th:first-child,.rt td:first-child,.rt th:nth-child(2),.rt td:nth-child(2){text-align:left}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:16px}
+.find p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<header class="strip">
+  <h1>The video's recipe works only as a pair: textbook grip with fixed fingers</h1>
+  <p>Four arms, identical training (10M steps from scratch, same reward and seeds). Pick an arm, a training stage and an object, or compare all four at the same moment. Left: wide view following the hand. Right: close-up on the chopstick tips.</p>
+</header>
+<div class="wrap">
+  <div class="main">
+    <aside class="side">
+      <p class="lbl">Arm: grip × fingers (small / medium object success)</p>
+      <div class="mx" id="mx">
+        <span></span><span class="h">Fingers free</span><span class="h">Fingers fixed</span>
+        <span class="r">Current grip</span><span id="mxA"></span><span id="mxD"></span>
+        <span class="r">Textbook grip</span><span id="mxB"></span><span id="mxC"></span>
+      </div>
+      <div class="ctl">
+        <p class="lbl">Training stage (env steps)</p>
+        <input type="range" id="stg" min="0" max="5" step="1" value="5" aria-label="Training stage">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="ctl">
+        <p class="lbl">Object</p>
+        <div class="chips" id="objs"></div>
+      </div>
+      <div class="ctl">
+        <p class="lbl">View</p>
+        <div class="btns"><button class="btn" id="vOne" aria-pressed="true">One arm</button><button class="btn" id="vAll" aria-pressed="false">Compare all four</button></div>
+        <p class="note">Keys: 1–4 or A–D pick an arm, ← → change stage, space plays or pauses.</p>
+      </div>
+    </aside>
+    <section class="stage" id="stage" aria-live="polite"><p class="note">Loading clips…</p></section>
+  </div>
+
+  <section class="grid">
+    <h2 style="font-size:22px">Every arm at every stage, <span id="gObj">cube</span></h2>
+    <p class="note">One episode per cell, same start for every arm. Click a cell to play it.</p>
+    <div class="scroll"><table class="gt" id="gt"></table></div>
+  </section>
+
+  <section class="res">
+    <h2 style="font-size:22px">Evaluation, 200 episodes per cell</h2>
+    <p class="note">25 episodes × 4 objects × seeds 7 and 123; 95% Wilson intervals. Medium objects (3–5 cm) were never trained on. v6-last is a reference trained longer from teacher-v5, not a step-matched arm.</p>
+    <div class="scroll"><table class="rt" id="rt"></table></div>
+    <div class="find">
+      <p><b>C is the best small-object arm.</b> Textbook grip with fixed fingers: 88%, and it drops the object five times less often than A.</p>
+      <p><b>B never learned to pinch.</b> Free fingers keep breaking the fragile thumb–index pen pinch, so the policy learns to hold still.</p>
+      <p><b>The current grip learns either way.</b> A and D are level on small objects; fixed fingers cost it nothing there.</p>
+      <p><b>Fixed fingers hurt on bigger objects.</b> One synergy opens the tips only 30–37 mm. One training seed per arm.</p>
+    </div>
+  </section>
+</div>
+<script>
+{
+const ARMS={A:{grip:"Current grip",hand:"fingers free",small:"82%",med:"52%"},B:{grip:"Textbook grip",hand:"fingers free",small:"0%",med:"0%"},C:{grip:"Textbook grip",hand:"fingers fixed",small:"88%",med:"25%"},D:{grip:"Current grip",hand:"fingers fixed",small:"80%",med:"18%"}};
+const EVAL=[["A","Current, free","82% [76–86]","52% [45–58]","12.5%","1.0%"],["B","Textbook, free","0% [0–2]","0% [0–2]","0%","0%"],["C","Textbook, fixed","88% [83–92]","25% [20–31]","2.5%","1.5%"],["D","Current, fixed","80% [73–85]","18% [14–24]","5.0%","0%"],["v6","Current, free (reference)","90% [86–94]","54% [47–61]","5.5%","0%"]];
+const STAGES=["0M","0.9M","2.5M","5.1M","7.6M","10M"],OBJS=["cube","cylinder","sphere","pill"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={arm:"C",stage:5,obj:"cube",view:"one"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("ablview")||"{}"))}catch(e){}
+let clips=[];const key=(a,s,o)=>a+"|"+s+"|"+o;let byKey={};
+const save=()=>{try{localStorage.setItem("ablview",JSON.stringify(st))}catch(e){}};
+for(const a of "ABCD"){const el=document.getElementById("mx"+a);el.outerHTML=`<button class="arm" data-arm="${a}" style="--c:var(--${a})" aria-pressed="false"><b>${a}</b><span class="n">${ARMS[a].grip}, ${ARMS[a].hand}</span><span class="s">${ARMS[a].small} / ${ARMS[a].med}</span></button>`}
+document.getElementById("ticks").innerHTML=STAGES.map(s=>`<span>${s}</span>`).join("");
+document.getElementById("objs").innerHTML=OBJS.map(o=>`<button class="chip" data-obj="${o}" aria-pressed="false">${o}</button>`).join("");
+document.getElementById("rt").innerHTML="<tr><th>Arm</th><th>Grip, fingers</th><th>Small</th><th>Medium</th><th>Object drops</th><th>Stick drops</th></tr>"+EVAL.map(r=>`<tr><td><span class="sw" style="background:${r[0]=="v6"?"var(--mut)":"var(--"+r[0]+")"}"></span>${r[0]}</td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+const outcome=c=>!c?'<span class="out note">not rendered</span>':c.success?`<span class="out ok">success, lifted ${c.lift_cm} cm</span>`:`<span class="out no">fail${c.lift_cm>0.5?", max lift "+c.lift_cm+" cm":""}</span>`;
+const src=c=>"media/"+encodeURIComponent(c.file);
+function render(){
+  for(const b of document.querySelectorAll(".arm"))b.setAttribute("aria-pressed",String(st.view=="one"&&b.dataset.arm==st.arm));
+  for(const b of document.querySelectorAll(".chip"))b.setAttribute("aria-pressed",String(b.dataset.obj==st.obj));
+  document.getElementById("stg").value=st.stage;
+  document.getElementById("vOne").setAttribute("aria-pressed",String(st.view=="one"));document.getElementById("vAll").setAttribute("aria-pressed",String(st.view=="all"));
+  const S=STAGES[st.stage],box=document.getElementById("stage");
+  if(st.view=="one"){
+    const c=byKey[key(st.arm,S,st.obj)];
+    box.innerHTML=`<div class="bar" style="--c:var(--${st.arm})"><h2><span class="tag">${st.arm}</span>${ARMS[st.arm].grip}, ${ARMS[st.arm].hand}</h2><span>${S} steps · ${esc(st.obj)} · ${outcome(c)}</span></div>`+
+      (c?`<div class="vid" style="--c:var(--${st.arm})"><video id="v0" src="${src(c)}" controls autoplay muted playsinline loop></video></div>`:`<p class="note">This clip has not been rendered.</p>`);
+  }else{
+    box.innerHTML=`<div class="bar"><h2>All four arms at ${S} steps, ${esc(st.obj)}</h2><button class="btn" id="sync">Restart together</button></div><div class="quad">`+["A","B","D","C"].map(a=>{const c=byKey[key(a,S,st.obj)];return `<div class="q" style="--c:var(--${a})"><div class="cap"><span><span class="tag">${a}</span>${ARMS[a].grip}, ${ARMS[a].hand}</span>${outcome(c)}</div>`+(c?`<div class="vid"><video src="${src(c)}" autoplay muted playsinline loop></video></div>`:`<p class="note">Not rendered.</p>`)+"</div>"}).join("")+"</div>";
+    document.getElementById("sync").onclick=()=>{for(const v of box.querySelectorAll("video")){v.currentTime=0;v.play().catch(()=>{})}};
+  }
+  document.getElementById("gObj").textContent=st.obj;
+  document.getElementById("gt").innerHTML="<tr><th>Arm</th>"+STAGES.map(s=>`<th>${s}</th>`).join("")+"</tr>"+["A","B","C","D"].map(a=>`<tr><td><span class="sw" style="background:var(--${a})"></span>${a} · ${ARMS[a].grip.split(" ")[0].toLowerCase()}, ${ARMS[a].hand.split(" ")[1]}</td>`+STAGES.map((s,i)=>{const c=byKey[key(a,s,st.obj)];const cur=st.view=="one"&&a==st.arm&&i==st.stage;const col=!c?"var(--line)":c.success?"#2f8a2f":"#c0392b";return `<td><button class="cell" data-a="${a}" data-i="${i}" aria-current="${cur}" aria-label="${a} at ${s}: ${c?(c.success?"success":"fail"):"not rendered"}"><span class="d" style="background:${col}"></span>${c?(c.success?c.lift_cm+" cm":"fail"):"–"}</button></td>`}).join("")+"</tr>").join("");
+  save();
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest(".arm");if(a){st.arm=a.dataset.arm;st.view="one";render();return}
+  const o=e.target.closest(".chip");if(o){st.obj=o.dataset.obj;render();return}
+  const c=e.target.closest(".cell");if(c){st.arm=c.dataset.a;st.stage=+c.dataset.i;st.view="one";render();document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"nearest"});return}
+  if(e.target.id=="vOne"){st.view="one";render()}else if(e.target.id=="vAll"){st.view="all";render()}
+});
+document.getElementById("stg").addEventListener("input",e=>{st.stage=+e.target.value;render()});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;const k=e.key.toUpperCase();
+  if("ABCD".includes(k)&&k.length==1){st.arm=k;st.view="one";render()}else if("1234".includes(k)&&k.length==1){st.arm="ABCD"[+k-1];st.view="one";render()}
+  else if(e.key=="ArrowRight"){st.stage=Math.min(5,st.stage+1);render()}else if(e.key=="ArrowLeft"){st.stage=Math.max(0,st.stage-1);render()}
+  else if(e.key==" "){const vs=[...document.querySelectorAll("#stage video")];if(vs.length){e.preventDefault();const p=vs[0].paused;for(const v of vs)p?v.play().catch(()=>{}):v.pause()}}
+});
+fetch("clips.json").then(r=>r.json()).then(j=>{clips=Array.isArray(j)?j:[];for(const c of clips)byKey[key(c.arm,c.stage,c.obj)]=c;render()}).catch(()=>{document.getElementById("stage").innerHTML='<p class="note">Could not load the clip list.</p>'});
+render();
+}
+</script>
+</body>
+</html>

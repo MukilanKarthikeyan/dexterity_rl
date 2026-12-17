@@ -1,0 +1,16 @@
+abl_B_textbook_open start Thu Dec 10 07:41:54 AM PST 2026 workers=4
+abl_B_textbook_open done Thu Dec 10 10:48:33 AM PST 2026 rc=0
+abl_C_textbook_fixed start Thu Dec 10 10:48:33 AM PST 2026 workers=12
+abl_C_textbook_fixed done Thu Dec 10 12:55:35 PM PST 2026 rc=0
+B small seed7: overall success 0.0 drop_cs 0.0 drop_obj 0.0
+B small seed123: overall success 0.0 drop_cs 0.0 drop_obj 0.0
+B medium seed7: overall success 0.0 drop_cs 0.02 drop_obj 0.0
+B medium seed123: overall success 0.0 drop_cs 0.01 drop_obj 0.0
+C small seed7: overall success 0.87 drop_cs 0.02 drop_obj 0.04
+C small seed123: overall success 0.9 drop_cs 0.01 drop_obj 0.01
+C medium seed7: overall success 0.27 drop_cs 0.0 drop_obj 0.04
+C medium seed123: overall success 0.23 drop_cs 0.01 drop_obj 0.01
+v6 small seed7: overall success 0.9 drop_cs 0.0 drop_obj 0.06
+v6 small seed123: overall success 0.91 drop_cs 0.0 drop_obj 0.05
+v6 medium seed7: overall success 0.57 drop_cs 0.03 drop_obj 0.02
+v6 medium seed123: overall success 0.51 drop_cs 0.06 drop_obj 0.04

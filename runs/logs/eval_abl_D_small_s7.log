@@ -1,0 +1,15 @@
+env options {'grip': 'current', 'hand': 'fixed', 'obj_set': 'small'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/chopsticks/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = scene.build().compile(); self.d = mujoco.MjData(self.m); m = self.m
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cylinder  success 0.76  drop_cs 0.00  drop_obj 0.00  lift 17.9cm  pinch 0.24N  peak 1.96N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+cube      success 0.88  drop_cs 0.00  drop_obj 0.08  lift 22.2cm  pinch 0.26N  peak 2.06N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+sphere    success 0.92  drop_cs 0.00  drop_obj 0.04  lift 22.2cm  pinch 0.24N  peak 1.18N
+OpenCV: FFMPEG: tag 0x30385056/'VP80' is not supported with codec id 139 and format 'webm / WebM'
+pill      success 0.68  drop_cs 0.00  drop_obj 0.00  lift 16.6cm  pinch 0.17N  peak 1.02N
+overall success 0.81 drop_cs 0.0 drop_obj 0.03
+[capped] rc=0 peak=772MiB oom_kill=0

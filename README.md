@@ -10,3 +10,10 @@ chopsticks → flicking (carrom, paper football) → typing with two hands → r
 - Not in git: `.venv/`, `third_party_dl/` (Wuji hand description, retargeting, mjlab), `data/videos/` (CC0 Wikimedia chopstick clips), `data/models/` (MediaPipe hand landmarker)
 
 Rendering needs `MUJOCO_GL=egl`.
+
+## Rendering demos in Blender
+
+Export an episode with `src/export_blender.py`, then play it back on a persistent hand rig in your own Blender scene with
+the add-on `blender/dexterity_addon.py`. Imports only rewrite the rig's keyframes, so scene, material and lighting
+changes never alter the motion. Full instructions, covering export, copying to Windows, one-time setup, importing demos and the
+file format, are in [`blender/README.md`](blender/README.md).

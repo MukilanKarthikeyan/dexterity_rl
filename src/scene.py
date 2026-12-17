@@ -58,7 +58,8 @@ def decimated_hand_hulls(k=96):
     np.savez(cache, **out); return out
 
 
-def build(timestep=0.002, img=64):
+def build(timestep=0.002, img=64, pretty=False):
+    """pretty=True adds presentation-only visuals (sky, floor, desk material, shadows); physics and geoms used by the task are unchanged."""
     spec = mujoco.MjSpec()
     spec.compiler.degree = False
     spec.option.timestep = timestep
@@ -71,6 +72,13 @@ def build(timestep=0.002, img=64):
     wb = spec.worldbody
     wb.add_light(pos=[0.3, -0.3, 0.8], dir=[-0.3, 0.3, -1], diffuse=[0.7, 0.7, 0.7], castshadow=False)
     wb.add_light(pos=[-0.4, 0.3, 0.8], dir=[0.4, -0.3, -1], diffuse=[0.4, 0.4, 0.4], castshadow=False)
+    if pretty:
+        T, B = mujoco.mjtTexture, mujoco.mjtBuiltin
+        spec.add_texture(name="sky", type=T.mjTEXTURE_SKYBOX, builtin=B.mjBUILTIN_GRADIENT, rgb1=[0.86, 0.89, 0.93], rgb2=[0.42, 0.46, 0.52], width=512, height=3072)
+        spec.add_texture(name="floor_tex", type=T.mjTEXTURE_2D, builtin=B.mjBUILTIN_CHECKER, rgb1=[0.62, 0.6, 0.57], rgb2=[0.58, 0.56, 0.53], width=512, height=512)
+        mf = spec.add_material(name="floor_mat", texrepeat=[8, 8], reflectance=0.05); mf.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "floor_tex"
+        wb.add_geom(name="floor_vis", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[3, 3, 0.1], pos=[0, 0, TABLE_Z - 0.75], material="floor_mat", contype=0, conaffinity=0, group=1)
+        wb.add_light(name="key", pos=[0.6, 0.5, 1.4], dir=[-0.4, -0.35, -1], diffuse=[0.75, 0.73, 0.7], specular=[0.2, 0.2, 0.2], castshadow=True)
     wb.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.4, 0.4, 0.02], pos=[0.15, 0, TABLE_Z - 0.02],
                 rgba=[0.55, 0.42, 0.3, 1], friction=[0.6, 0.005, 0.0001], condim=4)
 

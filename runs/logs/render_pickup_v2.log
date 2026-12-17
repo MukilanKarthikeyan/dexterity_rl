@@ -1,0 +1,72 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_00000.pt', 'steps': 4608, 'level': 0, 'success': False, 'best_err_mm': 4.1, 'file': 'teacher_00000_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_00000.pt', 'steps': 4608, 'level': 1, 'success': False, 'best_err_mm': 17.1, 'file': 'teacher_00000_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_00000.pt', 'steps': 4608, 'level': 2, 'success': False, 'best_err_mm': 204.3, 'file': 'teacher_00000_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_00000.pt', 'steps': 4608, 'level': 3, 'success': False, 'best_err_mm': 137.2, 'file': 'teacher_00000_L3.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_01100.pt', 'steps': 5073408, 'level': 0, 'success': False, 'best_err_mm': 4.1, 'file': 'teacher_01100_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_01100.pt', 'steps': 5073408, 'level': 1, 'success': False, 'best_err_mm': 3.3, 'file': 'teacher_01100_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_01100.pt', 'steps': 5073408, 'level': 2, 'success': False, 'best_err_mm': 175.7, 'file': 'teacher_01100_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_01100.pt', 'steps': 5073408, 'level': 3, 'success': False, 'best_err_mm': 120.4, 'file': 'teacher_01100_L3.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_02200.pt', 'steps': 10142208, 'level': 0, 'success': False, 'best_err_mm': 2.6, 'file': 'teacher_02200_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_02200.pt', 'steps': 10142208, 'level': 1, 'success': False, 'best_err_mm': 2.8, 'file': 'teacher_02200_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_02200.pt', 'steps': 10142208, 'level': 2, 'success': False, 'best_err_mm': 162.6, 'file': 'teacher_02200_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_02200.pt', 'steps': 10142208, 'level': 3, 'success': False, 'best_err_mm': 130.2, 'file': 'teacher_02200_L3.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_03300.pt', 'steps': 15211008, 'level': 0, 'success': False, 'best_err_mm': 0.6, 'file': 'teacher_03300_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_03300.pt', 'steps': 15211008, 'level': 1, 'success': False, 'best_err_mm': 2.3, 'file': 'teacher_03300_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_03300.pt', 'steps': 15211008, 'level': 2, 'success': False, 'best_err_mm': 203.1, 'file': 'teacher_03300_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_03300.pt', 'steps': 15211008, 'level': 3, 'success': False, 'best_err_mm': 121.3, 'file': 'teacher_03300_L3.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_04400.pt', 'steps': 20279808, 'level': 0, 'success': False, 'best_err_mm': 1.7, 'file': 'teacher_04400_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_04400.pt', 'steps': 20279808, 'level': 1, 'success': False, 'best_err_mm': 2.7, 'file': 'teacher_04400_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_04400.pt', 'steps': 20279808, 'level': 2, 'success': False, 'best_err_mm': 203.5, 'file': 'teacher_04400_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_04400.pt', 'steps': 20279808, 'level': 3, 'success': False, 'best_err_mm': 138.9, 'file': 'teacher_04400_L3.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_last.pt', 'steps': 20445696, 'level': 0, 'success': False, 'best_err_mm': 2.1, 'file': 'teacher_last_L0.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_last.pt', 'steps': 20445696, 'level': 1, 'success': False, 'best_err_mm': 1.9, 'file': 'teacher_last_L1.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_last.pt', 'steps': 20445696, 'level': 2, 'success': False, 'best_err_mm': 135.8, 'file': 'teacher_last_L2.mp4'}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+{'ckpt': 'teacher_last.pt', 'steps': 20445696, 'level': 3, 'success': False, 'best_err_mm': 124.5, 'file': 'teacher_last_L3.mp4'}

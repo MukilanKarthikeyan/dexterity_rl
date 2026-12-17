@@ -3,10 +3,16 @@ import os, sys, time, json, csv, argparse, numpy as np, torch, torch.nn as nn, m
 sys.path.insert(0, os.path.dirname(__file__))
 
 
-def worker(remote, seeds, spawn_r, pool_path=None, p_pool=0.0):
+def worker(remote, seeds, spawn_r, pool_path=None, p_pool=0.0, env_kw=None):
     os.environ.setdefault("MUJOCO_GL", "egl")
     import env as E, pickle
-    envs = [E.ChopstickEnv(seed=s) for s in seeds]
+    kw = dict(env_kw or {}); task = kw.pop("task", "chopsticks")
+    if task == "pickup":
+        import pickup_env as PE; envs = [PE.PickupEnv(seed=s, grip=kw.get("grip", "current")) for s in seeds]
+    elif task == "sort":
+        import sort_env as SE; envs = [SE.SortEnv(seed=s, grip=kw.get("grip", "current")) for s in seeds]
+    else:
+        envs = [E.ChopstickEnv(seed=s, **kw) for s in seeds]
     pool = pickle.load(open(pool_path, "rb")) if pool_path else None
     for e in envs: e.spawn_r = spawn_r; e.start_pool = pool; e.p_start_pool = p_pool
     obs = [e.reset() for e in envs]
@@ -34,12 +40,12 @@ def worker(remote, seeds, spawn_r, pool_path=None, p_pool=0.0):
 
 
 class VecEnv:
-    def __init__(self, n_workers, per_worker, seed=0, spawn_r=0.06, pool_path=None, p_pool=0.0):
+    def __init__(self, n_workers, per_worker, seed=0, spawn_r=0.06, pool_path=None, p_pool=0.0, env_kw=None):
         self.remotes, self.procs = [], []
         ctx = mp.get_context("fork")
         for w in range(n_workers):
             a, b = ctx.Pipe()
-            p = ctx.Process(target=worker, args=(b, [seed * 1000 + w * per_worker + i for i in range(per_worker)], spawn_r, pool_path, p_pool), daemon=True)
+            p = ctx.Process(target=worker, args=(b, [seed * 1000 + w * per_worker + i for i in range(per_worker)], spawn_r, pool_path, p_pool, env_kw), daemon=True)
             p.start(); self.remotes.append(a); self.procs.append(p)
         res = [r.recv() for r in self.remotes]
         self.obs = np.concatenate([r[0] for r in res]); self.obs_dim, self.act_dim = res[0][1], res[0][2]
@@ -91,16 +97,39 @@ class ActorCritic(nn.Module):
     def act_mean(self, o): return self.pi(self.norm(o))
 
 
+def load_padded(ac, sd):
+    """Load a state dict whose obs_dim is smaller than ac's (e.g. the 142-D chopstick teacher into the 162-D sort policy):
+    the old inputs keep their weights and normaliser stats, the extra inputs start with zero weights and unit stats.
+    The normaliser count is capped so the stats re-adapt quickly to the new task's distribution."""
+    own = ac.state_dict()
+    for k, v in sd.items():
+        t = own[k]
+        if v.shape == t.shape: t.copy_(v); continue
+        n = v.shape[-1]
+        if k == "norm.mean": t.zero_(); t[:n] = v
+        elif k == "norm.var": t.fill_(1.0); t[:n] = v
+        elif k.endswith("0.weight"): t.zero_(); t[:, :n] = v
+        else: raise ValueError(f"cannot pad {k}: {tuple(v.shape)} -> {tuple(t.shape)}")
+    own["norm.count"].clamp_(max=1e5)
+    ac.load_state_dict(own)
+
+
 def train(args):
     dev = torch.device("cuda")
     os.makedirs(args.out, exist_ok=True)
-    venv = VecEnv(args.workers, args.per_worker, args.seed, spawn_r=0.02, pool_path=args.pool, p_pool=args.p_pool)
+    env_kw = dict(grip=args.grip, hand=args.hand, obj_set=args.obj_set)
+    if args.task != "chopsticks": env_kw["task"] = args.task
+    level = 0
+    venv = VecEnv(args.workers, args.per_worker, args.seed, spawn_r=0.02, pool_path=args.pool, p_pool=args.p_pool, env_kw=env_kw)
     spawn_r = args.spawn_r; lift_t = args.lift_start
     venv.set_attr(drop_pen=args.drop_pen, slip_pen=args.slip_pen)
     venv.set_attr(spawn_r=spawn_r, lift_target=lift_t, obj_p=np.array([float(x) for x in args.obj_w.split(",")]) / sum(float(x) for x in args.obj_w.split(",")))
     ac = ActorCritic(venv.obs_dim, venv.act_dim).to(dev)
     if args.init:
-        ac.load_state_dict(torch.load(args.init, map_location=dev, weights_only=False)["model"])
+        sd = torch.load(args.init, map_location=dev, weights_only=False)["model"]
+        if sd["norm.mean"].shape[0] != venv.obs_dim: load_padded(ac, sd); print(f"warm start {args.init}: obs {sd['norm.mean'].shape[0]} -> {venv.obs_dim} (zero-padded)", flush=True)
+        else: ac.load_state_dict(sd)
+    if args.task == "sort": venv.set_attr(level=args.level); level = args.level
     opt = torch.optim.Adam(ac.parameters(), lr=args.lr)
     lr = args.lr; N, T = venv.n, args.horizon
     log_f = open(os.path.join(args.out, "train_log.csv"), "w", newline=""); W = None
@@ -156,7 +185,12 @@ def train(args):
         sr = float(np.mean([e["success"] for e in recent])) if recent else 0.0
         # curriculum: widen the spawn disc as success improves
         # curriculum: first raise the success height 3 -> 6 cm, then widen the spawn disc
-        if recent and len(recent) >= 200 and sr > args.adv_at:
+        if args.task in ("pickup", "sort"):    # curriculum levels: success measured at the current level only
+            cur = [e for e in recent if e.get("level") == level]
+            sr = float(np.mean([e["success"] for e in cur])) if cur else 0.0
+            if len(cur) >= 150 and sr > args.adv_at and level < (3 if args.task == "pickup" else 2):
+                level += 1; venv.set_attr(level=level); ep_hist = []; recent = []
+        elif recent and len(recent) >= 200 and sr > args.adv_at:
             adv = True
             if lift_t < 0.06 - 1e-9: lift_t = round(min(0.06, lift_t + 0.01), 3); venv.set_attr(lift_target=lift_t)
             elif spawn_r < 0.06 - 1e-9: spawn_r = round(min(0.06, spawn_r + 0.01), 3); venv.set_attr(spawn_r=spawn_r)
@@ -171,7 +205,10 @@ def train(args):
                    pinch_force_N=np.mean([e["f_pinch"] for e in recent if e["f_pinch"] > 0]) if any(e["f_pinch"] > 0 for e in recent) else 0,
                    peak_force_N=np.mean([e["fmax"] for e in recent]) if recent else 0,
                    ep_len=np.mean([e["len"] for e in recent]) if recent else 0, unstable=np.mean([e.get("unstable", 0) for e in recent]) if recent else 0, pinch_frac=np.mean([e.get("pinch_frac", 0) for e in recent]) if recent else 0,
-                   policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item(), spawn_r=spawn_r, lift_target=lift_t)
+                   policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item(), spawn_r=spawn_r, lift_target=lift_t, level=level)
+        if args.task == "sort":
+            for k in ("cleared", "over", "released_in", "wrong", "flicked", "hand_touch", "back_in_src", "min_dxy_cm"):
+                row[k] = float(np.mean([e.get(k, 0) for e in recent])) if recent else 0.0
         row["success_from_pinch_start"] = float(np.mean([e["success"] for e in recent_pool])) if recent_pool else np.nan
         for o in ["cylinder", "cube", "sphere", "pill"]:
             sub = [e["success"] for e in recent if e["obj"] == o]; row["succ_" + o] = float(np.mean(sub)) if sub else np.nan
@@ -179,12 +216,13 @@ def train(args):
         W.writerow(row); log_f.flush()
         if it % 5 == 0:
             print(" ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items() if k in
-                  ("iter", "steps", "time_min", "fps", "ret", "success", "success_from_pinch_start", "max_lift_cm", "pinch_frac", "drop_chopstick", "drop_object", "pinch_force_N", "kl", "std", "spawn_r", "lift_target")), flush=True)
-        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, spawn_r=spawn_r, lift_target=lift_t)
+                  ("iter", "steps", "time_min", "fps", "ret", "success", "success_from_pinch_start", "max_lift_cm", "pinch_frac", "drop_chopstick", "drop_object", "pinch_force_N", "kl", "std", "spawn_r", "lift_target", "level", "cleared", "over", "released_in", "wrong", "hand_touch", "min_dxy_cm")), flush=True)
+        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, spawn_r=spawn_r, lift_target=lift_t, env_kw=env_kw, level=level)
         if it % 50 == 0: torch.save(ck, os.path.join(args.out, f"teacher_{it:05d}.pt"))
         if recent and len(recent) >= 200 and spawn_r >= 0.06 and sr > best: best = sr; torch.save(ck, os.path.join(args.out, "teacher_best.pt"))
         torch.save(ck, os.path.join(args.out, "teacher_last.pt"))
         if args.max_minutes and (time.time() - t0) / 60 > args.max_minutes: break
+        if args.max_steps and total >= args.max_steps: break         # step-matched ablation budget
     venv.close()
 
 
@@ -198,4 +236,7 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--pool", default=None); ap.add_argument("--p_pool", type=float, default=0.0)
     ap.add_argument("--init", default=None); ap.add_argument("--spawn_r", type=float, default=0.02); ap.add_argument("--lift_start", type=float, default=0.03)
     ap.add_argument("--obj_w", default="1,1,1,2"); ap.add_argument("--adv_at", type=float, default=0.4); ap.add_argument("--drop_pen", type=float, default=15.0); ap.add_argument("--slip_pen", type=float, default=0.0)
+    ap.add_argument("--grip", default="current", choices=["current", "textbook"]); ap.add_argument("--hand", default="open", choices=["open", "fixed"])
+    ap.add_argument("--task", default="chopsticks", choices=["chopsticks", "pickup", "sort"]); ap.add_argument("--level", type=int, default=0, help="sort: starting curriculum level (distractors)")
+    ap.add_argument("--obj_set", default="small", choices=["small", "medium"]); ap.add_argument("--max_steps", type=float, default=0, help="stop after this many env steps (0 = no limit)")
     train(ap.parse_args())
