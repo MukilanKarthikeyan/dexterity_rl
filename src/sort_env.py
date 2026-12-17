@@ -162,7 +162,34 @@ class SortEnv(E.ChopstickEnv):
                        released_in=False, wrong=False, flicked=False, hand_touch=False, back_in_src=0)
         return self._obs_teacher()
 
-    def reset(self): return self._reset_fresh()
+    # ---------------- mid-carry starts (v3): episodes begin with the object already held clear of the rim, somewhere on a
+    # carry toward its bowl (states harvested by sort_harvest.py), so lowering + releasing get practised every episode.
+    p_carry = 0.0
+    carry_pool = None
+
+    def snapshot_sort(self):
+        s = self.snapshot(); d = self.d
+        s.update(mocap=d.mocap_pos.copy(), target_bowl=self.target_bowl, obj_rest_h=self.obj_rest_h, carried_over=self.carried_over)
+        return s
+
+    def _reset_carry(self, s):
+        mujoco.mj_resetData(self.m, self.d); self.d.mocap_pos[:] = s["mocap"]; self.restore(s)
+        d = self.d
+        self.target_bowl, self.obj_rest_h, self.distract, self.ep_level = s["target_bowl"], s["obj_rest_h"], [], 0
+        self.prev_a = np.zeros(self.act_dim); self.nbad = d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number
+        self.t = 0; self.hold = 0; self.success = False; self.prev_air = True; self.was_lifted = True
+        self.cleared = True; self.carried_over = bool(s["carried_over"]); self.settle = 0; self.wrong_n = 0
+        self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None
+        self.ep = dict(ret=0.0, max_lift=0.0, fmax=0.0, f_tip_mean=[], drop_cs=False, drop_obj=False, cleared=True, over=False,
+                       released_in=False, wrong=False, flicked=False, hand_touch=False, back_in_src=0, from_pool=True)
+        return self._obs_teacher()
+
+    def reset(self):
+        if self.p_carry > 0 and self.carry_pool is None:
+            import pickle; self.carry_pool = pickle.load(open(os.path.join(scene.ROOT, "data/sort_carry_states.pkl"), "rb"))
+        if self.p_carry > 0 and self.rng.uniform() < self.p_carry:
+            return self._reset_carry(self.carry_pool[self.rng.integers(len(self.carry_pool))])
+        return self._reset_fresh()
 
     # ---------------- reward
     def _reward(self, a):
@@ -245,7 +272,7 @@ class SortEnv(E.ChopstickEnv):
         if done:
             info = dict(ret=E_["ret"], success=float(self.success), max_lift=E_["max_lift"], drop_cs=float(E_["drop_cs"]), drop_obj=float(E_["drop_obj"]),
                         fmax=E_["fmax"], f_pinch=float(np.mean(E_["f_tip_mean"])) if E_["f_tip_mean"] else 0.0, len=self.t, obj=self.obj,
-                        timeout=float(timeout), size=float(max(self.obj_size)), unstable=0.0, pinch_frac=E_["pinch_steps"] / self.t, from_pool=0.0,
+                        timeout=float(timeout), size=float(max(self.obj_size)), unstable=0.0, pinch_frac=E_["pinch_steps"] / self.t, from_pool=float(E_.get("from_pool", False)),
                         level=self.ep_level, n_obj=1 + len(self.distract), cleared=float(E_["cleared"]), over=float(E_["over"]),
                         released_in=float(E_["released_in"]), wrong=float(E_["wrong"]), flicked=float(E_["flicked"]), hand_touch=float(E_["hand_touch"]),
                         back_in_src=E_["back_in_src"], min_dxy_cm=100 * self.min_dxy if E_["cleared"] else float("nan"))
