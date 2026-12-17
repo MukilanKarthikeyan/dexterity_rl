@@ -27,3 +27,4 @@ data/piano_corpus.json
 # FürElise-derived labels: 75 MB each, rebuilt by src/furelise_labels.py from third_party_dl/for_elise (CC BY-NC 4.0)
 data/furelise_notes.json
 data/furelise_notes_nearest.json
+site_picker/media/

@@ -45,3 +45,19 @@ def scene_option():
     opt.geomgroup[2] = 0                         # collision meshes: hidden (they caused the purple and the flicker)
     opt.sitegroup[:] = 0                         # tip sites etc.
     return opt
+
+
+
+
+def style_hands(m, prefixes=("l_", "r_"), hand=BLUE, housing=DARK):
+    """Piano / typing renders (two hands): hide the hand collision meshes (group 2) by zero alpha, so every camera and the
+    contact panel draw one hand instead of two z-fighting copies, and give the visual meshes the anodised-blue colour.
+    Changes rendering only: collision geoms keep their contype/conaffinity, physics is untouched."""
+    for g in range(m.ngeom):
+        body = m.body(m.geom_bodyid[g]).name
+        if not body.startswith(prefixes): continue
+        if m.geom_group[g] == 2: m.geom_rgba[g, 3] = 0.0
+        elif m.geom_group[g] == 1:
+            m.geom_matid[g] = -1
+            m.geom_rgba[g] = housing if any(k in body for k in ("mount", "wrist", "palm", "base")) else hand
+    return m

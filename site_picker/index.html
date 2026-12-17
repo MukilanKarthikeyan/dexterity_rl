@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wuji demo clip picker</title>
+<meta name="claude:search" content="A mobile-friendly picker for the robot-hand project's demo clips and charts: chopsticks, flicking, typing and piano. Each clip plays inline with Git and No git buttons; choices are saved and counted, and the Git list can be copied. Like a photo culling or review queue.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121416);--card:light-dark(#ffffff,#1c1f23);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e2e2de,#2c3036);--blue:#3a6fd8;--git:#1f8a4c;--no:#b9473a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+h1{font-size:22px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.counts{font-size:14px;color:var(--mute);margin-inline-start:auto}
+.counts b{color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+article video,article img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.meta{padding:10px 12px 4px}
+.meta h2{font-size:16px;line-height:1.3;margin:0 0 4px}
+.meta p{margin:0;color:var(--mute);font-size:13px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px;margin-top:auto}
+.btns button{font:inherit;font-weight:600;min-height:48px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btns .g[aria-pressed=true]{background:var(--git);border-color:var(--git);color:#fff}
+.btns .n[aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+article.git{outline:3px solid var(--git);outline-offset:-3px}
+article.no{opacity:.62}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#status{font-size:13px;color:var(--mute);margin:6px 0 0}
+#copy{border-color:var(--git)}
+.empty{grid-column:1/-1;color:var(--mute);text-align:center;padding:40px 0}
+@media(prefers-reduced-motion:no-preference){article{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<header>
+<h1>Pick the demo clips for GitHub</h1>
+<p class="sub">Watch each clip, then tap <b>Git</b> to include it or <b>No git</b> to leave it out. Picked clips get re-rendered with the single-hand visual fix before upload.</p>
+<div class="row" id="tasks"></div>
+<div class="row" style="margin-top:8px">
+ <button class="chip" data-s="all" aria-pressed="true">All</button>
+ <button class="chip" data-s="todo" aria-pressed="false">Undecided</button>
+ <button class="chip" data-s="git" aria-pressed="false">Git</button>
+ <button class="chip" data-s="no" aria-pressed="false">No git</button>
+ <button class="chip" id="copy">Copy Git list</button>
+ <span class="counts" id="counts"></span>
+</div>
+<p id="status">Loading clips…</p>
+</header>
+<main id="grid"></main>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let clips=[], picks={}, task="All", stat="all", db=null, local=false;
+const TASKS=["All","Chopsticks","Flicking","Typing","Piano","Charts"];
+$("#tasks").innerHTML=TASKS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${t==="All"}">${t}</button>`).join("");
+const card=c=>{const p=picks[c.id];
+ const media=c.kind==="image"?`<img src="${esc(c.src)}" alt="${esc(c.title)}" loading="lazy">`
+  :`<video controls playsinline preload="none" ${c.poster?`poster="${esc(c.poster)}"`:""} src="${esc(c.src)}"></video>`;
+ return `<article id="c-${esc(c.id)}" class="${p||""}">${media}<div class="meta"><h2>${esc(c.title)}</h2><p>${esc(c.task)} · ${esc(c.note||"")} · ${esc(c.id)}</p></div>
+ <div class="btns"><button class="g" data-id="${esc(c.id)}" data-p="git" aria-pressed="${p==="git"}">Git</button><button class="n" data-id="${esc(c.id)}" data-p="no" aria-pressed="${p==="no"}">No git</button></div></article>`};
+const shown=c=>(task==="All"||c.task===task)&&(stat==="all"||(stat==="todo"?!picks[c.id]:picks[c.id]===stat));
+const counts=()=>{const g=clips.filter(c=>picks[c.id]==="git").length,n=clips.filter(c=>picks[c.id]==="no").length;
+ $("#counts").innerHTML=`<b>${g}</b> git · <b>${n}</b> no · <b>${clips.length-g-n}</b> left`};
+const render=()=>{const v=clips.filter(shown);$("#grid").innerHTML=v.length?v.map(card).join(""):`<p class="empty">Nothing here.</p>`;counts()};
+const patch=id=>{const a=document.getElementById("c-"+id);if(!a)return;const p=picks[id];a.className=p||"";
+ a.querySelector(".g").setAttribute("aria-pressed",p==="git");a.querySelector(".n").setAttribute("aria-pressed",p==="no");counts()};
+const saveLocal=()=>{try{localStorage.setItem("wuji-picks",JSON.stringify(picks))}catch(e){}};
+async function setPick(id,p){const v=picks[id]===p?null:p;if(v)picks[id]=v;else delete picks[id];patch(id);
+ if(db){try{v?await db.doc("picks/"+id).set({pick:v,at:new Date().toLocaleString()}):await db.doc("picks/"+id).delete()}
+  catch(e){$("#status").textContent="Could not save "+id+": "+e.message}}else saveLocal()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p)return setPick(b.dataset.id,b.dataset.p);
+ if(b.dataset.t){task=b.dataset.t;document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}
+ if(b.dataset.s){stat=b.dataset.s;document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}
+ if(b.id==="copy"){const l=clips.filter(c=>picks[c.id]==="git").map(c=>c.id).join("\n");
+  navigator.clipboard?.writeText(l).then(()=>$("#status").textContent="Copied "+l.split("\n").filter(Boolean).length+" ids.",()=>$("#status").textContent="Copy was blocked; your picks are saved anyway.")}});
+document.addEventListener("play",e=>{document.querySelectorAll("video").forEach(v=>{if(v!==e.target)v.pause()})},true);
+fetch("clips.json").then(r=>r.json()).then(async c=>{clips=c;
+ try{picks=JSON.parse(localStorage.getItem("wuji-picks")||"{}")}catch(e){}
+ render();$("#status").textContent="Connecting to saved picks…";
+ const timer=setTimeout(()=>{if(!db)$("#status").textContent="Saved picks unavailable here: choices stay on this device only."},10000);
+ db=await window.claude?.use?.("db");
+ if(!db){clearTimeout(timer);$("#status").textContent="Saved picks unavailable here: choices stay on this device only.";return}
+ db.collection("picks").onSnapshot(s=>{clearTimeout(timer);const next={};s.docs.forEach(d=>{const x=d.data();if(x&&(x.pick==="git"||x.pick==="no"))next[d.id]=x.pick});
+  const changed=new Set([...Object.keys(next),...Object.keys(picks)]);picks=next;changed.forEach(patch);counts();
+  $("#status").textContent="Picks are saved and shared across your devices."},
+  err=>{clearTimeout(timer);$("#status").textContent="Could not load saved picks: "+err.message})
+}).catch(e=>$("#status").textContent="Could not load clips.json: "+e.message);
+}
+</script>
+</body>
+</html>

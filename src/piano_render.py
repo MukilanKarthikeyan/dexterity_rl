@@ -142,6 +142,7 @@ def render(ckpt, out, names=None, slow=4.0, video=True):
         from piano_sac import load_actor; pol = load_actor(ckpt, torch.device("cpu"))
     else: pol = load_policy(ckpt, torch.device("cpu"))
     env = PE.PianoEnv(seed=0, render=True, reward_v=ck.get("reward_v", "p1"), weighted=ck.get("weighted", False), obs_v=ck.get("obs_v", "grid"))
+    import render_style; render_style.style_hands(env.m)        # one hand drawn (no collision-mesh double), blue links
     r = mujoco.Renderer(env.m, H, W); P = PM.pieces(); res = {}; sheet = []
     HO = PM.corpus_tests() if not names else {}; P.update(HO)        # held-out real-music excerpts (never trained on)
     for nm in (names or EVAL + list(HO)):

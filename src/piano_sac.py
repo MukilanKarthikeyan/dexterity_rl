@@ -64,7 +64,7 @@ def train(a):
         Bo[idx], Ba[idx], Br[idx], Bn[idx], Bd[idx] = obs, act, torch.tensor(r, device=dev, dtype=torch.float32), o2t, torch.tensor(d, device=dev, dtype=torch.float32)
         ptr = (ptr + N) % S; size = min(size + N, S); obs = o2t; total += N; hist += infos
         if total >= a.warmup:
-            for _ in range(a.updates):
+            for _ in range(a.utd * N if a.utd else a.updates):    # DroQ: --utd 20 = 20 critic updates per env step
                 j = torch.randint(0, size, (a.batch,), device=dev); alpha = log_alpha.exp().detach()
                 with torch.no_grad():
                     a2, lp2, _ = pi.sample(Bn[j]); qn = qt(pi.norm(Bn[j]), a2).min(-1)[0] - alpha * lp2
@@ -73,7 +73,7 @@ def train(a):
                 oq.zero_grad(); lq.backward(); oq.step()
                 with torch.no_grad():
                     for p, pt in zip(qf.parameters(), qt.parameters()): pt.mul_(1 - a.tau).add_(a.tau * p)
-                st.append(lq.item())
+                st.append(lq.detach())                      # no per-update GPU sync (matters at DroQ's UTD 20)
             pa, lp, std = pi.sample(Bo[j]); lpi = (alpha * lp - qf(pi.norm(Bo[j]), pa).mean(-1)).mean()
             opi.zero_grad(); lpi.backward(); opi.step()
             la = -(log_alpha * (lp.detach() + target_ent)).mean(); oa.zero_grad(); la.backward(); oa.step()
@@ -82,7 +82,7 @@ def train(a):
             rec = hist[-200:]
             row = dict(iter=it, steps=total, time_min=(time.time() - t0) / 60, fps=total / (time.time() - t0), episodes=len(rec),
                        ret=np.mean([e["ret"] for e in rec]) if rec else 0, policy_loss=lpi.item() if total >= a.warmup else 0,
-                       value_loss=np.mean(st) if st else 0, alpha=log_alpha.exp().item(), std=std.mean().item() if total >= a.warmup else 1.0)
+                       value_loss=torch.stack(st).mean().item() if st else 0, alpha=log_alpha.exp().item(), std=std.mean().item() if total >= a.warmup else 1.0)
             for k in ("f1", "precision", "recall", "energy", "notes", "right_finger", "fingers_used"):
                 row[k] = np.mean([e[k] for e in rec if k in e]) if rec else np.nan
             row["level"] = 0; row["n_cur"] = len(rec); row["unstable"] = np.mean([e["unstable"] for e in rec]) if rec else 0
@@ -101,7 +101,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True); ap.add_argument("--piece", required=True); ap.add_argument("--reward_v", default="p4"); ap.add_argument("--obs_v", default="events")
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--per_worker", type=int, default=4); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--gamma", type=float, default=0.99); ap.add_argument("--tau", type=float, default=0.005)
-    ap.add_argument("--batch", type=int, default=256); ap.add_argument("--updates", type=int, default=12, help="critic updates per vector step (12 envs: UTD 1)")
+    ap.add_argument("--batch", type=int, default=256); ap.add_argument("--updates", type=int, default=12, help="critic updates per vector step (12 envs: UTD 1)"); ap.add_argument("--utd", type=int, default=0, help="DroQ update-to-data ratio; overrides --updates")
     ap.add_argument("--drop", type=float, default=0.01); ap.add_argument("--alpha0", type=float, default=0.1); ap.add_argument("--ent_frac", type=float, default=0.5)
     ap.add_argument("--buffer", type=int, default=1_000_000); ap.add_argument("--warmup", type=int, default=5000)
     ap.add_argument("--max_minutes", type=float, default=300); ap.add_argument("--log_every", type=int, default=100); ap.add_argument("--ck_minutes", type=float, default=15)

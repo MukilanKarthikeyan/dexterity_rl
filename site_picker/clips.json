@@ -1,0 +1,902 @@
+[
+{
+"id": "h_v2_flat",
+"task": "Chopsticks",
+"title": "Chopsticks: v2: sticks laid flat on the table",
+"src": "media/h_v2_flat.webm",
+"kind": "video",
+"poster": "media/h_v2_flat.jpg",
+"note": "results site clip"
+},
+{
+"id": "h_v3_low",
+"task": "Chopsticks",
+"title": "Chopsticks: v3: carries the object at 2 cm and stops",
+"src": "media/h_v3_low.webm",
+"kind": "video",
+"poster": "media/h_v3_low.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_eval_student_v4",
+"task": "Chopsticks",
+"title": "Chopsticks student v4: evaluation rollout",
+"src": "media/p_eval_student_v4.webm",
+"kind": "video",
+"poster": "media/p_eval_student_v4.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_eval_student_v5",
+"task": "Chopsticks",
+"title": "Chopsticks student v5: evaluation rollout",
+"src": "media/p_eval_student_v5.webm",
+"kind": "video",
+"poster": "media/p_eval_student_v5.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_eval_teacher_v4",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v4: evaluation rollout",
+"src": "media/p_eval_teacher_v4.webm",
+"kind": "video",
+"poster": "media/p_eval_teacher_v4.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_eval_teacher_v5",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v5: evaluation rollout",
+"src": "media/p_eval_teacher_v5.webm",
+"kind": "video",
+"poster": "media/p_eval_teacher_v5.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_eval_teacher_v5_last",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v5 final: evaluation rollout",
+"src": "media/p_eval_teacher_v5_last.webm",
+"kind": "video",
+"poster": "media/p_eval_teacher_v5_last.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_flick_games_v2_59min_carrom_2_success",
+"task": "Flicking",
+"title": "Flicking: carrom 2 success",
+"src": "media/p_flick_games_v2_59min_carrom_2_success.webm",
+"kind": "video",
+"poster": "media/p_flick_games_v2_59min_carrom_2_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_flick_games_v2_59min_football_2_success",
+"task": "Flicking",
+"title": "Flicking: football 2 success",
+"src": "media/p_flick_games_v2_59min_football_2_success.webm",
+"kind": "video",
+"poster": "media/p_flick_games_v2_59min_football_2_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_flick_v2_games_football_1_success",
+"task": "Flicking",
+"title": "Flicking: football 1 success",
+"src": "media/p_flick_v2_games_football_1_success.webm",
+"kind": "video",
+"poster": "media/p_flick_v2_games_football_1_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v0_last_carrom_0_miss",
+"task": "Flicking",
+"title": "Flicking: carrom 0 miss",
+"src": "media/p_hist_f_v0_last_carrom_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v0_last_carrom_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v0_last_football_0_miss",
+"task": "Flicking",
+"title": "Flicking: football 0 miss",
+"src": "media/p_hist_f_v0_last_football_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v0_last_football_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v1_00500_football_0_success",
+"task": "Flicking",
+"title": "Flicking: football 0 success",
+"src": "media/p_hist_f_v1_00500_football_0_success.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v1_00500_football_0_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v1_01000_carrom_0_miss",
+"task": "Flicking",
+"title": "Flicking: carrom 0 miss",
+"src": "media/p_hist_f_v1_01000_carrom_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v1_01000_carrom_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v1_01000_football_0_miss",
+"task": "Flicking",
+"title": "Flicking: football 0 miss",
+"src": "media/p_hist_f_v1_01000_football_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v1_01000_football_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v1_47min_carrom_0_miss",
+"task": "Flicking",
+"title": "Flicking: carrom 0 miss",
+"src": "media/p_hist_f_v1_47min_carrom_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v1_47min_carrom_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v1_47min_football_0_miss",
+"task": "Flicking",
+"title": "Flicking: football 0 miss",
+"src": "media/p_hist_f_v1_47min_football_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v1_47min_football_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v2_01500_carrom_0_miss",
+"task": "Flicking",
+"title": "Flicking: carrom 0 miss",
+"src": "media/p_hist_f_v2_01500_carrom_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v2_01500_carrom_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v2_01500_football_0_miss",
+"task": "Flicking",
+"title": "Flicking: football 0 miss",
+"src": "media/p_hist_f_v2_01500_football_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v2_01500_football_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v2_now_carrom_0_miss",
+"task": "Flicking",
+"title": "Flicking: carrom 0 miss",
+"src": "media/p_hist_f_v2_now_carrom_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v2_now_carrom_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_f_v2_now_football_0_miss",
+"task": "Flicking",
+"title": "Flicking: football 0 miss",
+"src": "media/p_hist_f_v2_now_football_0_miss.webm",
+"kind": "video",
+"poster": "media/p_hist_f_v2_now_football_0_miss.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_s_v4_010",
+"task": "Chopsticks",
+"title": "Chopsticks student v4 @ 10: training progress",
+"src": "media/p_hist_s_v4_010.webm",
+"kind": "video",
+"poster": "media/p_hist_s_v4_010.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_s_v4_030",
+"task": "Chopsticks",
+"title": "Chopsticks student v4 @ 30: training progress",
+"src": "media/p_hist_s_v4_030.webm",
+"kind": "video",
+"poster": "media/p_hist_s_v4_030.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_t_v4_04000",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v4 @ 4000: training progress",
+"src": "media/p_hist_t_v4_04000.webm",
+"kind": "video",
+"poster": "media/p_hist_t_v4_04000.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_t_v4_08050",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v4 @ 8050: training progress",
+"src": "media/p_hist_t_v4_08050.webm",
+"kind": "video",
+"poster": "media/p_hist_t_v4_08050.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_t_v4_09200",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v4 @ 9200: training progress",
+"src": "media/p_hist_t_v4_09200.webm",
+"kind": "video",
+"poster": "media/p_hist_t_v4_09200.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_hist_t_v5_02400",
+"task": "Chopsticks",
+"title": "Chopsticks teacher v5 @ 2400: training progress",
+"src": "media/p_hist_t_v5_02400.webm",
+"kind": "video",
+"poster": "media/p_hist_t_v5_02400.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_render_v2",
+"task": "Chopsticks",
+"title": "Chopsticks v2 render",
+"src": "media/p_render_v2.webm",
+"kind": "video",
+"poster": "media/p_render_v2.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_render_v3",
+"task": "Chopsticks",
+"title": "Chopsticks v3 render",
+"src": "media/p_render_v3.webm",
+"kind": "video",
+"poster": "media/p_render_v3.jpg",
+"note": "results site clip"
+},
+{
+"id": "p_render_v3_final",
+"task": "Chopsticks",
+"title": "Chopsticks v3 final render",
+"src": "media/p_render_v3_final.webm",
+"kind": "video",
+"poster": "media/p_render_v3_final.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p3_c-major-scale-both",
+"task": "Piano",
+"title": "Piano: C major scale, both hands \u00b7 F1 0.48",
+"src": "media/pn_p3_c-major-scale-both.webm",
+"kind": "video",
+"poster": "media/pn_p3_c-major-scale-both.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p3_heldout-chorales",
+"task": "Piano",
+"title": "Piano: Held-out Bach chorale \u00b7 F1 0.13",
+"src": "media/pn_p3_heldout-chorales.webm",
+"kind": "video",
+"poster": "media/pn_p3_heldout-chorales.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p3_nocturne-rousseau",
+"task": "Piano",
+"title": "Piano: Chopin Nocturne (excerpt) \u00b7 F1 0.24",
+"src": "media/pn_p3_nocturne-rousseau.webm",
+"kind": "video",
+"poster": "media/pn_p3_nocturne-rousseau.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p3_twinkle-right",
+"task": "Piano",
+"title": "Piano: Twinkle, right hand \u00b7 F1 0.41",
+"src": "media/pn_p3_twinkle-right.webm",
+"kind": "video",
+"poster": "media/pn_p3_twinkle-right.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_c-major-scale-both",
+"task": "Piano",
+"title": "Piano: C major scale, both hands \u00b7 F1 0.55",
+"src": "media/pn_p4_c-major-scale-both.webm",
+"kind": "video",
+"poster": "media/pn_p4_c-major-scale-both.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_c-major-scale-right",
+"task": "Piano",
+"title": "Piano: C major scale, right hand \u00b7 F1 0.64",
+"src": "media/pn_p4_c-major-scale-right.webm",
+"kind": "video",
+"poster": "media/pn_p4_c-major-scale-right.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_chord-progression",
+"task": "Piano",
+"title": "Piano: Chord progression \u00b7 F1 0.29",
+"src": "media/pn_p4_chord-progression.webm",
+"kind": "video",
+"poster": "media/pn_p4_chord-progression.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_d-major-scale-both",
+"task": "Piano",
+"title": "Piano: D major scale, both hands \u00b7 F1 0.46",
+"src": "media/pn_p4_d-major-scale-both.webm",
+"kind": "video",
+"poster": "media/pn_p4_d-major-scale-both.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_d-major-scale-right",
+"task": "Piano",
+"title": "Piano: D major scale, right hand \u00b7 F1 0.55",
+"src": "media/pn_p4_d-major-scale-right.webm",
+"kind": "video",
+"poster": "media/pn_p4_d-major-scale-right.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_heldout-chorales",
+"task": "Piano",
+"title": "Piano: Held-out Bach chorale \u00b7 F1 0.23",
+"src": "media/pn_p4_heldout-chorales.webm",
+"kind": "video",
+"poster": "media/pn_p4_heldout-chorales.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_heldout-folk",
+"task": "Piano",
+"title": "Piano: Held-out folk tune \u00b7 F1 0.50",
+"src": "media/pn_p4_heldout-folk.webm",
+"kind": "video",
+"poster": "media/pn_p4_heldout-folk.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_heldout-piano",
+"task": "Piano",
+"title": "Piano: Held-out piano piece \u00b7 F1 0.14",
+"src": "media/pn_p4_heldout-piano.webm",
+"kind": "video",
+"poster": "media/pn_p4_heldout-piano.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_heldout-quartets",
+"task": "Piano",
+"title": "Piano: Held-out quartet reduction \u00b7 F1 0.13",
+"src": "media/pn_p4_heldout-quartets.webm",
+"kind": "video",
+"poster": "media/pn_p4_heldout-quartets.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_nocturne-rousseau",
+"task": "Piano",
+"title": "Piano: Chopin Nocturne (excerpt) \u00b7 F1 0.18",
+"src": "media/pn_p4_nocturne-rousseau.webm",
+"kind": "video",
+"poster": "media/pn_p4_nocturne-rousseau.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_slow4_twinkle-right",
+"task": "Piano",
+"title": "Piano: Twinkle, right hand, quarter speed \u00b7 F1 0.48",
+"src": "media/pn_p4_slow4_twinkle-right.webm",
+"kind": "video",
+"poster": "media/pn_p4_slow4_twinkle-right.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_twinkle-right",
+"task": "Piano",
+"title": "Piano: Twinkle, right hand \u00b7 F1 0.48",
+"src": "media/pn_p4_twinkle-right.webm",
+"kind": "video",
+"poster": "media/pn_p4_twinkle-right.jpg",
+"note": "results site clip"
+},
+{
+"id": "pn_p4_twinkle-rousseau",
+"task": "Piano",
+"title": "Piano: Twinkle, both hands \u00b7 F1 0.35",
+"src": "media/pn_p4_twinkle-rousseau.webm",
+"kind": "video",
+"poster": "media/pn_p4_twinkle-rousseau.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_cube_0_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 cube \u00b7 fail",
+"src": "media/s_cube_0_fail.webm",
+"kind": "video",
+"poster": "media/s_cube_0_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_cube_1_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 cube \u00b7 fail",
+"src": "media/s_cube_1_fail.webm",
+"kind": "video",
+"poster": "media/s_cube_1_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_cylinder_0_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 cylinder \u00b7 fail",
+"src": "media/s_cylinder_0_fail.webm",
+"kind": "video",
+"poster": "media/s_cylinder_0_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_cylinder_1_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 cylinder \u00b7 fail",
+"src": "media/s_cylinder_1_fail.webm",
+"kind": "video",
+"poster": "media/s_cylinder_1_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_pill_0_fail",
+"task": "Chopsticks",
+"title": "s pill 0 fail",
+"src": "media/s_pill_0_fail.webm",
+"kind": "video",
+"poster": "media/s_pill_0_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_pill_0_success",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 pill \u00b7 success",
+"src": "media/s_pill_0_success.webm",
+"kind": "video",
+"poster": "media/s_pill_0_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_pill_1_success",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 pill \u00b7 success",
+"src": "media/s_pill_1_success.webm",
+"kind": "video",
+"poster": "media/s_pill_1_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_sphere_0_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 sphere \u00b7 fail",
+"src": "media/s_sphere_0_fail.webm",
+"kind": "video",
+"poster": "media/s_sphere_0_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "s_sphere_1_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Student v5 \u00b7 sphere \u00b7 fail",
+"src": "media/s_sphere_1_fail.webm",
+"kind": "video",
+"poster": "media/s_sphere_1_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "t_cube_0",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v4 \u00b7 cube \u00b7 held at 5 cm",
+"src": "media/t_cube_0.webm",
+"kind": "video",
+"poster": "media/t_cube_0.jpg",
+"note": "results site clip"
+},
+{
+"id": "t_cyl_1",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v4 \u00b7 cylinder \u00b7 held at 4 cm",
+"src": "media/t_cyl_1.webm",
+"kind": "video",
+"poster": "media/t_cyl_1.jpg",
+"note": "results site clip"
+},
+{
+"id": "t_pill_s0",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v4 \u00b7 pill \u00b7 success",
+"src": "media/t_pill_s0.webm",
+"kind": "video",
+"poster": "media/t_pill_s0.jpg",
+"note": "results site clip"
+},
+{
+"id": "t_pill_s1",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v4 \u00b7 pill \u00b7 success",
+"src": "media/t_pill_s1.webm",
+"kind": "video",
+"poster": "media/t_pill_s1.jpg",
+"note": "results site clip"
+},
+{
+"id": "t_sph_0",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v4 \u00b7 sphere",
+"src": "media/t_sph_0.webm",
+"kind": "video",
+"poster": "media/t_sph_0.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p0",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 0",
+"src": "media/ty_typing_v1_it00700_p0.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p0.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p1",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 1",
+"src": "media/ty_typing_v1_it00700_p1.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p1.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p2",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 2",
+"src": "media/ty_typing_v1_it00700_p2.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p2.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p3",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 3",
+"src": "media/ty_typing_v1_it00700_p3.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p3.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p4",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 4",
+"src": "media/ty_typing_v1_it00700_p4.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p4.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v1_it00700_p5",
+"task": "Typing",
+"title": "Typing v1 @ iteration 700, prompt 5",
+"src": "media/ty_typing_v1_it00700_p5.webm",
+"kind": "video",
+"poster": "media/ty_typing_v1_it00700_p5.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p0",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 0",
+"src": "media/ty_typing_v2_it00700_p0.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p0.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p1",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 1",
+"src": "media/ty_typing_v2_it00700_p1.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p1.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p2",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 2",
+"src": "media/ty_typing_v2_it00700_p2.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p2.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p3",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 3",
+"src": "media/ty_typing_v2_it00700_p3.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p3.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p4",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 4",
+"src": "media/ty_typing_v2_it00700_p4.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p4.jpg",
+"note": "results site clip"
+},
+{
+"id": "ty_typing_v2_it00700_p5",
+"task": "Typing",
+"title": "Typing v2 @ iteration 700, prompt 5",
+"src": "media/ty_typing_v2_it00700_p5.webm",
+"kind": "video",
+"poster": "media/ty_typing_v2_it00700_p5.jpg",
+"note": "results site clip"
+},
+{
+"id": "v5_cube_0_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v5 (best) \u00b7 cube \u00b7 held at 2.7 cm",
+"src": "media/v5_cube_0_fail.webm",
+"kind": "video",
+"poster": "media/v5_cube_0_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "v5_cube_1_success",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v5 final \u00b7 cube \u00b7 success",
+"src": "media/v5_cube_1_success.webm",
+"kind": "video",
+"poster": "media/v5_cube_1_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "v5_cylinder_1_fail",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v5 (best) \u00b7 cylinder \u00b7 held at 3.7 cm",
+"src": "media/v5_cylinder_1_fail.webm",
+"kind": "video",
+"poster": "media/v5_cylinder_1_fail.jpg",
+"note": "results site clip"
+},
+{
+"id": "v5_pill_0_success",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v5 final \u00b7 pill \u00b7 success",
+"src": "media/v5_pill_0_success.webm",
+"kind": "video",
+"poster": "media/v5_pill_0_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "v5_pill_1_success",
+"task": "Chopsticks",
+"title": "Chopsticks: Teacher v5 final \u00b7 pill \u00b7 success",
+"src": "media/v5_pill_1_success.webm",
+"kind": "video",
+"poster": "media/v5_pill_1_success.jpg",
+"note": "results site clip"
+},
+{
+"id": "p6_twinkle-right",
+"task": "Piano",
+"title": "Piano p6 generalist: Twinkle, right hand",
+"src": "media/p6_twinkle-right.mp4",
+"kind": "video",
+"poster": "media/p6_twinkle-right.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_nocturne-rousseau",
+"task": "Piano",
+"title": "Piano p6 generalist: Nocturne (excerpt)",
+"src": "media/p6_nocturne-rousseau.mp4",
+"kind": "video",
+"poster": "media/p6_nocturne-rousseau.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_c-major-scale-both",
+"task": "Piano",
+"title": "Piano p6 generalist: C major scale, both hands",
+"src": "media/p6_c-major-scale-both.mp4",
+"kind": "video",
+"poster": "media/p6_c-major-scale-both.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_chord-progression",
+"task": "Piano",
+"title": "Piano p6 generalist: Chord progression",
+"src": "media/p6_chord-progression.mp4",
+"kind": "video",
+"poster": "media/p6_chord-progression.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_heldout-folk",
+"task": "Piano",
+"title": "Piano p6 generalist: Held-out folk tune",
+"src": "media/p6_heldout-folk.mp4",
+"kind": "video",
+"poster": "media/p6_heldout-folk.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_heldout-piano",
+"task": "Piano",
+"title": "Piano p6 generalist: Held-out piano piece",
+"src": "media/p6_heldout-piano.mp4",
+"kind": "video",
+"poster": "media/p6_heldout-piano.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "p6_twinkle-rousseau",
+"task": "Piano",
+"title": "Piano p6 generalist: Twinkle, both hands",
+"src": "media/p6_twinkle-rousseau.mp4",
+"kind": "video",
+"poster": "media/p6_twinkle-rousseau.jpg",
+"note": "p6 final, wrist-frame note view"
+},
+{
+"id": "ex_ppo_twinkle",
+"task": "Piano",
+"title": "Piano expert (PPO): Twinkle, F1 0.99",
+"src": "media/ex_ppo_twinkle.mp4",
+"kind": "video",
+"poster": "media/ex_ppo_twinkle.jpg",
+"note": "per-piece expert"
+},
+{
+"id": "ex_sac_twinkle",
+"task": "Piano",
+"title": "Piano expert (SAC): Twinkle, F1 0.99",
+"src": "media/ex_sac_twinkle.mp4",
+"kind": "video",
+"poster": "media/ex_sac_twinkle.jpg",
+"note": "per-piece expert"
+},
+{
+"id": "ex_ppo_nocturne",
+"task": "Piano",
+"title": "Piano expert (PPO): Nocturne, F1 0.785",
+"src": "media/ex_ppo_nocturne.mp4",
+"kind": "video",
+"poster": "media/ex_ppo_nocturne.jpg",
+"note": "per-piece expert, best checkpoint"
+},
+{
+"id": "ex_sac_nocturne",
+"task": "Piano",
+"title": "Piano expert (SAC): Nocturne, F1 0.68",
+"src": "media/ex_sac_nocturne.mp4",
+"kind": "video",
+"poster": "media/ex_sac_nocturne.jpg",
+"note": "per-piece expert"
+},
+{
+"id": "ex_ws_nocturne",
+"task": "Piano",
+"title": "Piano expert warm-started from p6: Nocturne, F1 0.48",
+"src": "media/ex_ws_nocturne.mp4",
+"kind": "video",
+"poster": "media/ex_ws_nocturne.jpg",
+"note": "warm-start test"
+},
+{
+"id": "nocturne_4way",
+"task": "Piano",
+"title": "Piano: Nocturne, four policies in sync (PPO expert, SAC expert, warm start, p6)",
+"src": "media/nocturne_4way.mp4",
+"kind": "video",
+"poster": "media/nocturne_4way.jpg",
+"note": "comparison"
+},
+{
+"id": "ty3_p0_the",
+"task": "Typing",
+"title": "Typing v3: p0 the",
+"src": "media/ty3_p0_the.mp4",
+"kind": "video",
+"poster": "media/ty3_p0_the.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_p1_and_you",
+"task": "Typing",
+"title": "Typing v3: p1 and you",
+"src": "media/ty3_p1_and_you.mp4",
+"kind": "video",
+"poster": "media/ty3_p1_and_you.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_p2_fjdk",
+"task": "Typing",
+"title": "Typing v3: p2 fjdk",
+"src": "media/ty3_p2_fjdk.mp4",
+"kind": "video",
+"poster": "media/ty3_p2_fjdk.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_p3_time_sky",
+"task": "Typing",
+"title": "Typing v3: p3 time sky",
+"src": "media/ty3_p3_time_sky.mp4",
+"kind": "video",
+"poster": "media/ty3_p3_time_sky.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_p4_qzx_pal",
+"task": "Typing",
+"title": "Typing v3: p4 qzx pal",
+"src": "media/ty3_p4_qzx_pal.mp4",
+"kind": "video",
+"poster": "media/ty3_p4_qzx_pal.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_p5_hello_world",
+"task": "Typing",
+"title": "Typing v3: p5 hello world",
+"src": "media/ty3_p5_hello_world.mp4",
+"kind": "video",
+"poster": "media/ty3_p5_hello_world.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "ty3_slow4_hello_world",
+"task": "Typing",
+"title": "Typing v3: quarter speed, hello world",
+"src": "media/ty3_slow4_hello_world.mp4",
+"kind": "video",
+"poster": "media/ty3_slow4_hello_world.jpg",
+"note": "typing v3 final"
+},
+{
+"id": "chart_pareto_precision_recall",
+"task": "Charts",
+"title": "Piano: precision vs recall of every model, Pareto frontier",
+"src": "media/pareto_precision_recall.png",
+"kind": "image",
+"poster": null,
+"note": ""
+},
+{
+"id": "chart_progress",
+"task": "Charts",
+"title": "Piano: training progress p1-p6",
+"src": "media/progress.png",
+"kind": "image",
+"poster": null,
+"note": ""
+}
+]

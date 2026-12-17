@@ -7,7 +7,7 @@ thumb..pinky (RoboPianist's convention).
 - random_exercise(): training music, two-hand five-finger exercises with position shifts, black keys, chords and rests
 - roll(): notes -> per-control-step targets (which keys down, which finger on which key)
 """
-import os, struct, numpy as np
+import os, json, struct, numpy as np
 from piano_scene import LOWEST_MIDI, NUM_KEYS, KEY_BLACK, is_black
 
 RP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "third_party_dl", "robopianist", "robopianist", "music", "data", "rousseau")
@@ -101,6 +101,9 @@ def pieces():
         P["twinkle-rousseau"] = _with_fingering(read_midi(os.path.join(RP, "twinkle-twinkle-trimmed.mid")), TWINKLE_FING)
         P["nocturne-rousseau"] = _with_fingering(read_midi(os.path.join(RP, "nocturne-trimmed.mid")), _nocturne_fingering())
     except Exception as e: print("rousseau pieces unavailable:", e)
+    clips = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/expert_clips.json")
+    if os.path.exists(clips):                     # FürElise clips for the expert waves (src/expert_clips.py), CC BY-NC
+        for k, c in json.load(open(clips)).items(): P[k] = [tuple(n) for n in c["notes"]]
     return P
 
 
