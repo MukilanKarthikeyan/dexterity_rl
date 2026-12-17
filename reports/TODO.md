@@ -5,6 +5,17 @@
 2. Full DroQ (UTD 20) on the Nocturne (`runs/overnight_1216.sh`, out `runs/droq_nocturne`).
 3. Expert wave 1 started on the first K FürElise clips (same script; K from the probe). Each stops by 23:40 and resumes later.
 
+## After the chopsticks finish (from the user 2026-12-17)
+- **Blender export for every Git pick** (27 clips in `site_picker/git_picks.json`, picked 2026-12-17). For each one, save
+  the MuJoCo trajectory (qpos per frame plus the model/mesh files) and write a Blender scene that animates it.
+  Each body becomes an object with keyframed location/rotation, so the clip can be re-rendered in Blender if wanted.
+  Start with an exporter script `src/export_blender.py` (trajectory .npz → .blend via bpy, or USD/glTF if bpy isn't available).
+  Re-render the picks with `render_style.style_hands` at the same time, and pack them with the 2 charts for GitHub.
+- **Retrain with correct fingers + a smoothness bonus**, so the tendon-driven fingers don't settle at odd joint angles:
+  reward the assigned finger (as in p4 / typing v4) and add a posture/smoothness term
+  (joint-angle deviation from a relaxed pose, joint-velocity and action-rate penalties).
+  Which task to retrain first is still to confirm with the user.
+
 ## Next
 - Picker: user marks git / no git in the clip-picker artifact; re-render the picked clips with the single-hand visual fix
   (`render_style.style_hands`: collision meshes hidden, blue links) and pack them with the charts for GitHub.

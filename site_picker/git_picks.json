@@ -1,0 +1,137 @@
+[
+ {
+  "id": "chart_pareto_precision_recall",
+  "task": "Charts",
+  "src": "media/pareto_precision_recall.png"
+ },
+ {
+  "id": "chart_progress",
+  "task": "Charts",
+  "src": "media/progress.png"
+ },
+ {
+  "id": "ex_ppo_nocturne",
+  "task": "Piano",
+  "src": "media/ex_ppo_nocturne.mp4"
+ },
+ {
+  "id": "ex_ppo_twinkle",
+  "task": "Piano",
+  "src": "media/ex_ppo_twinkle.mp4"
+ },
+ {
+  "id": "ex_sac_twinkle",
+  "task": "Piano",
+  "src": "media/ex_sac_twinkle.mp4"
+ },
+ {
+  "id": "h_v3_low",
+  "task": "Chopsticks",
+  "src": "media/h_v3_low.webm"
+ },
+ {
+  "id": "nocturne_4way",
+  "task": "Piano",
+  "src": "media/nocturne_4way.mp4"
+ },
+ {
+  "id": "p6_c-major-scale-both",
+  "task": "Piano",
+  "src": "media/p6_c-major-scale-both.mp4"
+ },
+ {
+  "id": "p6_chord-progression",
+  "task": "Piano",
+  "src": "media/p6_chord-progression.mp4"
+ },
+ {
+  "id": "p6_twinkle-right",
+  "task": "Piano",
+  "src": "media/p6_twinkle-right.mp4"
+ },
+ {
+  "id": "p_eval_student_v4",
+  "task": "Chopsticks",
+  "src": "media/p_eval_student_v4.webm"
+ },
+ {
+  "id": "p_eval_student_v5",
+  "task": "Chopsticks",
+  "src": "media/p_eval_student_v5.webm"
+ },
+ {
+  "id": "p_eval_teacher_v5_last",
+  "task": "Chopsticks",
+  "src": "media/p_eval_teacher_v5_last.webm"
+ },
+ {
+  "id": "p_hist_s_v4_010",
+  "task": "Chopsticks",
+  "src": "media/p_hist_s_v4_010.webm"
+ },
+ {
+  "id": "p_hist_s_v4_030",
+  "task": "Chopsticks",
+  "src": "media/p_hist_s_v4_030.webm"
+ },
+ {
+  "id": "p_hist_t_v4_04000",
+  "task": "Chopsticks",
+  "src": "media/p_hist_t_v4_04000.webm"
+ },
+ {
+  "id": "p_hist_t_v4_09200",
+  "task": "Chopsticks",
+  "src": "media/p_hist_t_v4_09200.webm"
+ },
+ {
+  "id": "pn_p4_c-major-scale-both",
+  "task": "Piano",
+  "src": "media/pn_p4_c-major-scale-both.webm"
+ },
+ {
+  "id": "pn_p4_chord-progression",
+  "task": "Piano",
+  "src": "media/pn_p4_chord-progression.webm"
+ },
+ {
+  "id": "pn_p4_twinkle-right",
+  "task": "Piano",
+  "src": "media/pn_p4_twinkle-right.webm"
+ },
+ {
+  "id": "s_sphere_0_fail",
+  "task": "Chopsticks",
+  "src": "media/s_sphere_0_fail.webm"
+ },
+ {
+  "id": "ty_typing_v1_it00700_p1",
+  "task": "Typing",
+  "src": "media/ty_typing_v1_it00700_p1.webm"
+ },
+ {
+  "id": "ty_typing_v1_it00700_p5",
+  "task": "Typing",
+  "src": "media/ty_typing_v1_it00700_p5.webm"
+ },
+ {
+  "id": "ty_typing_v2_it00700_p5",
+  "task": "Typing",
+  "src": "media/ty_typing_v2_it00700_p5.webm"
+ },
+ {
+  "id": "v5_cube_0_fail",
+  "task": "Chopsticks",
+  "src": "media/v5_cube_0_fail.webm"
+ },
+ {
+  "id": "v5_cylinder_1_fail",
+  "task": "Chopsticks",
+  "src": "media/v5_cylinder_1_fail.webm"
+ },
+ {
+  "id": "v5_pill_1_success",
+  "task": "Chopsticks",
+  "src": "media/v5_pill_1_success.webm"
+ }
+]
