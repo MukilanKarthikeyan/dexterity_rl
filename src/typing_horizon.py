@@ -1,5 +1,9 @@
 """Long-horizon typing test: can a typing policy keep going for an arbitrary number of words?
 
+Preferred: --zen (run to failure). Each trial types fresh text until the hands stall (or a cap), so every trial yields an
+exact words-to-stall (or a censored run); this is the most informative design per word typed. The staircase below was the
+first version and is kept for comparison.
+
 Adaptive staircase per text sequence (each trial types a FRESH chunk of that sequence, from a fresh reset):
   start at 100 words; complete -> next trial +100 words; fail -> next trial 3/4 of the failed length (rounded to 10 words).
 A trial FAILS when the episode ends before the prompt is finished (the env ends an episode after 1.5 s without a correct
@@ -41,13 +45,15 @@ class Stream:
 
 
 def run_seq(job):
-    ckpt, kind, idx, trials, start, step, shrink, seed_base = job
+    ckpt, kind, idx, trials, start, step, shrink, seed_base, zen, cap, budget = job
     torch.set_num_threads(1)
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     pol = ActorCritic(ck["obs_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval()
     env = TE.TypingEnv(seed=seed_base + idx, reward_v=ck.get("reward_v", "t2"))
-    st = Stream(kind, seed_base + 1000 * (kind == "words") + 2000 * (kind == "story") + idx); L = start; rows = []
-    for k in range(trials):
+    st = Stream(kind, seed_base + 1000 * (kind == "words") + 2000 * (kind == "story") + idx); L = cap if zen else start; rows = []
+    used = 0
+    for k in range(10 ** 6 if zen else trials):
+        if zen and used >= budget: break
         text = st.take(L); o = env.reset(prompt=text); done = False; t0 = time.time()
         while not done:
             with torch.no_grad(): a = pol.act_mean(torch.tensor(o, dtype=torch.float32)[None])[0].clamp(-1, 1).numpy()
@@ -60,7 +66,8 @@ def run_seq(job):
                          fail_context=None if ok else text[max(0, pos - 25):pos + 15], wall_s=round(time.time() - t0, 1)))
         print(f"{kind}{idx} trial {k}: {L} words -> {'OK ' if ok else 'FAIL'} typed {words_done}/{L} words, "
               f"acc {info['accuracy']:.3f}, {info['wpm']:.0f} wpm", flush=True)
-        L = L + step if ok else max(10, int(round(shrink * L / 10.0)) * 10)
+        used += words_done
+        if not zen: L = L + step if ok else max(10, int(round(shrink * L / 10.0)) * 10)
     return rows
 
 
@@ -69,9 +76,12 @@ if __name__ == "__main__":
     ap.add_argument("--seqs", type=int, default=6, help="sequences per kind (prose, words)"); ap.add_argument("--trials", type=int, default=12)
     ap.add_argument("--start", type=int, default=100); ap.add_argument("--step", type=int, default=100); ap.add_argument("--shrink", type=float, default=0.75)
     ap.add_argument("--jobs", type=int, default=12); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--zen", action="store_true", help="zen mode: every trial types until it stalls (or reaches --cap words), "
+                    "fresh text each time, until the sequence has typed --budget words")
+    ap.add_argument("--cap", type=int, default=5000); ap.add_argument("--budget", type=int, default=20000)
     ap.add_argument("--kinds", default="prose,words", help="any of prose (held-out corpus), words (random common words), story (data/typing_stories.txt)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    jobs = [(a.ckpt, kind, i, a.trials, a.start, a.step, a.shrink, a.seed) for kind in a.kinds.split(",") for i in range(a.seqs)]
+    jobs = [(a.ckpt, kind, i, a.trials, a.start, a.step, a.shrink, a.seed, a.zen, a.cap, a.budget) for kind in a.kinds.split(",") for i in range(a.seqs)]
     with Pool(min(a.jobs, len(jobs))) as p: rows = [r for rs in p.map(run_seq, jobs) for r in rs]
     json.dump(dict(ckpt=a.ckpt, args=vars(a), trials=rows), open(os.path.join(a.out, "trials.json"), "w"), indent=1)
     print("wrote", os.path.join(a.out, "trials.json"), len(rows), "trials")

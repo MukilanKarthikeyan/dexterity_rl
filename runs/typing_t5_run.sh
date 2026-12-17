@@ -5,7 +5,7 @@
 # usage: setsid nohup bash runs/typing_t5_run.sh > runs/logs/typing_t5_run.log 2>&1 &
 cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 echo "waiting for the horizon tests $(date)"
-while pgrep -f "src/typing_horizon.py" > /dev/null || [ ! -f runs/horizon_t3_story/trials.json ]; do sleep 60; done
+while pgrep -f "src/typing_horizon.py" > /dev/null || [ ! -f runs/zen_t3/trials.json ]; do sleep 60; done
 echo "start $(date)"
 $C 8G $P src/typing_render.py --loop runs/typing_v5 --every 60 --slow 4 > runs/logs/typing_v5_renders.log 2>&1 & R="$!"
 $C 32G $P src/typing_ppo.py --out runs/typing_v5 --workers 12 --per_worker 8 --horizon 64 --max_minutes 360 --reward_v t5 \
