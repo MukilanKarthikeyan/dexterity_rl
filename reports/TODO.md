@@ -17,7 +17,8 @@
   DONE for typing 2026-12-17 (reports/typing/T4_TOUCH.md): t4 from scratch = 194 wpm, 99.2%, 98% touch-typing finger,
   posture 0.30; fine-tuning t3 stayed hunt-and-peck (0.50). Checkpoint typing-t4-touch.
   Baseline t3: 228 wpm, 100% accurate, but the touch-typing finger on only 31-53% of keys, posture 0.44 (0 relaxed, 1 at limits).
-  Still to add for typing v4: Shift + capitals, digits row (needs new keys in typing_scene.py).
+  Full keyboard (t5, 2026-12-17): number row, punctuation, both Shifts, capitals/symbols as Shift chords, standard fingers;
+  queued 6 h from scratch in runs/typing_t5_run.sh after the long-horizon tests (runs/horizon_*).
 
 ## Next
 - Picker: user marks git / no git in the clip-picker artifact; re-render the picked clips with the single-hand visual fix

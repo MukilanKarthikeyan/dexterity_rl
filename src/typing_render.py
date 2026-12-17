@@ -14,9 +14,14 @@ KEY_IDX = {c: i for i, c in enumerate(KEY_ORDER)}
 
 # fixed evaluation prompts: two words, a letter string, a mixed line (same every render so they can be compared)
 PROMPTS = ["the", "and you", "fjdk", "time sky", "qzx pal", "hello world"]
+# t5 (full keyboard): capitals, digits, punctuation and shifted symbols
+PROMPTS_FULL = ["The", "Hello, World!", "It's 10:45 (May 3).", "Total: $1,234.56", "x^2 + y = 7; a@b", 'She said "yes" - 100%!']
+fname = lambda p: "".join(c if c.isalnum() else "_" for c in p)[:40]
 W, H = 480, 360
 
 
+import typing_scene as _TS
+REV_NAMES = {v: k for k, v in _TS.KEY_NAMES.items() if k != " "}
 FING = {"thumb": "thumb", "index_finger": "index", "middle_finger": "middle", "ring_finger": "ring", "pinky": "pinky"}
 SEG = {"proximal": "base", "proximal_abd": "base", "middle": "mid", "distal": "tip"}
 
@@ -39,7 +44,7 @@ def contacts(env):
         if len(k) != 1: continue
         w = who(m, m.geom_bodyid[g[1 - k[0]]])
         if w is None: continue
-        mujoco.mj_contactForce(m, d, i, f6); key = nm[k[0]][3:]
+        mujoco.mj_contactForce(m, d, i, f6); key = nm[k[0]][3:]; key = REV_NAMES.get(key, key)
         n = c.frame[:3].copy(); n = n if n[2] < 0 else -n          # direction the finger pushes the key
         out.append((*w, " " if key == "space" else key, abs(f6[0]), c.pos.copy(), n))
     return out
@@ -150,7 +155,7 @@ def contact_panel(env, r, opt, cons, hold=0.03):
     y = img.shape[0] - 8 - 16 * (n - 1)
     if not rows: cv2.putText(img, "no finger-key contact", (8, y), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (150, 150, 150), 1, cv2.LINE_AA)
     for (sd, fg, sg, key, fn, _, _), tag in rows:
-        col = (150, 150, 150) if tag else ((255, 140, 90) if env.down[KEY_IDX[key]] else (225, 225, 225))   # orange: key registered down
+        col = (150, 150, 150) if tag else ((255, 140, 90) if env.down[env.kidx[key]] else (225, 225, 225))   # orange: key registered down
         cv2.putText(img, f"{sd} {fg} {sg} -> {'space' if key == ' ' else key.upper()}  {fn:.2f} N{tag}", (8, y),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.42, col, 1, cv2.LINE_AA); y += 16
     cv2.rectangle(img, (0, 0), (img.shape[1], 38), (20, 18, 16), -1)
@@ -187,11 +192,12 @@ def tint_keys(env, hold):
     Textured materials ignore rgba in MuJoCo, so this swaps each key geom between its normal and its orange material."""
     m = env.m; t = env.d.time
     if not hasattr(env, "_kmat"):
-        nm = ["space" if c == " " else c for c in TE.TS.KEY_ORDER]
+        nm = [TE.TS.kname(c) for c in env.KO]
         env._kmat = [(m.geom(f"kg_{n}").id, m.material(f"mat_{n}").id, m.material(f"mat_{n}_dn").id) for n in nm]
         env._kdown = np.full(len(nm), -1e9)
     env._kdown[env.down] = t
-    for k in env.typed[getattr(env, "_ntyped", 0):]: env._kdown[KEY_IDX[k]] = max(env._kdown[KEY_IDX[k]], t - 0.02)   # presses between frames
+    for k in env.typed[getattr(env, "_ntyped", 0):]:                    # presses between frames (typed "A" lit the "a" key)
+        i = env.kidx[env.base(k)[0]]; env._kdown[i] = max(env._kdown[i], t - 0.02)
     env._ntyped = len(env.typed)
     for i, (g, up, dn) in enumerate(env._kmat): m.geom_matid[g] = dn if (env.down[i] or t - env._kdown[i] < hold) else up
 
@@ -247,6 +253,10 @@ def typing_test(env, pol, dev, r):
     stall for 1.5 s; the test then goes on with the next passage."""
     import typing_env as TE_
     lines = [" ".join(l.split()) for l in open(os.path.join(os.path.dirname(TE_.__file__), "..", "data", "typing_corpus_test.txt")) if l.strip()]
+    if env.full:        # full keyboard: the opening ~170 characters of each original story (capitals and punctuation kept)
+        st = [" ".join(b.split()) for b in open(os.path.join(os.path.dirname(TE_.__file__), "..", "data", "typing_stories.txt")).read().split("\n\n")
+              if b.strip() and not b.startswith("#")]
+        lines = [b[:b.rfind(" ", 0, 175)] for b in st]
     per = []
     for ln in lines:
         info, _ = run_prompt(env, pol, dev, ln, r, None, max_s=1.2 * len(ln) + 5)
@@ -265,15 +275,16 @@ def render(ckpt, out, slow=4.0, test=True, fps=50):
     import render_style; render_style.style_hands(env.m)        # one hand drawn (no collision-mesh double), blue links
     r = mujoco.Renderer(env.m, H, W)
     res = []; sheet = []
-    for i, p in enumerate(PROMPTS):
-        info, frames = run_prompt(env, pol, dev, p, r, os.path.join(out, f"p{i}_{p.replace(' ', '_')[:40]}.webm"))
+    prompts = PROMPTS_FULL if env.full else PROMPTS
+    for i, p in enumerate(prompts):
+        info, frames = run_prompt(env, pol, dev, p, r, os.path.join(out, f"p{i}_{fname(p)}.webm"))
         res.append(dict(prompt=p, **{k: (float(v) if isinstance(v, (float, np.floating, int)) else v) for k, v in info.items()}))
         print(f"  {p!r} -> {info['typed']!r}  fingers: " + ", ".join(f"{x['key'].replace(' ', '_')}:{x['finger']}" for x in info["fingers"]), flush=True)
         if frames:
             idx = np.linspace(0, len(frames) - 1, 4).astype(int)
             sheet.append(np.concatenate([cv2.resize(frames[j], (frames[j].shape[1] // 3, frames[j].shape[0] // 3)) for j in idx], 1))
     if slow > 1:        # the last prompt again, slowed down so each finger motion is visible
-        p = PROMPTS[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{p.replace(' ', '_')[:40]}.webm"), slow=slow, fps=fps)
+        p = prompts[-1]; run_prompt(env, pol, dev, p, r, os.path.join(out, f"slow{slow:g}_{fname(p)}.webm"), slow=slow, fps=fps)
     if sheet:
         wmax = max(s.shape[1] for s in sheet)
         sheet = [np.pad(s, ((0, 0), (0, wmax - s.shape[1]), (0, 0))) for s in sheet]
@@ -300,6 +311,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.prompt:      # any text: capitals lowered, characters the keyboard does not have (digits, punctuation) dropped
         PROMPTS[:] = [" ".join("".join(c for c in t.lower() if c in "abcdefghijklmnopqrstuvwxyz ").split()) for t in a.prompt]
+        PROMPTS_FULL[:] = [" ".join(t.split()) for t in a.prompt]        # the full keyboard (t5) types them as written
     if a.loop:      # periodic renders while training runs: newest typing_XXXXX.pt every N minutes, until the run stops writing
         done = set()
         while True:

@@ -613,6 +613,30 @@
    "commercial_use": "yes"
   },
   {
+   "task": "typing",
+   "tag": "typing-t4-touch",
+   "file": "checkpoints/typing/typing-t4-touch.pt",
+   "source": "runs/typing_v4_scratch/typing_last.pt",
+   "sha256": "1f1f0ca3cfe8ed4d8584d821370e5896d0949e841a6c87c17eebf459c6ef8294",
+   "bytes": 2526351,
+   "registered": "2026-12-17T09:49:16-08:00",
+   "steps": 29537280,
+   "iter": 9614,
+   "obs_dim": 286,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": "privileged state (286)",
+   "params": 629225,
+   "eval": null,
+   "notes": "reward t4 (touch-typing finger per key, posture, finger-joint speed), from scratch 4 h: 194 wpm, 99.2% on the 2052-char test, 98% of keys with the touch-typing finger",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
    "task": "pianist",
    "tag": "piano-p3-16h",
    "file": "checkpoints/pianist/piano-p3-16h.pt",

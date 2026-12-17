@@ -67,6 +67,10 @@ LETTERS = "abcdefghijklmnopqrstuvwxyz"
 # standard QWERTY touch typing: the finger each key belongs to, (side, fingertip index in TS.FINGER_TIPS: 0 thumb .. 4 pinky)
 TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: ("l", 2) for c in "edc"}, **{c: ("l", 1) for c in "rfvtgb"},
          **{c: ("r", 1) for c in "yhnujm"}, **{c: ("r", 2) for c in "ik"}, **{c: ("r", 3) for c in "ol"}, **{c: ("r", 4) for c in "p"}}
+# t5, full keyboard: number row, punctuation and Shift (standard touch typing; Shift with the pinky of the hand NOT typing the key)
+TOUCH_FULL = {**TOUCH, **{c: ("l", 4) for c in ["`", "1", "LS"]}, "2": ("l", 3), "3": ("l", 2), "4": ("l", 1), "5": ("l", 1),
+              "6": ("r", 1), "7": ("r", 1), "8": ("r", 2), ",": ("r", 2), "9": ("r", 3), ".": ("r", 3),
+              **{c: ("r", 4) for c in ["0", "-", "=", "[", "]", ";", "'", "/", "RS"]}}
 
 REWARD_VERSIONS = {
     "t1": dict(
@@ -93,13 +97,24 @@ REWARD_VERSIONS = {
                ("Correct press", "t2's bonus, ×0.3 if the key was pressed by a finger other than its touch-typing finger", "finger = tip nearest the key at the press"),
                ("Posture", "−0.3·mean(a²) over idle fingers − 0.05·mean(a²) over the key's finger", "a = finger action, 0 at the relaxed ready pose"),
                ("Joint speed", "−0.0005·mean(finger joint velocity²)", "smooth, tendon-friendly motion")]),
+    "t5": dict(
+        summary="t4 on a full keyboard: number row, punctuation and both Shift keys; capitals and shifted symbols are chords (the "
+                "opposite hand's pinky holds Shift while the key's own finger presses). Prompts mix words, capitals, numbers, prices, "
+                "times and punctuation.",
+        terms=[("Reach", "t4's reach to the base key; for a shifted character half of it is the opposite pinky reaching Shift, "
+                         "+0.05 per step while the right Shift is held", ""),
+               ("Correct press", "t4's; the character counts only with Shift down if it needs Shift and up if not; ×0.3 unless "
+                                 "both the key's finger and the opposite-hand Shift were used", "")]),
 }
 
 
 class TypingEnv:
     def __init__(self, seed=0, render=False, reward_v="t1"):
         self.rng = np.random.default_rng(seed); self.on_sub = None; self.on_press = None
-        self.m = TS.build(cams=render).compile(); self.d = mujoco.MjData(self.m); m = self.m
+        self.full = reward_v == "t5"                                   # full keyboard with Shift (typing_scene.KEY_ORDER_FULL)
+        self.KO, self.KP = (TS.KEY_ORDER_FULL, TS.KEYS_FULL) if self.full else (TS.KEY_ORDER, TS.KEYS)
+        self.touch = TOUCH_FULL if self.full else TOUCH
+        self.m = TS.build(cams=render, full=self.full).compile(); self.d = mujoco.MjData(self.m); m = self.m
         self.reward_v = reward_v
         self.n_tokens = 1                      # curriculum: tokens per prompt, raised by the trainer
         self.p_letters = 0.3                   # share of tokens that are random letter strings instead of words
@@ -125,12 +140,13 @@ class TypingEnv:
         self.sc = sc
         lim = m.actuator_ctrllimited.astype(bool)          # the wrist actuators have no ctrlrange: leave them unclipped
         self.lo, self.hi = np.where(lim, cr[:, 0], -np.inf), np.where(lim, cr[:, 1], np.inf)
-        self.key_j = np.array([m.joint(f"kj_{'space' if c == ' ' else c}").qposadr[0] for c in TS.KEY_ORDER])
-        self.key_site = np.array([m.site(f"ks_{'space' if c == ' ' else c}").id for c in TS.KEY_ORDER])
+        self.key_j = np.array([m.joint(f"kj_{TS.kname(c)}").qposadr[0] for c in self.KO])
+        self.key_site = np.array([m.site(f"ks_{TS.kname(c)}").id for c in self.KO])
         self.tip = {s: np.array([m.site(f"{s}_{t}").id for t in TS.FINGER_TIPS]) for s in "lr"}
         self.hq = np.array([m.jnt_qposadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
         self.hv = np.array([m.jnt_dofadr[j] for j in range(m.njnt) if m.joint(j).name.startswith(("l_", "r_"))])
-        self.kidx = {c: i for i, c in enumerate(TS.KEY_ORDER)}
+        self.kidx = {c: i for i, c in enumerate(self.KO)}
+        self.shift_i = [self.kidx["LS"], self.kidx["RS"]] if self.full else []
         self.tips10 = np.concatenate([self.tip["l"], self.tip["r"]])           # 0-4 left thumb..pinky, 5-9 right
         self.fing_dof = np.array([m.jnt_dofadr[m.actuator_trnid[a_, 0]] for s_ in "lr" for a_ in self.fing_a[s_]])
         self.base_g = m.geom("kb_base").id
@@ -139,6 +155,7 @@ class TypingEnv:
 
     # ---------- prompts ----------
     def make_prompt(self):
+        if self.full: return self.make_prompt_full()
         if self.p_passage and self.rng.random() < self.p_passage:       # consecutive words from a passage, wrapping into the next
             P = PASSAGES[self.rng.integers(len(PASSAGES))]; w = [x for q in PASSAGES for x in q]
             i = sum(len(q) for q in PASSAGES[:PASSAGES.index(P)]) + self.rng.integers(len(P))
@@ -148,6 +165,44 @@ class TypingEnv:
             if self.rng.random() < self.p_letters: toks.append("".join(self.rng.choice(list(LETTERS), self.rng.integers(2, 6))))
             else: toks.append(str(self.rng.choice(WORDS)))
         return " ".join(toks)
+
+    def make_prompt_full(self):
+        """words, capitals, numbers, prices, times and punctuation (t5); passages get sentence case, commas and a full stop"""
+        R = self.rng
+        if self.p_passage and R.random() < self.p_passage:
+            w = [x for q in PASSAGES for x in q]; i = int(R.integers(len(w))); toks = (w * 2)[i:i + self.n_tokens]
+            toks = [t + "," if R.random() < 0.08 else t for t in toks]; toks[0] = toks[0].capitalize()
+            for j in range(1, len(toks)):
+                if toks[j - 1][-1] in ".!?": toks[j] = toks[j].capitalize()
+                elif R.random() < 0.06: toks[j - 1] += str(R.choice(list(".;:!?")))
+            if toks[-1][-1] not in ".!?,;:": toks[-1] += "."
+            return " ".join(toks)
+        out = []
+        for _ in range(self.n_tokens):
+            u = R.random(); w = str(R.choice(WORDS))
+            if u < 0.40: t = w
+            elif u < 0.55: t = w.capitalize()
+            elif u < 0.58: t = w.upper()[:4]
+            elif u < 0.65: t = "".join(R.choice(list(LETTERS), R.integers(2, 6)))
+            elif u < 0.80:
+                k = R.integers(8)
+                t = [str(R.integers(0, 10000)), f"{R.integers(1900, 2100)}", f"{R.integers(1, 13)}:{R.integers(0, 60):02d}",
+                     f"${R.integers(1, 1000)}.{R.integers(0, 100):02d}", f"{R.integers(1, 100)}%", f"{R.integers(200, 1000)}-{R.integers(0, 10000):04d}",
+                     f"{R.integers(1, 10)}/{R.integers(2, 13)}", f"#{R.integers(1, 100)}"][k]
+            elif u < 0.88:
+                a_, b_ = [("(", ")"), ('"', '"'), ("'", "'"), ("[", "]"), ("{", "}"), ("<", ">")][R.integers(6)]; t = a_ + w + b_
+            elif u < 0.93:
+                t = [f"{w}@{R.choice(WORDS)}", f"{w}_{R.choice(WORDS)}", f"{w}-{R.choice(WORDS)}", f"x^{R.integers(2, 10)}",
+                     f"a+b={R.integers(0, 100)}", f"{R.integers(2, 10)}*{R.integers(2, 10)}", f"~/{w}", f"`{w}`", f"{w}&{R.choice(WORDS)}"][R.integers(9)]
+            else: t = w
+            if R.random() < 0.2 and t[-1].isalnum(): t += str(R.choice(list(",.;:!?")))
+            out.append(t)
+        return " ".join(out)
+
+    def base(self, c):
+        """character -> (key, needs Shift)"""
+        if self.full and c in TS.SHIFT: return TS.SHIFT[c], True
+        return c, False
 
     def reset(self, prompt=None):
         m, d = self.m, self.d; mujoco.mj_resetData(m, d)
@@ -160,7 +215,7 @@ class TypingEnv:
             for j, a in zip(("wx", "wy", "wz", "wr1", "wr2", "wr3"), self.wrist_a[s]): d.ctrl[a] = d.qpos[m.joint(f"{s}_{j}").qposadr[0]]
         mujoco.mj_forward(m, d)
         self.prompt = prompt if prompt is not None else self.make_prompt()
-        self.pos = 0; self.t = 0; self.t_last = 0; self.down = np.zeros(len(TS.KEY_ORDER), bool)
+        self.pos = 0; self.t = 0; self.t_last = 0; self.down = np.zeros(len(self.KO), bool)
         self.prev_a = np.zeros(self.act_dim); self.typed = []; self.n_press = 0; self.n_wrong = 0; self.clean = True
         self.ep = dict(ret=0.0, posture=0.0); self.done = False; self.n_finger_ok = 0
         return self.obs()
@@ -172,16 +227,20 @@ class TypingEnv:
         a = np.clip(a, -1, 1); d = self.d
         tgt = self.c0.copy(); tgt[self.act_ids] = self.c0[self.act_ids] + self.sc[self.act_ids] * a
         d.ctrl[:] = np.clip(tgt, self.lo, self.hi)
-        presses = []; self.press_who = []
+        presses = []; self.press_who = []; self.press_shift = []
         for k in range(N_SUB):
             mujoco.mj_step(self.m, d)
             if self.on_sub: self.on_sub(k)          # renderer hook (slow-motion video)
             q = self.depress()
             new = (~self.down) & (q > TS.PRESS_AT)
+            held = self.down | new
             for i in np.flatnonzero(new):
-                presses.append(TS.KEY_ORDER[i])
+                key = self.KO[i]
+                if key in ("LS", "RS"): continue                     # a modifier types nothing by itself
+                sh = [s_ for s_, j in zip(("LS", "RS"), self.shift_i) if held[j]]
+                presses.append(TS.UNSHIFT.get(key, key) if sh else key); self.press_shift.append(sh)
                 self.press_who.append(int(np.argmin(np.linalg.norm(self.d.site_xpos[self.tips10] - self.d.site_xpos[self.key_site[i]], axis=1))))
-                if self.on_press: self.on_press(TS.KEY_ORDER[i])      # renderer hook: which finger is on the key right now
+                if self.on_press: self.on_press(key)      # renderer hook: which finger is on the key right now
             self.down = (self.down | new) & ~(q < TS.RELEASE_AT)
         self.t += 1
         unstable = not np.isfinite(d.qpos).all()
@@ -201,13 +260,13 @@ class TypingEnv:
     def reward(self, a, presses):
         d = self.d; r = 0.0; done = False
         c = self.prompt[self.pos]
-        t4 = self.reward_v == "t4"; t2 = self.reward_v == "t2" or t4
-        for k, who in zip(presses, self.press_who):
+        t4 = self.reward_v in ("t4", "t5"); t2 = self.reward_v == "t2" or t4
+        for k, who, sh in zip(presses, self.press_who, self.press_shift):
             self.n_press += 1; self.typed.append(k)
             if self.pos < len(self.prompt) and k == self.prompt[self.pos]:
                 dt = (self.t - self.t_last) * DT_CTRL
                 if t2: b = (5.0 if self.clean else 2.0) + 2.0 * max(0.0, 1.0 - dt / 0.8)
-                if t2 and self.finger_ok(k, who): self.n_finger_ok += 1
+                if t2 and self.finger_ok(k, who, sh): self.n_finger_ok += 1
                 elif t4: b *= 0.3                                     # right key, wrong finger
                 if t2: r += b
                 else: r += 5.0 + 3.0 * max(0.0, 1.0 - dt / 1.0)
@@ -215,13 +274,18 @@ class TypingEnv:
             else:
                 r -= 6.0 if t2 else 2.0; self.n_wrong += 1; self.clean = False
         if self.pos >= len(self.prompt): return r + 10.0, True
-        c = self.prompt[self.pos]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
+        c, need = self.base(self.prompt[self.pos]); kp = d.site_xpos[self.key_site[self.kidx[c]]]
         if c == " ": tips = d.site_xpos[self.tip["l"][:1].tolist() + self.tip["r"][:1].tolist()]
-        elif t4: s_, f_ = TOUCH[c]; tips = d.site_xpos[self.tip[s_][f_:f_ + 1]]        # only the key's own finger counts
+        elif t4: s_, f_ = self.touch[c]; tips = d.site_xpos[self.tip[s_][f_:f_ + 1]]        # only the key's own finger counts
         else: tips = d.site_xpos[self.tip["l" if c in TS.LEFT_KEYS else "r"]]
         dist = np.min(np.linalg.norm(tips - kp, axis=1))
-        r += 0.3 * (1 - np.tanh(dist / 0.02))
         held = self.down.copy(); held[self.kidx[c]] = False
+        if need:                                                        # chord: the other hand's pinky on Shift
+            sk = "RS" if self.touch[c][0] == "l" else "LS"; ps = "r" if sk == "RS" else "l"
+            ds = np.linalg.norm(d.site_xpos[self.tip[ps][4]] - d.site_xpos[self.key_site[self.kidx[sk]]])
+            r += 0.15 * (1 - np.tanh(dist / 0.02)) + 0.15 * (1 - np.tanh(ds / 0.02)) + 0.05 * float(self.down[self.kidx[sk]])
+            held[self.kidx[sk]] = False
+        else: r += 0.3 * (1 - np.tanh(dist / 0.02))
         r -= (0.1 if t2 else 0.05) * held.sum()
         r -= 0.02
         r -= 0.01 * float(np.sum((a - self.prev_a) ** 2))
@@ -229,16 +293,21 @@ class TypingEnv:
             fa = np.stack([a[4 * j:4 * j + 4] if j < 5 else a[26 + 4 * (j - 5):30 + 4 * (j - 5)] for j in range(10)])
             dev = np.mean(fa ** 2, axis=1); busy = np.zeros(10, bool)
             if c == " ": busy[[0, 5]] = True
-            else: s_, f_ = TOUCH[c]; busy[(0 if s_ == "l" else 5) + f_] = True
+            else: s_, f_ = self.touch[c]; busy[(0 if s_ == "l" else 5) + f_] = True
+            if need: busy[9 if self.touch[c][0] == "l" else 4] = True          # the Shift pinky is working too
             r -= 0.3 * float(np.mean(dev[~busy])) + 0.05 * float(np.mean(dev[busy])) + 0.0005 * float(np.mean(d.qvel[self.fing_dof] ** 2))
             self.ep["posture"] += float(np.mean(dev))
         if (self.t - self.t_last) * DT_CTRL > CHAR_TIMEOUT: done = True
         return r, done
 
-    def finger_ok(self, k, who):
-        """who: 0-4 left thumb..pinky, 5-9 right; space accepts either thumb"""
+    def finger_ok(self, k, who, sh=()):
+        """who: 0-4 left thumb..pinky, 5-9 right; space accepts either thumb. A shifted character also needs the Shift of the
+        other hand (and only that one)"""
+        k, need = self.base(k)
         if k == " ": return who in (0, 5)
-        s_, f_ = TOUCH[k]; return who == (0 if s_ == "l" else 5) + f_
+        s_, f_ = self.touch[k]; ok = who == (0 if s_ == "l" else 5) + f_
+        if need: ok = ok and list(sh) == ["RS" if s_ == "l" else "LS"]
+        return ok
 
     # ---------- observations ----------
     def obs(self, safe=False):
@@ -250,10 +319,11 @@ class TypingEnv:
         for k in range(LOOKAHEAD):
             i = self.pos + k
             if i < len(self.prompt):
-                c = self.prompt[i]; x, y = TS.KEYS[c]
-                nxt += [x - origin[0], y, float(c == " "), float(c in TS.LEFT_KEYS), 1.0]
-            else: nxt += [0, 0, 0, 0, 0]
-        c = self.prompt[min(self.pos, len(self.prompt) - 1)]; kp = d.site_xpos[self.key_site[self.kidx[c]]]
+                c, need = self.base(self.prompt[i]); x, y = self.KP[c]
+                nxt += [x - origin[0], y, float(c == " "), float(self.touch.get(c, ("r", 0))[0] == "l") if self.full else float(c in TS.LEFT_KEYS), 1.0]
+                if self.full: nxt.append(float(need))
+            else: nxt += [0, 0, 0, 0, 0] + ([0] if self.full else [])
+        c, _ = self.base(self.prompt[min(self.pos, len(self.prompt) - 1)]); kp = d.site_xpos[self.key_site[self.kidx[c]]]
         rel = (d.site_xpos[np.concatenate([self.tip["l"], self.tip["r"]])] - kp)                # fingertips -> target key
         return np.concatenate([d.qpos[self.hq], 0.1 * d.qvel[self.hv], tips.flatten() * 10, rel.flatten() * 10,
                                self.depress() / TS.TRAVEL, self.down.astype(float), np.array(nxt),

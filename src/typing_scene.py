@@ -41,6 +41,31 @@ def key_layout():
 
 KEYS = key_layout()
 KEY_ORDER = list("abcdefghijklmnopqrstuvwxyz") + [" "]
+
+# ---- full ANSI layout (typing t5): number row, punctuation and both Shift keys. Same pitch and stagger as the letters:
+# '1' sits half a pitch left of 'q' (tab 1.5 u, '1' starts at 1 u); left Shift 2.25 u ends where 'z' starts, right Shift 2.75 u
+# starts after '/'. Capitals and shifted symbols are chords: Shift (opposite hand's pinky) held while the base key goes down.
+FULL_ROWS = [("`1234567890-=", -1.5, 2), ("qwertyuiop[]", 0.0, 1), ("asdfghjkl;'", 0.25, 0), ("zxcvbnm,./", 0.75, -1)]
+KEY_NAMES = {" ": "space", ",": "comma", ".": "period", "/": "slash", ";": "semicolon", "'": "quote", "[": "lbracket", "]": "rbracket",
+             "-": "minus", "=": "equal", "`": "grave", "LS": "lshift", "RS": "rshift"}
+WIDE = {" ": SPACE_W, "LS": 2.25 * PITCH - (PITCH - CAP), "RS": 2.75 * PITCH - (PITCH - CAP)}
+
+
+def kname(c): return KEY_NAMES.get(c, c)
+
+
+def full_layout():
+    out = {}
+    for keys, stag, row in FULL_ROWS:
+        for i, c in enumerate(keys): out[c] = ((i + stag + 0.5) * PITCH, row * PITCH)
+    out[" "] = (SPACE_X, SPACE_Y); out["LS"] = (-0.375 * PITCH, -PITCH); out["RS"] = (12.125 * PITCH, -PITCH)
+    return out
+
+
+KEYS_FULL = full_layout()
+KEY_ORDER_FULL = [c for r in FULL_ROWS for c in r[0]] + [" ", "LS", "RS"]
+SHIFT = {**{c.upper(): c for c in "abcdefghijklmnopqrstuvwxyz"}, **dict(zip("~!@#$%^&*()_+{}:\"<>?", "`1234567890-=[];',./"))}
+UNSHIFT = {v: k for k, v in SHIFT.items()}
 # touch-typing hand assignment, used only to tell the policy which hand should reach for a key (shaping), not which finger
 LEFT_KEYS = set("qwertasdfgzxcvb")
 FINGER_TIPS = ["thumb_tip", "index_finger_tip", "middle_finger_tip", "ring_finger_tip", "pinky_tip"]
@@ -105,45 +130,53 @@ def add_wrist(spec, side, home=None, ranges=(0.14, 0.08, 0.06)):
         a.gainprm[0] = kp; a.biasprm[1] = -kp; a.biasprm[2] = -kv; a.forcerange = [-fr, fr]; a.forcelimited = True
 
 
-def add_keyboard(spec, letters=False):
-    wb = spec.worldbody
+def add_keyboard(spec, letters=False, full=False):
+    wb = spec.worldbody; KO, KP = (KEY_ORDER_FULL, KEYS_FULL) if full else (KEY_ORDER, KEYS)
     if letters:        # printed legends (render only): data/key_textures/<key>.png, made by make_key_textures()
-        make_key_textures()
-        for c in KEY_ORDER:
-            for n in ("space" if c == " " else c, ("space" if c == " " else c) + "_dn"):
+        make_key_textures(KO)
+        for c in KO:
+            for n in (kname(c), kname(c) + "_dn"):
                 spec.add_texture(name=f"tex_{n}", type=mujoco.mjtTexture.mjTEXTURE_2D, file=os.path.join(ROOT, f"data/key_textures/{n}.png"))
                 mt = spec.add_material(name=f"mat_{n}"); mt.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = f"tex_{n}"; mt.rgba = [1, 1, 1, 1]
-    x0, x1 = -0.6 * PITCH, 10.6 * PITCH; y0, y1 = SPACE_Y - 0.7 * PITCH, 1.7 * PITCH
+    x0, x1 = (-1.6 * PITCH, 13.6 * PITCH) if full else (-0.6 * PITCH, 10.6 * PITCH)
+    y0, y1 = SPACE_Y - 0.7 * PITCH, (2.7 if full else 1.7) * PITCH
     wb.add_geom(name="kb_base", type=mujoco.mjtGeom.mjGEOM_BOX, size=[(x1 - x0) / 2, (y1 - y0) / 2, 0.006],
                 pos=[(x0 + x1) / 2, (y0 + y1) / 2, KB_Z - TRAVEL - 0.008], rgba=[0.16, 0.16, 0.18, 1])
-    for c in KEY_ORDER:
-        x, y = KEYS[c]; w = SPACE_W if c == " " else CAP
-        kb = wb.add_body(name=f"key_{'space' if c == ' ' else c}", pos=[x, y, KB_Z - CAP_H])
-        kb.add_joint(name=f"kj_{'space' if c == ' ' else c}", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], range=[-TRAVEL, 0],
+    for c in KO:
+        x, y = KP[c]; w = WIDE.get(c, CAP)
+        kb = wb.add_body(name=f"key_{kname(c)}", pos=[x, y, KB_Z - CAP_H])
+        kb.add_joint(name=f"kj_{kname(c)}", type=mujoco.mjtJoint.mjJNT_SLIDE, axis=[0, 0, 1], range=[-TRAVEL, 0],
                      stiffness=KEY_K, springref=0.0, damping=0.4, armature=0.001)
-        g = kb.add_geom(name=f"kg_{'space' if c == ' ' else c}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[w / 2, CAP / 2, CAP_H], mass=0.004,
+        g = kb.add_geom(name=f"kg_{kname(c)}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[w / 2, CAP / 2, CAP_H], mass=0.004,
                         rgba=[0.93, 0.92, 0.88, 1], friction=[0.6, 0.005, 0.0001], condim=3, solref=[0.004, 1])
-        if letters: g.material = f"mat_{'space' if c == ' ' else c}"
+        if letters: g.material = f"mat_{kname(c)}"
         # the keys sit on rails, not on the base: no key-base or key-key contacts
-        kb.add_site(name=f"ks_{'space' if c == ' ' else c}", pos=[0, 0, CAP_H], size=[0.002, 0, 0], rgba=[0, 0, 0, 0])
+        kb.add_site(name=f"ks_{kname(c)}", pos=[0, 0, CAP_H], size=[0.002, 0, 0], rgba=[0, 0, 0, 0])
 
 
-def make_key_textures():
+def make_key_textures(order=KEY_ORDER):
     import cv2
     d = os.path.join(ROOT, "data/key_textures"); os.makedirs(d, exist_ok=True)
-    for c in KEY_ORDER:
+    for c in order:
       for dn in (False, True):                        # normal cap, and an orange "pressed" cap for renders
-        n = ("space" if c == " " else c) + ("_dn" if dn else ""); p = os.path.join(d, f"{n}.png")
+        n = kname(c) + ("_dn" if dn else ""); p = os.path.join(d, f"{n}.png")
         if os.path.exists(p): continue
-        W = 512 if c == " " else 128; im = np.full((128, W, 3), 236, np.uint8)
+        W = 512 if c == " " else 288 if c in ("LS", "RS") else 128; im = np.full((128, W, 3), 236, np.uint8)
         if dn: im[:] = (40, 140, 255)                 # BGR orange
-        if c != " ":
-            t = c.upper(); (w, h), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, 2.6, 6)
-            cv2.putText(im, t, ((W - w) // 2, (128 + h) // 2), cv2.FONT_HERSHEY_SIMPLEX, 2.6, (30, 30, 34), 6, cv2.LINE_AA)
+        if c in ("LS", "RS"): t = "SHIFT"
+        elif c.isalpha(): t = c.upper()
+        elif c != " ": t = c                          # digits / punctuation: the shifted symbol above the base one
+        else: t = ""
+        if c in UNSHIFT and not c.isalpha():
+            cv2.putText(im, UNSHIFT[c], (40, 52), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (30, 30, 34), 3, cv2.LINE_AA)
+            cv2.putText(im, t, (40, 112), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (30, 30, 34), 3, cv2.LINE_AA)
+        elif t:
+            sc = 1.6 if len(t) > 1 else 2.6; (w, h), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, sc, 6)
+            cv2.putText(im, t, ((W - w) // 2, (128 + h) // 2), cv2.FONT_HERSHEY_SIMPLEX, sc, (30, 30, 34), 6, cv2.LINE_AA)
         cv2.imwrite(p, im)
 
 
-def build(timestep=0.002, cams=True):
+def build(timestep=0.002, cams=True, full=False):
     spec = mujoco.MjSpec()
     spec.compiler.degree = False
     spec.option.timestep = timestep
@@ -155,7 +188,7 @@ def build(timestep=0.002, cams=True):
     wb.add_light(pos=[0.12, 0.4, 0.6], dir=[0, -0.4, -1], diffuse=[0.35, 0.35, 0.35], castshadow=False)
     wb.add_geom(name="desk", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0.6, 0.6, 0.01], pos=[0.12, 0, KB_Z - TRAVEL - 0.014], rgba=[0.5, 0.4, 0.32, 1],
                 contype=0, conaffinity=0)
-    add_keyboard(spec, letters=cams)
+    add_keyboard(spec, letters=cams, full=full)
     for side in ("l", "r"): add_wrist(spec, side)
     # keys: contype 2 / conaffinity 1 -> they touch the hands (which use contype=conaffinity=1) but not each other or the base
     for g in spec.geoms:
