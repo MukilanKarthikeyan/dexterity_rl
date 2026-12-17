@@ -5,8 +5,8 @@
 # usage: setsid nohup bash runs/after_sort_1217.sh > runs/logs/after_sort_1217.log 2>&1 &
 cd /home/mukilan/dexterity_rl; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 echo "waiting for sort_v4 $(date)"
-while pgrep -f "sort_v4" > /dev/null; do sleep 60; done
-echo "sort_v4 gone, starting $(date)"; uptime
+while pgrep -f "src/ppo.py --task sort" > /dev/null; do sleep 60; done
+echo "sort_v4 gone (no ppo.py --task sort), starting $(date)"; uptime
 
 # ---- 1a. re-render the picked piano / typing clips with render_style.style_hands (6 at a time)
 RR=runs/github_rerender; mkdir -p $RR
