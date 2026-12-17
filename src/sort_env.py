@@ -157,7 +157,7 @@ class SortEnv(E.ChopstickEnv):
         self.wrist_tgt = d.ctrl[self.wu].copy(); self.prev_a = np.zeros(self.act_dim)
         self.nbad = d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number
         self.t = 0; self.hold = 0; self.success = False; self.prev_air = False; self.was_lifted = False
-        self.cleared = False; self.carried_over = False; self.settle = 0; self.wrong_n = 0; self.min_dxy = 1.0; self.prev_dxy = None
+        self.cleared = False; self.carried_over = False; self.settle = 0; self.wrong_n = 0; self.min_dxy = 1.0; self.prev_dxy = None; self.prev_clear = None
         self.ep = dict(ret=0.0, max_lift=0.0, fmax=0.0, f_tip_mean=[], drop_cs=False, drop_obj=False, cleared=False, over=False,
                        released_in=False, wrong=False, flicked=False, hand_touch=False, back_in_src=0)
         return self._obs_teacher()
@@ -192,11 +192,19 @@ class SortEnv(E.ChopstickEnv):
             if airborne: r += 2.0
             r -= 0.5 * min(v_obj, 1.0) * (not pinched)                          # shoving / rolling it around in the bowl
         else:                                                                    # --- carry + place
+            # v2: v1 lifted to ~22 cm (the v6 habit) and hovered, often right over the target bowl, never lowering or releasing:
+            # the flat airborne bonus paid more for hovering than the release did. Now: small hold bonus, travel potential,
+            # a height cap that tightens over the bowl, and pay for lowering + opening the sticks once over it.
             if airborne:
-                r += 3.0 + 1.0 * pinched + 4.0 * float(np.clip(1 - dxy / 0.15, 0, 1)) + 2.0 * (1 - np.tanh(25 * dxy))   # carried by the sticks, toward the target bowl
+                r += 1.0 + 2.0 * float(np.clip(1 - dxy / 0.15, 0, 1))                  # carried by the sticks, toward the target bowl
                 if self.prev_dxy is not None: r += 40.0 * (self.prev_dxy - dxy)  # progress toward the bowl (potential-style)
-                r -= 2.0 * max(0.0, clear - 0.04)                                # no need to go high
+                h_cap = 0.05 if dxy > R_TGT else 0.02                            # carry low; lower further once over the bowl
+                r -= 8.0 * max(0.0, clear - h_cap)
                 if dxy < R_TGT - 0.01: self.carried_over = True
+            if self.carried_over and dxy < R_TGT:
+                if self.prev_clear is not None: r += 30.0 * (self.prev_clear - clear)  # descending over the bowl
+                r += 1.5 * float(np.clip(1 - (fu + fl) / (2 * F_MIN + 1e-6), 0, 1)) * (clear < 0.03)   # easing off the pinch low over the bowl
+            self.prev_clear = clear if self.carried_over else None
             if in_tgt and not pinched and self.carried_over: r += 8.0            # released inside the right bowl
             self.prev_dxy = dxy if airborne else None
             self.min_dxy = min(self.min_dxy, dxy)
@@ -240,7 +248,7 @@ class SortEnv(E.ChopstickEnv):
                         timeout=float(timeout), size=float(max(self.obj_size)), unstable=0.0, pinch_frac=E_["pinch_steps"] / self.t, from_pool=0.0,
                         level=self.ep_level, n_obj=1 + len(self.distract), cleared=float(E_["cleared"]), over=float(E_["over"]),
                         released_in=float(E_["released_in"]), wrong=float(E_["wrong"]), flicked=float(E_["flicked"]), hand_touch=float(E_["hand_touch"]),
-                        back_in_src=E_["back_in_src"], min_dxy_cm=100 * self.min_dxy)
+                        back_in_src=E_["back_in_src"], min_dxy_cm=100 * self.min_dxy if E_["cleared"] else float("nan"))
         return r, done, info
 
     # ---------------- observation

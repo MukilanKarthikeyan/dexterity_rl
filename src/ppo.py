@@ -208,7 +208,7 @@ def train(args):
                    policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item(), spawn_r=spawn_r, lift_target=lift_t, level=level)
         if args.task == "sort":
             for k in ("cleared", "over", "released_in", "wrong", "flicked", "hand_touch", "back_in_src", "min_dxy_cm"):
-                row[k] = float(np.mean([e.get(k, 0) for e in recent])) if recent else 0.0
+                v = [e.get(k, 0) for e in recent]; v = [x for x in v if x == x]; row[k] = float(np.mean(v)) if v else float("nan")
         row["success_from_pinch_start"] = float(np.mean([e["success"] for e in recent_pool])) if recent_pool else np.nan
         for o in ["cylinder", "cube", "sphere", "pill"]:
             sub = [e["success"] for e in recent if e["obj"] == o]; row["succ_" + o] = float(np.mean(sub)) if sub else np.nan
