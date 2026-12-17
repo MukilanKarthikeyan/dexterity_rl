@@ -1,0 +1,8 @@
+A small seed7: overall success 0.83 drop_cs 0.01 drop_obj 0.12
+A small seed123: overall success 0.8 drop_cs 0.01 drop_obj 0.13
+A medium seed7: overall success 0.55 drop_cs 0.04 drop_obj 0.03
+A medium seed123: overall success 0.48 drop_cs 0.03 drop_obj 0.04
+D small seed7: overall success 0.81 drop_cs 0.0 drop_obj 0.03
+D small seed123: overall success 0.78 drop_cs 0.0 drop_obj 0.07
+D medium seed7: overall success 0.17 drop_cs 0.04 drop_obj 0.04
+D medium seed123: overall success 0.2 drop_cs 0.05 drop_obj 0.11
