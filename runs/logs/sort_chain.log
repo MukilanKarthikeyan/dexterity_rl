@@ -1,0 +1,16 @@
+2026-12-18 12:45:44 v5 done, final help 0.2
+level 0 help 1: success 0.43  cleared 0.78  drop_cs 0.01  drop_obj 0.34  wrong 0.02  timeout 0.19
+level 0 help 0.2: success 0.37  cleared 0.78  drop_cs 0.03  drop_obj 0.34  wrong 0.00  timeout 0.21
+level 0 help 0: success 0.12  cleared 0.78  drop_cs 0.08  drop_obj 0.42  wrong 0.04  timeout 0.32
+level 1 help 1: success 0.32  cleared 0.71  drop_cs 0.02  drop_obj 0.37  wrong 0.01  timeout 0.24
+level 1 help 0.2: success 0.27  cleared 0.72  drop_cs 0.03  drop_obj 0.36  wrong 0.03  timeout 0.24
+level 1 help 0: success 0.13  cleared 0.71  drop_cs 0.02  drop_obj 0.43  wrong 0.03  timeout 0.35
+level 2 help 1: success 0.26  cleared 0.60  drop_cs 0.01  drop_obj 0.35  wrong 0.02  timeout 0.34
+level 2 help 0.2: success 0.31  cleared 0.60  drop_cs 0.00  drop_obj 0.31  wrong 0.02  timeout 0.34
+level 2 help 0: success 0.11  cleared 0.60  drop_cs 0.03  drop_obj 0.40  wrong 0.01  timeout 0.41
+clips: sort_v5_h0.2_L0_e0.mp4=success, sort_v5_h0.2_L0_e1.mp4=success, sort_v5_h0.2_L0_e2.mp4=success, sort_v5_h0.2_L1_e0.mp4=success, sort_v5_h0.2_L1_e1.mp4=timeout, sort_v5_h0.2_L1_e2.mp4=flicked, sort_v5_h0.2_L2_e0.mp4=success, sort_v5_h0.2_L2_e1.mp4=timeout, sort_v5_h0.2_L2_e2.mp4=drop_obj, sort_v5_h0_L0_e0.mp4=timeout, sort_v5_h0_L0_e1.mp4=flicked, sort_v5_h0_L0_e2.mp4=success, sort_v5_h0_L1_e0.mp4=success, sort_v5_h0_L1_e1.mp4=timeout, sort_v5_h0_L1_e2.mp4=drop_obj, sort_v5_h0_L2_e0.mp4=success, sort_v5_h0_L2_e1.mp4=timeout, sort_v5_h0_L2_e2.mp4=timeout
+[capped] rc=0 peak=8177MiB oom_kill=0
+level 2 help 0.3: success 0.30  cleared 0.64  drop_cs 0.03  drop_obj 0.32  wrong 0.03  timeout 0.26
+[capped] rc=0 peak=4482MiB oom_kill=0
+2026-12-18 12:52:32 student teacher: runs/sort_v5/teacher_last.pt at help 0.2 (final ckpt L2 success 0.31 at help; passed-level ckpt 0.3)
+2026-12-18 12:52:32 student starting (help 0.2)
