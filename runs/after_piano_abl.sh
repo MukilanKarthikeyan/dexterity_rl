@@ -3,7 +3,7 @@
 # Starts only after the piano session's queue (runs/after_sort_1217.sh) and any other training/render jobs are done.
 cd "$(dirname "$0")/.."; export MUJOCO_GL=egl; C=~/lio_eval/bin/capped; P=.venv/bin/python
 log(){ echo "$(date '+%F %T') $*"; }
-busy(){ pgrep -f "after_sort_1217|ppo\.py|droq|piano_render|typing_render|blender" >/dev/null || [ -e runs/HOLD_ABL_QUEUE ]; }
+busy(){ ps -eo comm=,args= | awk '$1 ~ /^(python|blender)/' | grep -qE "ppo\.py|droq|_render\.py|typing_horizon|export_blender|blender" || pgrep -f "^(bash|/bin/bash) .*after_sort_1217" >/dev/null || [ -e runs/HOLD_ABL_QUEUE ]; }   # real python/blender jobs only, not shells that mention them
 log "waiting for the machine (piano queue, training, renders; or runs/HOLD_ABL_QUEUE)"
 idle=0; while [ $idle -lt 5 ]; do if busy; then idle=0; else idle=$((idle+1)); fi; sleep 60; done
 log "machine idle 5 min, starting"
