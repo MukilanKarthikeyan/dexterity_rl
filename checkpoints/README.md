@@ -26,6 +26,8 @@ Licence: the strictest licence among the model's training data (sources and thei
 | typing | `typing-t2` | commercial OK | privileged state (286) | 3867648 | 629,225 | – | reward t2 (accuracy-weighted), continued from typing-t1-mash |
 | typing | `typing-t3-corpus` | commercial OK | privileged state (286) | 40172544 | 629,225 | – | reward t2, trained on typing-test passages + random words/letters, prompts up to 40 words; continued from typing-t2 |
 | typing | `typing-t4-touch` | commercial OK | privileged state (286) | 29537280 | 629,225 | – | reward t4 (touch-typing finger per key, posture, finger-joint speed), from scratch 4 h: 194 wpm, 99.2% on the 2052-char test, 98% of keys with the touch-typing finger |
+| typing | `typing-t5-full` | commercial OK | – | 87920640 | 677,353 | – | full keyboard 49 keys, 360 min scratch; test A 98.56%/215wpm, test B 99.41%/216wpm |
+| typing | `typing-t5-ss` | commercial OK | – | 14303232 | 677,353 | – | t5 + 60 min ss drill; test A 99.61%/230wpm, test B 99.41%/225wpm |
 | pianist | `piano-p3-16h` | commercial OK | privileged state (1306) | 25474560 | 1,673,705 | – | reward p3, continued 8 h from piano-p3 |
 | pianist | `piano-p3-twinkle` | commercial OK | privileged state (1306) | 16416768 | 1,673,705 | – | reward p3, Twinkle (right hand) only |
 | pianist | `piano-p3` | commercial OK | privileged state (1306) | 30068736 | 1,673,705 | – | reward p3, random five-finger exercises |

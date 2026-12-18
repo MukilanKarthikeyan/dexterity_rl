@@ -1,0 +1,20 @@
+{
+ "task": "typing",
+ "tag": "typing-t5-full",
+ "file": "checkpoints/typing/typing-t5-full.pt",
+ "source": "runs/typing_v5/typing_last.pt",
+ "sha256": "cc975f8a4bed4f3032784163ffa2f9dfcd862200398f1c961eddac7d889fa805",
+ "bytes": 2719247,
+ "registered": "2026-12-18T09:46:07-08:00",
+ "steps": 87920640,
+ "iter": 14309,
+ "obs_dim": 333,
+ "act_dim": 52,
+ "curriculum": {},
+ "inputs": null,
+ "params": 677353,
+ "eval": {
+  "file": "reports/typing/eval.json"
+ },
+ "notes": "full keyboard 49 keys, 360 min scratch; test A 98.56%/215wpm, test B 99.41%/216wpm"
+}

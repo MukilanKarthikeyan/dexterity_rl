@@ -1,6 +1,6 @@
 # Two-hand robotic typing in simulation: models, evaluation protocol and results
 
-*Dexterity RL project, typing phase. Written 2026-12-17. Every number below is reproducible with the commands in §7.*
+*Dexterity RL project, typing phase. Written 2026-12-17, updated 2026-12-18. Every number below is reproducible with the commands in §7.*
 
 ## Abstract
 
@@ -13,9 +13,12 @@ We train a single policy to type arbitrary text on a simulated keyboard with two
   could not unlearn its hunt-and-peck habit.
 - **Full keyboard (t5):** capitals, digits, punctuation and Shift chords; 216 wpm, 99.4% accuracy and 98.4% correct
   fingers on held-out story text.
+- **One-hour drill fine-tune (t5-ss):** 99.6% accuracy at 230 wpm on lowercase prose; 99.4% at 225 wpm on stories.
 
 A run-until-stall test of over 250,000 words per model finds no growing failure rate with length (no "horizon"). The
-remaining failures are a skill gap on specific doubled letters, which a targeted fine-tune addresses (§5.4).
+remaining failures are a skill gap on pressing the same key twice. That holds on the full keyboard too (§4.4): digits,
+symbols and Shift are not where the models stall. A one-letter drill fixed that letter but moved the weak spot to
+another (§5).
 
 ## 1. Task and simulator
 
@@ -71,6 +74,7 @@ length finish more than 60% of prompts with press accuracy above `--acc_at`, up 
 | t4-ft | t3 | t4 | 240 min | 34.3 M | 48 | as t3 (40) | `runs/typing_v4_ft/typing_last.pt` |
 | **t4** | scratch | t4 | 240 min | 29.5 M | 48 | as t3 (40) | `checkpoints/typing/typing-t4-touch.pt` |
 | **t5** | scratch | t5 | 360 min | 87.9 M | 96 | full-keyboard mix (40) | `runs/typing_v5/typing_last.pt` |
+| **t5-ss** | t5 | t5 | 60 min | 14.3 M | 96 | as t5, ~12% of tokens replaced by "ss" drills; lr 1e-4 (40) | `runs/typing_v5_ss/typing_last.pt` |
 
 All models are licensed for commercial use: their training data is generated text plus our own typing corpus
 (`data/LICENSES.json`).
@@ -137,12 +141,14 @@ reproduces it keystroke for keystroke. Two further measures give an uncertainty:
 | t4-ft | 2052 | 12/12 | 99.76% (99.61–99.90) | **254.1** (251–257) | 52.1% | 0.408 | 1918–2052 / 11–12 / 99.4–99.7% / 250–254 |
 | **t4** | 2052 | 12/12 | 99.18% (98.59–99.66) | 193.9 (190–197) | **98.8%** | **0.270** | 2052 / 12 / 99.1–99.5% / 194–197 |
 | **t5** | 2052 | 12/12 | 98.56% (98.41–98.71) | 215.4 (212–219) | **98.8%** | 0.280 | 2052 / 12 / 98.7–98.8% / 215–218 |
+| **t5-ss** | 2052 | 12/12 | 99.61% (99.37–99.85) | 230.0 (228–232) | **98.8%** | 0.332 | 2052 / 12 / 99.4–99.6% / 228–230 |
 
 ### 4.2 Test B, held-out stories as written (2,036 characters: capitals, digits, punctuation)
 
 | model | chars correct | finished | accuracy (95% CI) | wpm (95% CI) | correct finger (incl. Shift hand) | posture ↓ | wrist offsets (4 runs): accuracy / wpm |
 |---|---|---|---|---|---|---|---|
 | **t5** | 2036 | 12/12 | 99.41% (99.12–99.71) | 216.1 (213–219) | 98.4% | 0.285 | 99.3–99.4% / 216–217 |
+| **t5-ss** | 2036 | 12/12 | 99.41% (99.12–99.71) | 225.3 (224–227) | 98.4% | 0.332 | 99.1–99.3% / 225–226 |
 
 t1–t4 cannot take this test: their keyboard has no Shift, digits or punctuation.
 
@@ -153,6 +159,7 @@ t1–t4 cannot take this test: their keyboard has no Shift, digits or punctuatio
 | t3 | 244,968 | 85 | 54 (mostly "rr") | 0.127 (0.086–0.180) | ~7,900 |
 | t4 | 255,001 | 209 | 204 (mostly "nn") | 0.020 (0.006–0.046) | ~51,000 |
 | t5 | 254,522 | 50 | 49 (all "ss") | 0.004 (0.0001–0.022) | ~250,000 (1 stall) |
+| t5-ss | 249,754 | 9 | 9 (all "ee" in one story's "seemed") | 0 (0–0.015) | no other stall |
 
 - **No horizon.** Outside doubled letters, the failure rate does not rise with the number of words typed.
 - **Doubled-letter stalls.** To type the same key twice, a finger must lift far enough for the key to re-arm. Each model
@@ -161,6 +168,30 @@ t1–t4 cannot take this test: their keyboard has no Shift, digits or punctuatio
   - t4: "nn";
   - t5: "ss", 42 times on one story's "kindness", which every story sequence reaches.
 - **How t5 got here.** Adding doubled-letter words to the t5 prompts removed the t3 and t4 failures.
+- **t5-ss.** The "ss" drill removed the "ss" stall, but the same weakness moved to "ee" ("seemed").
+
+### 4.4 Test D, long horizon on the full keyboard (zen mode)
+
+Same procedure as test C, on three full-keyboard text kinds: **storyfull** (the held-out stories exactly as written),
+**prosefull** (held-out prose with random sentence case, commas and end punctuation) and **mixed** (500-token prompts
+generated like the t5 training mix: words, capitals, digits, phone numbers, prices, times, symbols and random letter
+strings; generator seed offset 3000). A trial ends at 5,000 words or the first stall. The failing character is the
+26th character of the stored 40-character context.
+
+| model | kind | words typed | stalls | words per stall | accuracy | wpm | where it stalls |
+|---|---|---|---|---|---|---|---|
+| t5 | storyfull | 86,786 | 37 | 2,346 | 99.04% | 213 | all 37: 2nd "s" of "kindness" |
+| t5 | prosefull | 80,000 | 0 | no stall | 98.70% | 215 | none |
+| t5 | mixed | 81,877 | 134 | 611 | 97.85% | 181 | almost all a repeated key: "ww" (powwow, glowworm), "qq" in random strings, "ss" (mess), "55"/"22" in numbers, "%" after a 5 |
+| t5-ss | storyfull | 91,521 | 7 | 13,074 | 99.29% | 226 | "ee" in "seemed" (4) and "teenage" (3) |
+| t5-ss | prosefull | 83,345 | 4 | 20,836 | 99.44% | 225 | all 4: the space after "a" in one passage ("In a line") |
+| t5-ss | mixed | 90,474 | 20 | 4,524 | 98.35% | 196 | "jh" (same finger, adjacent keys) and "ww" in random letter strings; one "=" |
+| t5-ss | lowercase prose / words | 160,000 | 0 | no stall | 99.4% | 218–232 | none |
+
+- **Digits, symbols and Shift are not the bottleneck.** Nearly every full-keyboard stall is the same key pressed twice
+  (or, for t5-ss, two keys under one finger). This is the doubled-letter re-arming failure of test C.
+- **The single-letter drill moves the weak spot instead of removing it:** t5's "ss" is gone, t5-ss stalls on "ee".
+  The next fine-tune should drill every repeated key and same-finger pair at once.
 - **Statistics caveat.** A pooled Weibull fit across all stalls gives a misleading *decreasing* hazard, because it mixes
   a near-certain failure point with a near-zero background rate. Always inspect failure contexts first (`HORIZON.md`).
 
@@ -181,13 +212,11 @@ t1–t4 cannot take this test: their keyboard has no Shift, digits or punctuatio
 5. **Long horizon.** All three models tested keep typing indefinitely except on specific doubled letters. That is a
    motor-skill gap (re-arming a key), not drift or accumulating error.
 
-### 5.4 In progress (2026-12-17 evening)
-
-- **t5-ss:** a 1-hour fine-tune of t5 with ~12% of tokens replaced by "ss" drills (words such as kindness, guess, class,
-  plus random "xssx"). Settings: `--focus s --p_focus 0.12 --lr 1e-4`.
-- **Tests on t5-ss:** zen tests on all six text kinds, including the full-keyboard ones.
-- **Tests on t5:** the full-keyboard zen kinds, for comparison.
-- **Update:** this report will be updated with the results.
+6. **t5-ss: a 1-hour drill helps overall.** Fine-tuning t5 for 60 minutes with ~12% of tokens replaced by "ss" words
+   (kindness, guess, class, ...) and random "xssx" strings (`--focus s --p_focus 0.12 --lr 1e-4`) raised lowercase
+   accuracy from 98.56% to 99.61% and speed from 215 to 230 wpm (test A), kept story accuracy at 99.41% while speeding
+   up to 225 wpm (test B), and cut full-keyboard stalls about fivefold (test D). Costs: posture rose from 0.28 to 0.33,
+   and the doubled-letter stall moved from "ss" to "ee".
 
 ## 6. Limitations
 
@@ -220,10 +249,18 @@ cd ~/dexterity_rl && export MUJOCO_GL=egl OMP_NUM_THREADS=1
 # tests A and B (seed 0 = the result; seeds 1-4 = wrist offsets) -> reports/typing/eval.json
 .venv/bin/python src/typing_eval.py --out reports/typing/eval.json --seeds 5 --jobs 3 \
    t1=checkpoints/typing/typing-t1-mash.pt t2=checkpoints/typing/typing-t2.pt t3=checkpoints/typing/typing-t3-corpus.pt \
-   t4_ft=runs/typing_v4_ft/typing_last.pt t4=checkpoints/typing/typing-t4-touch.pt t5=runs/typing_v5/typing_last.pt
+   t4_ft=runs/typing_v4_ft/typing_last.pt t4=checkpoints/typing/typing-t4-touch.pt t5=runs/typing_v5/typing_last.pt \
+   t5ss=runs/typing_v5_ss/typing_last.pt
+# t5-ss fine-tune
+.venv/bin/python src/typing_ppo.py --out runs/typing_v5_ss --init runs/typing_v5/typing_last.pt --workers 12 --per_worker 8 \
+   --horizon 64 --max_minutes 60 --reward_v t5 --tokens 40 --max_tokens 40 --p_passage 0.5 --p_letters 0.2 --lr 1e-4 \
+   --focus s --p_focus 0.12
 # test C (zen) and its statistics
 .venv/bin/python src/typing_horizon.py --ckpt runs/typing_v5/typing_last.pt --out runs/zen_t5 --zen --cap 5000 --budget 20000 \
    --kinds prose,words,story --seqs 4 --jobs 12
+# test D (full-keyboard zen); for t5-ss the lowercase kinds were included in the same run
+.venv/bin/python src/typing_horizon.py --ckpt runs/typing_v5/typing_last.pt --out runs/zen_t5full --zen --cap 5000 --budget 20000 \
+   --kinds storyfull,prosefull,mixed --seqs 4 --jobs 12
 .venv/bin/python src/typing_horizon_stats.py t5=runs/zen_t5
 # video and Blender export of the 60 s story excerpt
 .venv/bin/python src/typing_render.py --ckpt runs/typing_v5/typing_last.pt --out runs/typing_excerpt/t5 --slow 1 --no_test --prompt "$(cat runs/typing_excerpt_60s.txt)"
@@ -237,3 +274,5 @@ Per-passage results, stall contexts and the protocol text are stored in `reports
   keys, 62 s.
 - `runs/blender/typing_excerpt_t5_kit.zip`: the same episode for Blender, with the rig, add-on, motion, monitor images
   and a HOWTO.
+- `reports/typing/media/typing_t5ss_excerpt_60s.mp4`: t5-ss on the same excerpt; 227 wpm, 12 stray keys. Blender motion:
+  `runs/blender/typing_excerpt_t5ss.motion.json` and `typing_excerpt_t5ss_seq/`.

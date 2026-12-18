@@ -122,6 +122,16 @@
    "base-sim",
    "generated",
    "typing-corpus"
+  ],
+  "typing/typing-t5-full": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
+  ],
+  "typing/typing-t5-ss": [
+   "base-sim",
+   "generated",
+   "typing-corpus"
   ]
  }
 }

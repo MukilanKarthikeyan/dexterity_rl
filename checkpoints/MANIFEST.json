@@ -637,6 +637,58 @@
    "commercial_use": "yes"
   },
   {
+   "task": "typing",
+   "tag": "typing-t5-full",
+   "file": "checkpoints/typing/typing-t5-full.pt",
+   "source": "runs/typing_v5/typing_last.pt",
+   "sha256": "cc975f8a4bed4f3032784163ffa2f9dfcd862200398f1c961eddac7d889fa805",
+   "bytes": 2719247,
+   "registered": "2026-12-18T09:46:07-08:00",
+   "steps": 87920640,
+   "iter": 14309,
+   "obs_dim": 333,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": null,
+   "params": 677353,
+   "eval": {
+    "file": "reports/typing/eval.json"
+   },
+   "notes": "full keyboard 49 keys, 360 min scratch; test A 98.56%/215wpm, test B 99.41%/216wpm",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
+   "task": "typing",
+   "tag": "typing-t5-ss",
+   "file": "checkpoints/typing/typing-t5-ss.pt",
+   "source": "runs/typing_v5_ss/typing_last.pt",
+   "sha256": "4c0ef3748c9a32d1c402f696f2c01595d68d3f3f26035d0a150513d483473e10",
+   "bytes": 2719247,
+   "registered": "2026-12-18T09:46:09-08:00",
+   "steps": 14303232,
+   "iter": 2327,
+   "obs_dim": 333,
+   "act_dim": 52,
+   "curriculum": {},
+   "inputs": null,
+   "params": 677353,
+   "eval": {
+    "file": "reports/typing/eval.json"
+   },
+   "notes": "t5 + 60 min ss drill; test A 99.61%/230wpm, test B 99.41%/225wpm",
+   "data_sources": [
+    "base-sim",
+    "generated",
+    "typing-corpus"
+   ],
+   "commercial_use": "yes"
+  },
+  {
    "task": "pianist",
    "tag": "piano-p3-16h",
    "file": "checkpoints/pianist/piano-p3-16h.pt",
