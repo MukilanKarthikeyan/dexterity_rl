@@ -1,0 +1,182 @@
+[
+{
+"model": "v4",
+"help": 1.0,
+"level": 0,
+"k": 0,
+"file": "sort_v4_h1_L0_e0.mp4",
+"outcome": "drop_obj",
+"cls": "cube",
+"seconds": 2.08
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 0,
+"k": 1,
+"file": "sort_v4_h1_L0_e1.mp4",
+"outcome": "success",
+"cls": "cube",
+"seconds": 2.88
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 0,
+"k": 2,
+"file": "sort_v4_h1_L0_e2.mp4",
+"outcome": "timeout",
+"cls": "cube",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 1,
+"k": 0,
+"file": "sort_v4_h1_L1_e0.mp4",
+"outcome": "success",
+"cls": "sphere",
+"seconds": 3.04
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 1,
+"k": 1,
+"file": "sort_v4_h1_L1_e1.mp4",
+"outcome": "timeout",
+"cls": "pill",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 1,
+"k": 2,
+"file": "sort_v4_h1_L1_e2.mp4",
+"outcome": "timeout",
+"cls": "pill",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 2,
+"k": 0,
+"file": "sort_v4_h1_L2_e0.mp4",
+"outcome": "success",
+"cls": "sphere",
+"seconds": 3.16
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 2,
+"k": 1,
+"file": "sort_v4_h1_L2_e1.mp4",
+"outcome": "success",
+"cls": "pill",
+"seconds": 5.52
+},
+{
+"model": "v4",
+"help": 1.0,
+"level": 2,
+"k": 2,
+"file": "sort_v4_h1_L2_e2.mp4",
+"outcome": "success",
+"cls": "pill",
+"seconds": 3.72
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 0,
+"k": 0,
+"file": "sort_v4_h0_L0_e0.mp4",
+"outcome": "drop_obj",
+"cls": "cube",
+"seconds": 2.08
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 0,
+"k": 1,
+"file": "sort_v4_h0_L0_e1.mp4",
+"outcome": "timeout",
+"cls": "cube",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 0,
+"k": 2,
+"file": "sort_v4_h0_L0_e2.mp4",
+"outcome": "timeout",
+"cls": "cube",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 1,
+"k": 0,
+"file": "sort_v4_h0_L1_e0.mp4",
+"outcome": "flicked",
+"cls": "sphere",
+"seconds": 6.88
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 1,
+"k": 1,
+"file": "sort_v4_h0_L1_e1.mp4",
+"outcome": "timeout",
+"cls": "pill",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 1,
+"k": 2,
+"file": "sort_v4_h0_L1_e2.mp4",
+"outcome": "timeout",
+"cls": "pill",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 2,
+"k": 0,
+"file": "sort_v4_h0_L2_e0.mp4",
+"outcome": "timeout",
+"cls": "sphere",
+"seconds": 12.0
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 2,
+"k": 1,
+"file": "sort_v4_h0_L2_e1.mp4",
+"outcome": "wrong",
+"cls": "pill",
+"seconds": 4.76
+},
+{
+"model": "v4",
+"help": 0.0,
+"level": 2,
+"k": 2,
+"file": "sort_v4_h0_L2_e2.mp4",
+"outcome": "drop_obj",
+"cls": "pill",
+"seconds": 4.52
+}
+]

@@ -167,10 +167,12 @@ class SortEnv(E.ChopstickEnv):
     # the bowl floor and opens the sticks along the grip's open/close synergy. Pure RL (v1-v3) lifted well but never learned
     # to lower and let go; this controller alone sorts ~55-60% of objects that start right over the bowl.
     assist = 0.0
+    help = 1.0          # v5: strength of the scripted controller (1 = v4 scaffold, 0 = pure policy), lowered as the policy improves
     _u_open = None
 
     def _scaffold(self, a):
-        if self.assist <= 0 or not self.cleared: return a
+        if self.assist <= 0 or self.help <= 0 or not self.cleared: return a
+        h = float(self.help)
         if self._u_open is None: self._u_open = np.load(os.path.join(scene.ROOT, "data/prior/synergy_current.npy"))
         op = self.d.xpos[self.objs[self.obj][0]]; tb = self.bowl_xy(self.target_bowl)
         bottom = op[2] - self.obj_rest_h; dxy = np.linalg.norm(op[:2] - tb)
@@ -183,8 +185,8 @@ class SortEnv(E.ChopstickEnv):
             base[2] = np.clip((goal - bottom) / 0.008 * 0.5, -0.5, 0.5)
             self.t_over = getattr(self, "t_over", 0) + 1
             if bottom - goal < 0.004 or self.t_over > 40: w = 1.0
-        out = a.copy(); out[:3] = base[:3] + self.assist * a[:3]           # wrist translation: controller + learned residual
-        out[6:] = (1 - w) * a[6:] + w * self._u_open                       # fingers: policy, except while releasing
+        out = a.copy(); out[:3] = h * base[:3] + (h * self.assist + 1 - h) * a[:3]   # wrist translation: controller + learned residual
+        out[6:] = (1 - h * w) * a[6:] + h * w * self._u_open                     # fingers: policy, except while releasing (blended by help)
         return np.clip(out, -1, 1)
 
     def step(self, a):

@@ -7,11 +7,21 @@ from ppo import ActorCritic
 IMG = 96
 
 
-def worker(remote, seeds):
+def worker(remote, seeds, task="chopsticks", sort_kw=None):
     os.environ["MUJOCO_GL"] = "egl"
     import env as E
-    envs = [E.ChopstickEnv(seed=s, render=True, img=IMG) for s in seeds]
-    def pack(e): return e._obs_teacher_safe(), e.proprio(), e.render_cams()
+    if task == "sort":
+        # bowl sorting: the student also gets the instruction "which class to sort" (one-hot), since with distractors in the
+        # source bowl the target is otherwise ambiguous; the scripted carry/release (help) is applied inside the env as in training
+        from sort_env import SortEnv, CLASSES
+        envs = []
+        for s in seeds:
+            e = SortEnv(seed=s, render=True, img=IMG, level=sort_kw["level"]); e.assist = sort_kw["assist"]; e.help = sort_kw["help"]; e.spawn_r = 0.06
+            envs.append(e)
+        def pack(e): return e._obs_teacher_safe(), np.r_[e.proprio(), [float(e.target_bowl == "bowl_" + c) for c in CLASSES]], e.render_cams()
+    else:
+        envs = [E.ChopstickEnv(seed=s, render=True, img=IMG) for s in seeds]
+        def pack(e): return e._obs_teacher_safe(), e.proprio(), e.render_cams()
     for e in envs: e.reset()
     remote.send([pack(e) for e in envs])
     while True:
@@ -27,10 +37,10 @@ def worker(remote, seeds):
 
 
 class Vec:
-    def __init__(self, nw, per, seed):
+    def __init__(self, nw, per, seed, task="chopsticks", sort_kw=None):
         ctx = mp.get_context("fork"); self.rs = []; self.per = per
         for w in range(nw):
-            a, b = ctx.Pipe(); ctx.Process(target=worker, args=(b, [seed + w * per + i for i in range(per)]), daemon=True).start(); self.rs.append(a)
+            a, b = ctx.Pipe(); ctx.Process(target=worker, args=(b, [seed + w * per + i for i in range(per)], task, sort_kw), daemon=True).start(); self.rs.append(a)
         self.cur = [x for r in self.rs for x in r.recv()]
     def step(self, acts):
         for i, r in enumerate(self.rs): r.send(("step", acts[i * self.per:(i + 1) * self.per]))
@@ -78,7 +88,7 @@ def run(args):
     dev = torch.device("cuda"); os.makedirs(args.out, exist_ok=True)
     ck = torch.load(args.teacher, map_location=dev, weights_only=False)
     teacher = ActorCritic(ck["obs_dim"], ck["act_dim"]).to(dev); teacher.load_state_dict(ck["model"]); teacher.eval()
-    vec = Vec(args.workers, args.per_worker, seed=10_000)
+    vec = Vec(args.workers, args.per_worker, seed=10_000, task=args.task, sort_kw=dict(level=args.level, assist=args.assist, help=args.help))
     N = args.workers * args.per_worker; P = len(vec.cur[0][1]); A = ck["act_dim"]
     student = Student(P, A).to(dev); opt = torch.optim.Adam(student.parameters(), lr=3e-4)
     L = args.seq
@@ -133,7 +143,8 @@ def run(args):
                    student_max_lift_cm=100 * float(np.mean([i["max_lift"] for i in infos])) if infos else float("nan"))
         if W is None: W = csv.DictWriter(logf, fieldnames=list(row)); W.writeheader()
         W.writerow(row); logf.flush(); print(row, flush=True)
-        ckpt = dict(model=student.state_dict(), prop_dim=P, act_dim=A, round=rnd, success=sr)
+        ckpt = dict(model=student.state_dict(), prop_dim=P, act_dim=A, round=rnd, success=sr, task=args.task,
+                    sort_kw=dict(level=args.level, assist=args.assist, help=args.help) if args.task == "sort" else None)
         torch.save(ckpt, os.path.join(args.out, "student_last.pt"))
         if rnd % 5 == 0: torch.save(ckpt, os.path.join(args.out, f"student_{rnd:03d}.pt"))
         if infos and len(infos) >= 20 and beta == 0 and sr > best: best = sr; torch.save(ckpt, os.path.join(args.out, "student_best.pt"))
@@ -149,4 +160,6 @@ if __name__ == "__main__":
     ap.add_argument("--steps_per_round", type=int, default=200); ap.add_argument("--updates_per_round", type=int, default=150)
     ap.add_argument("--seq", type=int, default=32); ap.add_argument("--batch", type=int, default=24); ap.add_argument("--buffer_seqs", type=int, default=5000)
     ap.add_argument("--max_minutes", type=float, default=0)
+    ap.add_argument("--task", default="chopsticks", choices=["chopsticks", "sort"])
+    ap.add_argument("--level", type=int, default=2); ap.add_argument("--assist", type=float, default=0.3); ap.add_argument("--sort_help", dest="help", type=float, default=1.0)
     run(ap.parse_args())

@@ -173,5 +173,43 @@ fetch('clips.json').then(r=>r.json()).then(d=>{C=d;if(!objs().includes(obj))obj=
  summary();matrix();all()});
 }
 </script>
+<section class="wrap" id="sort" style="padding-bottom:40px">
+<h2 style="font-size:28px;border-top:6px solid var(--ink);padding-top:18px;margin-top:48px">Bowl sorting: same test episodes, with and without the scripted help</h2>
+<p class="mut">Each test episode fixes the target class, the distractors in the white bowl, object sizes and the start pose. <b>Help</b> is how strongly the hand-coded carry-and-release routine is mixed in once the object is clear of the rim (1 = full routine, policy adds corrections; 0 = the policy alone). Levels: 0 = target only, 1 = +1 distractor, 2 = +2 distractors. Deterministic policy, 100 episodes per cell.</p>
+<div class="scroll"><table id="sortTab"></table></div>
+<div class="ctl">
+ <div class="row"><span class="lab">Level</span><span class="row" id="sLev"></span></div>
+ <div class="row"><span class="lab">Episode</span><span class="row" id="sEp"></span></div>
+</div>
+<div class="stage" id="sStage"></div>
+<div class="trans"><button id="sPlay">Play</button><input type="range" id="sScrub" min="0" max="1000" value="0" aria-label="Sorting clip time"><span class="time" id="sTm">0.00 s</span></div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let SC=[],SE=[],lev=2,ep=0;
+const OUT={success:'sorted',drop_cs:'dropped chopsticks',drop_obj:'dropped object',wrong:'wrong bowl',hand_touch:'hand touched',flicked:'not carried',timeout:'timeout'};
+const vname=(m,h)=>`${m} · help ${h}`;
+function table(){const rows=[...new Set(SE.flatMap(e=>e.summary.map(r=>e.name+'|'+r.help)))];
+ let t='<tr><th>Model · help</th>'+[0,1,2].map(l=>`<th>Level ${l}<br><span class="sm mut">sorted · cleared rim · dropped obj</span></th>`).join('')+'</tr>';
+ for(const k of rows){const[n,h]=k.split('|');const e=SE.find(x=>x.name===n);t+=`<tr><td>${esc(vname(n,h))}</td>`;
+  for(const l of [0,1,2]){const r=e.summary.find(x=>x.level===l&&String(x.help)===h);
+   t+=r?`<td class="${r.success>=.5?'ok':r.success<.1?'no':''}"><b>${Math.round(100*r.success)}%</b> · ${Math.round(100*r.cleared)}% · ${Math.round(100*r.drop_obj)}%</td>`:'<td>–</td>'}t+='</tr>'}
+ $('sortTab').innerHTML=t}
+function pick(){const lv=[...new Set(SC.map(c=>c.level))].sort(),es=[...new Set(SC.filter(c=>c.level===lev).map(c=>c.k))].sort((a,b)=>a-b);
+ $('sLev').innerHTML=lv.map(l=>`<button aria-pressed="${l===lev}" data-l="${l}">Level ${l}</button>`).join('');
+ $('sEp').innerHTML=es.map(k=>`<button aria-pressed="${k===ep}" data-k="${k}">Test episode ${k+1}</button>`).join('');
+ const cs=SC.filter(c=>c.level===lev&&c.k===ep);$('sStage').style.setProperty('--n',Math.min(cs.length,3));
+ $('sStage').innerHTML=cs.map(c=>`<div class="cell"><video src="media/${esc(c.file)}" muted playsinline preload="auto"></video><span class="tag" style="background:${c.outcome==='success'?'#2a7a3a':'#8a2530'}">${esc(vname(c.model,c.help))}: ${OUT[c.outcome]||c.outcome}</span></div>`).join('');
+ $('sPlay').textContent='Play';sv().forEach(v=>v.addEventListener('timeupdate',tick))}
+const sv=()=>[...$('sStage').querySelectorAll('video')];
+function tick(){const v=sv()[0];if(!v||!v.duration)return;$('sScrub').value=1000*v.currentTime/v.duration;$('sTm').textContent=v.currentTime.toFixed(2)+' s'}
+$('sLev').onclick=e=>{const b=e.target.closest('button');if(b){lev=+b.dataset.l;ep=0;pick()}};
+$('sEp').onclick=e=>{const b=e.target.closest('button');if(b){ep=+b.dataset.k;pick()}};
+$('sPlay').onclick=()=>{const vs=sv();if(!vs.length)return;const go=vs[0].paused;const t=vs[0].currentTime;vs.forEach(v=>{v.currentTime=t;go?v.play():v.pause()});$('sPlay').textContent=go?'Pause':'Play'};
+$('sScrub').oninput=e=>{sv().forEach(v=>{if(v.duration)v.currentTime=e.target.value/1000*v.duration});tick()};
+Promise.all([fetch('sort_clips.json').then(r=>r.json()),fetch('sort_eval.json').then(r=>r.json())]).then(([c,e])=>{SC=c;SE=e;table();pick()}).catch(()=>{$('sort').hidden=true});
+}
+</script>
 </body>
 </html>

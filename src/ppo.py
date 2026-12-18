@@ -129,7 +129,8 @@ def train(args):
         sd = torch.load(args.init, map_location=dev, weights_only=False)["model"]
         if sd["norm.mean"].shape[0] != venv.obs_dim: load_padded(ac, sd); print(f"warm start {args.init}: obs {sd['norm.mean'].shape[0]} -> {venv.obs_dim} (zero-padded)", flush=True)
         else: ac.load_state_dict(sd)
-    if args.task == "sort": venv.set_attr(level=args.level, p_carry=args.p_carry, assist=args.assist); level = args.level
+    help_ = args.help_start; help_n = 0
+    if args.task == "sort": venv.set_attr(level=args.level, p_carry=args.p_carry, assist=args.assist, help=help_); level = args.level
     opt = torch.optim.Adam(ac.parameters(), lr=args.lr)
     lr = args.lr; N, T = venv.n, args.horizon
     log_f = open(os.path.join(args.out, "train_log.csv"), "w", newline=""); W = None
@@ -190,6 +191,12 @@ def train(args):
             sr = float(np.mean([e["success"] for e in cur])) if cur else 0.0
             if len(cur) >= 150 and sr > args.adv_at and level < (3 if args.task == "pickup" else 2):
                 level += 1; venv.set_attr(level=level); ep_hist = []; recent = []
+            elif args.task == "sort" and args.help_step > 0 and help_ > 0 and level == (3 if args.task == "pickup" else 2):
+                help_n += 1      # v5: once the top level is solved, turn the scripted carry/release down a notch (min 40 iters per notch)
+                if len(cur) >= 150 and sr > args.help_at and help_n >= 40:
+                    torch.save(dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, env_kw=env_kw, level=level, help=help_),
+                               os.path.join(args.out, f"teacher_help{help_:.2f}.pt"))
+                    help_ = round(max(0.0, help_ - args.help_step), 3); help_n = 0; venv.set_attr(help=help_); ep_hist = []; recent = []; best = -1
         elif recent and len(recent) >= 200 and sr > args.adv_at:
             adv = True
             if lift_t < 0.06 - 1e-9: lift_t = round(min(0.06, lift_t + 0.01), 3); venv.set_attr(lift_target=lift_t)
@@ -207,6 +214,7 @@ def train(args):
                    ep_len=np.mean([e["len"] for e in recent]) if recent else 0, unstable=np.mean([e.get("unstable", 0) for e in recent]) if recent else 0, pinch_frac=np.mean([e.get("pinch_frac", 0) for e in recent]) if recent else 0,
                    policy_loss=st[0], value_loss=st[1], entropy=st[2], kl=st[3], lr=lr, std=ac.log_std.exp().mean().item(), spawn_r=spawn_r, lift_target=lift_t, level=level)
         if args.task == "sort":
+            row["help"] = help_
             for k in ("cleared", "over", "released_in", "wrong", "flicked", "hand_touch", "back_in_src", "min_dxy_cm"):
                 v = [e.get(k, 0) for e in recent]; v = [x for x in v if x == x]; row[k] = float(np.mean(v)) if v else float("nan")
         row["success_from_pinch_start"] = float(np.mean([e["success"] for e in recent_pool])) if recent_pool else np.nan
@@ -216,8 +224,8 @@ def train(args):
         W.writerow(row); log_f.flush()
         if it % 5 == 0:
             print(" ".join(f"{k}={v:.4g}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items() if k in
-                  ("iter", "steps", "time_min", "fps", "ret", "success", "success_from_pinch_start", "max_lift_cm", "pinch_frac", "drop_chopstick", "drop_object", "pinch_force_N", "kl", "std", "spawn_r", "lift_target", "level", "cleared", "over", "released_in", "wrong", "hand_touch", "min_dxy_cm")), flush=True)
-        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, spawn_r=spawn_r, lift_target=lift_t, env_kw=env_kw, level=level)
+                  ("iter", "steps", "time_min", "fps", "ret", "success", "success_from_pinch_start", "max_lift_cm", "pinch_frac", "drop_chopstick", "drop_object", "pinch_force_N", "kl", "std", "spawn_r", "lift_target", "level", "help", "cleared", "over", "released_in", "wrong", "hand_touch", "min_dxy_cm")), flush=True)
+        ck = dict(model=ac.state_dict(), obs_dim=venv.obs_dim, act_dim=venv.act_dim, iter=it, steps=total, success=sr, spawn_r=spawn_r, lift_target=lift_t, env_kw=env_kw, level=level, help=help_ if args.task == "sort" else None)
         if it % 50 == 0: torch.save(ck, os.path.join(args.out, f"teacher_{it:05d}.pt"))
         if recent and len(recent) >= 200 and spawn_r >= 0.06 and sr > best: best = sr; torch.save(ck, os.path.join(args.out, "teacher_best.pt"))
         torch.save(ck, os.path.join(args.out, "teacher_last.pt"))
@@ -239,6 +247,9 @@ if __name__ == "__main__":
     ap.add_argument("--grip", default="current", choices=["current", "textbook"]); ap.add_argument("--hand", default="open", choices=["open", "fixed"])
     ap.add_argument("--task", default="chopsticks", choices=["chopsticks", "pickup", "sort"]); ap.add_argument("--level", type=int, default=0, help="sort: starting curriculum level (distractors)")
     ap.add_argument("--assist", type=float, default=0.0, help="sort: >0 = scripted carry/place scaffold, policy wrist action scaled by this as a residual")
+    ap.add_argument("--help_start", type=float, default=1.0, help="sort: initial strength of the scripted carry/release (with --assist)")
+    ap.add_argument("--help_step", type=float, default=0.0, help="sort: lower help by this each time the top level is solved (> --help_at)")
+    ap.add_argument("--help_at", type=float, default=0.45)
     ap.add_argument("--p_carry", type=float, default=0.0, help="sort: fraction of episodes started mid-carry (data/sort_carry_states.pkl)")
     ap.add_argument("--obj_set", default="small", choices=["small", "medium"]); ap.add_argument("--max_steps", type=float, default=0, help="stop after this many env steps (0 = no limit)")
     train(ap.parse_args())
