@@ -22,3 +22,13 @@ Findings
 - Lesson for any long-horizon test (video, robot motion): before fitting a horizon model, look at what precedes each failure.
   Failures that cluster on content are a skill gap; only failures that grow with position are a horizon.
 - Fix: t5 training prompts now include doubled letters (`DOUBLE` in `src/typing_env.py`, ~16% of tokens); re-test t5 in zen mode.
+
+## t5 (full keyboard, doubled-letter prompts), zen, 2026-12-17
+
+Same settings as t4/t3 (`runs/zen_t5_after.sh`): 254,522 words, 50 stalls.
+- 49/50 stalls are on the second `s` of a doubled `ss` (kindness 42×, guess 6×, miss 1×); the 42 repeats come from one story passage
+  that every story trial reaches. Held-out prose: 80,000 words, 0 stalls.
+- `nn`, `rr`, `ww` (the t4/t3 failures) no longer stall.
+- Only 1 stall that is not a doubled letter in 254,522 words (rate about 0.004 per 1000 words, i.e. under 1 per 100,000 words with wide uncertainty).
+- Conclusion: still no horizon; one doubled-letter gap remains (`ss`, left ring finger).
+- Training end (iter 14,309, 6 h): 2036/2036 test chars, 216 wpm, accuracy 0.994; correct finger 0.95.
