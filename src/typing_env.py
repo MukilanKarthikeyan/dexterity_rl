@@ -75,6 +75,27 @@ pepper copper shopping stopped dropped hopping glowworm powwow sweet llama dull 
 FOCUS = {"s": """kindness guess miss class boss less glass pass lesson mission missing passage assist essay message possible session
 dessert address process success discuss business happiness sadness goodness darkness illness fussy messy bossy grassy classic
 passenger assume pressure dismiss mississippi assess possess blessing crossing kissing tossing lasso tassel vessel fossil""".split()}
+# "repeat" drill (t5-rep): every repeated key and same-finger pair at once. The t5-ss zen test moved the stall from "ss"
+# to "ee" and "jh". Doubled-letter words for every letter that has them (no word from a zen stall context: seemed, teenage)
+DOUBLE_WORDS = """free tree agree three keep sleep feet green deep week need speed queen street wheel coffee career between degree
+needle freedom bee see fee breeze cheese sheep steel sweet glee
+book look good food room moon cool pool school soon door floor wood tool foot blood boot noon spoon goose
+ball call fall hall tall well tell sell bell fill hill kill will still small allow follow yellow hello really dollar
+little letter better matter butter bottle attack attend pretty settle cotton button kitten mitten
+apple happy happen pepper paper supper copper upper hippo slipper zipper shopping stopped dropped
+carry sorry worry hurry marry error mirror arrow borrow narrow terror errand
+dinner winner manner banner tunnel funnel annual cannon tennis penny sunny funny bunny connect
+summer hammer common comment commit immune swimming dimmer slimmer mummy
+coffee office effort offer staff stuff cliff sniff traffic muffin giraffe
+egg bigger digger jogger foggy soggy luggage nugget trigger
+add odd address ladder middle riddle sudden paddle hidden puddle
+accept accent access account occur success soccer raccoon tobacco
+jazz pizza fizz buzz dizzy puzzle fuzzy drizzle sizzle
+rabbit hobby bubble ribbon cabbage lobby robber
+powwow glowworm bowwow awkward
+vacuum muumuu skiing bookkeeper""".split()
+SAME_FINGER = {}                        # (side, finger) -> keys that finger types (TOUCH_FULL below)
+REPEAT_SYMBOL = list("`1234567890-=[];',./")
 # standard QWERTY touch typing: the finger each key belongs to, (side, fingertip index in TS.FINGER_TIPS: 0 thumb .. 4 pinky)
 TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: ("l", 2) for c in "edc"}, **{c: ("l", 1) for c in "rfvtgb"},
          **{c: ("r", 1) for c in "yhnujm"}, **{c: ("r", 2) for c in "ik"}, **{c: ("r", 3) for c in "ol"}, **{c: ("r", 4) for c in "p"}}
@@ -82,6 +103,25 @@ TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: (
 TOUCH_FULL = {**TOUCH, **{c: ("l", 4) for c in ["`", "1", "LS"]}, "2": ("l", 3), "3": ("l", 2), "4": ("l", 1), "5": ("l", 1),
               "6": ("r", 1), "7": ("r", 1), "8": ("r", 2), ",": ("r", 2), "9": ("r", 3), ".": ("r", 3),
               **{c: ("r", 4) for c in ["0", "-", "=", "[", "]", ";", "'", "/", "RS"]}}
+for _k, _f in TOUCH_FULL.items():
+    if len(_k) == 1: SAME_FINGER.setdefault(_f, []).append(_k)
+
+
+def repeat_token(R):
+    """One drill token for the "repeat" focus: a doubled-letter word, a random letter string with a doubled key, a
+    same-finger pair (two keys under one finger, e.g. jh, ed, ki), or a doubled digit / a key and its own shifted symbol."""
+    u = R.random(); L = list(LETTERS)
+    if u < 0.40: return str(R.choice(DOUBLE_WORDS))
+    if u < 0.60:
+        c = R.choice(L); return f"{R.choice(L)}{c}{c}{R.choice(L)}"
+    if u < 0.85:
+        keys = [k for k in SAME_FINGER[list(SAME_FINGER)[R.integers(len(SAME_FINGER))]] if k.isalpha()] or ["j", "h"]
+        if len(keys) < 2: keys = ["j", "h"]
+        a, b = R.choice(keys, 2, replace=False)
+        return [f"{a}{b}", f"{R.choice(L)}{a}{b}{R.choice(L)}", f"{a}{b}{a}", f"{a}{b}{b}{a}"][R.integers(4)]
+    k = str(R.choice(REPEAT_SYMBOL)); up = {v: c for c, v in TS.SHIFT.items()}.get(k, k)
+    d = str(R.integers(10))
+    return [f"{d}{d}", f"{R.integers(1, 10)}{d}{d}-{R.integers(1000, 9999)}", f"{d}{d}%", f"{k}{up}", f"${d}{d}.{R.integers(10, 99)}"][R.integers(5)]
 
 REWARD_VERSIONS = {
     "t1": dict(
@@ -172,8 +212,12 @@ class TypingEnv:
         R, c = self.rng, self.focus
         def drill(t):
             if R.random() >= self.p_focus: return t
-            w = str(R.choice(FOCUS[c])) if R.random() < 0.7 else f"{R.choice(list(LETTERS))}{c}{c}{R.choice(list(LETTERS))}"
             if not t: return t
+            if c == "repeat":
+                w = repeat_token(R)
+                while not self.full and not w.isalpha(): w = repeat_token(R)
+            else: w = str(R.choice(FOCUS[c])) if R.random() < 0.7 else f"{R.choice(list(LETTERS))}{c}{c}{R.choice(list(LETTERS))}"
+            if not w[:1].isalpha(): return w + (t[-1] if t[-1] in ",.;:!?" else "")
             if t[:1].isupper(): w = w.capitalize()
             return w + (t[-1] if t[-1] in ",.;:!?" else "")
         return " ".join(drill(t) for t in p.split(" "))
