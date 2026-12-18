@@ -1,0 +1,10 @@
+2026-12-17 14:36:52 waiting for the machine (piano queue, training, renders; or runs/HOLD_ABL_QUEUE)
+2026-12-17 15:47:32 waiting for the machine (piano queue, training, renders; or runs/HOLD_ABL_QUEUE)
+2026-12-17 19:00:44 waiting for the machine (piano queue, training, renders; or runs/HOLD_ABL_QUEUE)
+2026-12-17 19:05:45 machine idle 5 min, starting
+2026-12-17 19:41:09 evals: 360 done
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/../runs/abl_curve/grip_ablation_curve.png
+2026-12-17 19:41:10 chart -> runs/abl_curve/grip_ablation_curve.png
+2026-12-17 19:41:10 blender exports starting
+2026-12-17 19:41:20 blender: 8 motions -> runs/blender/dexterity_blender_grip_ablation.zip
+2026-12-17 19:41:20 done

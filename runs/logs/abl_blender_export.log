@@ -1,0 +1,192 @@
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 2
+motion chopsticks: 73 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_A_cube.motion.json  {'object': 'cube', 'seed': 7, 'success': True, 'lift_cm': 27.5}
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 3
+motion chopsticks: 72 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_A_cylinder.motion.json  {'object': 'cylinder', 'seed': 7, 'success': True, 'lift_cm': 27.6}
+[capped] rc=1 peak=400MiB oom_kill=0
+[capped] rc=0 peak=401MiB oom_kill=0
+[capped] rc=1 peak=399MiB oom_kill=0
+[capped] rc=0 peak=399MiB oom_kill=0
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 2
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 3
+motion chopsticks: 226 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_B_cube.motion.json  {'object': 'cube', 'seed': 7, 'success': False, 'lift_cm': 0.0}
+motion chopsticks: 226 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_B_cylinder.motion.json  {'object': 'cylinder', 'seed': 7, 'success': False, 'lift_cm': 0.0}
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+[capped] rc=1 peak=400MiB oom_kill=0
+[capped] rc=0 peak=399MiB oom_kill=0
+[capped] rc=1 peak=398MiB oom_kill=0
+[capped] rc=0 peak=401MiB oom_kill=0
+motion chopsticks: 77 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_C_cube.motion.json  {'object': 'cube', 'seed': 7, 'success': True, 'lift_cm': 23.1}
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 2
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 3
+motion chopsticks: 77 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_C_cylinder.motion.json  {'object': 'cylinder', 'seed': 7, 'success': True, 'lift_cm': 25.3}
+[capped] rc=0 peak=401MiB oom_kill=0
+[capped] rc=1 peak=399MiB oom_kill=0
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+[capped] rc=1 peak=400MiB oom_kill=0
+[capped] rc=0 peak=399MiB oom_kill=0
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+WARNING: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/env.py:37: UserWarning: Attaching a spec with an empty prefix may prevent the model from being saved correctly.
+  self.m = self.build_spec(pretty).compile(); self.d = mujoco.MjData(self.m); m = self.m
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 3
+Traceback (most recent call last):
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 332, in <module>
+    else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 291, in run_episode
+    og = e.objs[e.obj][3]; v, f = mesh_of(m, og)
+                                  ^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 80, in mesh_of
+    v, f = tess(m.geom_type[g], m.geom_size[g]); return v.astype(np.float32), f.astype(np.int32)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/src/export_blender.py", line 73, in tess
+    raise ValueError(f"unsupported geom type {gtype}")
+ValueError: unsupported geom type 2
+motion chopsticks: 79 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_D_cube.motion.json  {'object': 'cube', 'seed': 7, 'success': True, 'lift_cm': 24.2}
+motion chopsticks: 85 frames, 26 tracks, 0 colour keys, 0 images -> /home/mukilan/dexterity_rl/.claude/worktrees/grip-ablation/runs/blender/abl_D_cylinder.motion.json  {'object': 'cylinder', 'seed': 7, 'success': True, 'lift_cm': 22.8}
+[capped] rc=1 peak=401MiB oom_kill=0
+[capped] rc=0 peak=399MiB oom_kill=0
+[capped] rc=0 peak=400MiB oom_kill=0
+[capped] rc=1 peak=399MiB oom_kill=0

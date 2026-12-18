@@ -52,6 +52,7 @@ def need_main():
 
 # ------------------------------------------------------------------ geometry
 def tess(gtype, size, n=32):
+    gtype = int(gtype)                                     # numpy ints fail `in (enum, ...)` membership tests
     if gtype == G.mjGEOM_BOX:
         x, y, z = size; v = np.array([[sx * x, sy * y, sz * z] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)])
         return v, np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
