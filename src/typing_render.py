@@ -168,8 +168,9 @@ def contact_panel(env, r, opt, cons, hold=0.03):
 def overlay(img, prompt, pos, typed, info_line):
     img = np.ascontiguousarray(img); y = 26
     cv2.rectangle(img, (0, 0), (img.shape[1], 62), (20, 18, 16), -1)
-    x = 10
-    for i, c in enumerate(prompt):
+    x = 10; fit = (img.shape[1] - 20) // 17; s0 = 0
+    if len(prompt) > fit: s0 = max(0, min(pos - fit // 3, len(prompt) - fit))     # long prompts scroll: the cursor stays a third of the way in
+    for i, c in enumerate(prompt[s0:s0 + fit], s0):
         col = (110, 200, 110) if i < pos else ((60, 120, 255) if i == pos else (225, 225, 225))
         ch = "_" if c == " " else c
         cv2.putText(img, ch, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.75, col, 2, cv2.LINE_AA); x += 17
@@ -219,6 +220,14 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, 
     """slow > 1 plays the video slowed down at `fps`: frames are taken inside the control step, one every 500/(slow*fps) physics
     substeps of 2 ms (1/10 speed at 50 fps = every substep). Real-time videos are 50 fps (every control step)."""
     o = env.reset(prompt=prompt); frames = []; done = False; info = None; by = []
+    out_fps = 500 / (slow * max(1, int(round(500 / (slow * fps))))) if slow > 1 else 50      # 1/4 speed: a frame per 4 ms, 62.5 fps
+    vw, n_fr = [None], [0]
+
+    def emit(f):        # frames go straight to the file (a 60 s clip is 3000 frames, ~6 GB held in memory); every 25th kept for the sheet
+        if vw[0] is None: vw[0] = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (f.shape[1], f.shape[0]))
+        vw[0].write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
+        if n_fr[0] % 25 == 0: frames.append(f)
+        n_fr[0] += 1
     opt = mujoco.MjvOption(); opt.flags[mujoco.mjtVisFlag.mjVIS_TRANSPARENT] = 1
     max_steps = int((max_s or (1.5 * len(prompt) + 2)) / TE.DT_CTRL); env.on_sub = None; env.__dict__.pop('_glow', None); env._ntyped = 0; env.__dict__.pop('_kdown', None); env.__dict__.pop('_kmat', None)
     for t in range(max_steps):
@@ -228,23 +237,19 @@ def run_prompt(env, pol, dev, prompt, r, video_path=None, max_s=None, slow=1.0, 
         def sub(k):                        # every 2 ms substep: finger attribution, contact afterglow, slow-motion frames
             track_touch(env)
             if not video_path: return
-            if every and k % every == every - 1: frames.append(frame(env, r, opt, prompt, contacts(env), slow, hold))
+            if every and k % every == every - 1: emit(frame(env, r, opt, prompt, contacts(env), slow, hold))
             else: glow(env, contacts(env), hold if every else 0.12)
         env.on_sub = sub
         env.on_press = lambda k: by.append(dict(key=k, finger=finger_on(env, k)))
         o, rew, done, info = env.step(a); cons = contacts(env); env.on_sub = None; env.on_press = None
-        if video_path and slow <= 1: frames.append(frame(env, r, opt, prompt, cons, 1, hold=0.12))      # real time: every 20 ms step
+        if video_path and slow <= 1: emit(frame(env, r, opt, prompt, cons, 1, hold=0.12))      # real time: every 20 ms step
         if done: break
     if info is None:
         T = env.t * TE.DT_CTRL
         info = dict(complete=0.0, chars=len(prompt), correct=env.pos, frac=env.pos / len(prompt), presses=env.n_press, wrong=env.n_wrong,
                     accuracy=env.pos / env.n_press if env.n_press else 0.0, wpm=12 * env.pos / T, typed="".join(env.typed))
     info = dict(info, fingers=by)
-    if video_path and frames:
-        out_fps = 500 / (slow * max(1, int(round(500 / (slow * fps))))) if slow > 1 else 50      # 1/4 speed: a frame per 4 ms, 62.5 fps
-        vw = cv2.VideoWriter(video_path, cv2.VideoWriter_fourcc(*"VP80"), out_fps, (frames[0].shape[1], frames[0].shape[0]))
-        for f in frames: vw.write(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
-        vw.release()
+    if vw[0] is not None: vw[0].release()
     return info, frames
 
 

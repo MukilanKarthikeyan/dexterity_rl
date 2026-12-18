@@ -49,7 +49,7 @@ def train(a):
     ac = ActorCritic(venv.obs_dim, venv.act_dim).to(dev)
     if a.init: ac.load_state_dict(torch.load(a.init, map_location=dev, weights_only=False)["model"])
     opt = torch.optim.Adam(ac.parameters(), lr=a.lr); lr = a.lr; N, T = venv.n, a.horizon
-    ntok = a.tokens; venv.set_attr(n_tokens=ntok, p_letters=a.p_letters, p_passage=a.p_passage)
+    ntok = a.tokens; venv.set_attr(n_tokens=ntok, p_letters=a.p_letters, p_passage=a.p_passage, focus=a.focus, p_focus=a.p_focus)
     obs = torch.tensor(venv.obs, dtype=torch.float32, device=dev); hist = []; t0 = time.time(); total = 0; W = None
     logf = open(os.path.join(a.out, "train_log.csv"), "w", newline="")
     for it in range(10 ** 9):
@@ -108,6 +108,7 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=3e-4); ap.add_argument("--gamma", type=float, default=0.99); ap.add_argument("--lam", type=float, default=0.95)
     ap.add_argument("--clip", type=float, default=0.2); ap.add_argument("--epochs", type=int, default=5); ap.add_argument("--minibatches", type=int, default=4)
     ap.add_argument("--vcoef", type=float, default=1.0); ap.add_argument("--kl", type=float, default=0.01); ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--focus", default="", help="doubled-letter drill, e.g. s (see typing_env.FOCUS)"); ap.add_argument("--p_focus", type=float, default=0.0)
     ap.add_argument("--init", default=None); ap.add_argument("--tokens", type=int, default=1); ap.add_argument("--max_tokens", type=int, default=6)
     ap.add_argument("--p_letters", type=float, default=0.3); ap.add_argument("--adv_at", type=float, default=0.6); ap.add_argument("--acc_at", type=float, default=0.0); ap.add_argument("--p_passage", type=float, default=0.0)
     train(ap.parse_args())

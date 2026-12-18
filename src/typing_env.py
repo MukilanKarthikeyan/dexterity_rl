@@ -71,6 +71,10 @@ tennis annual connect cannot million summer happy apple letter coffee little bet
 puzzle follow borrow worry hurry carry sorry cool book food door floor three green sheep egg add odd jazz buzz tomorrow
 pepper copper shopping stopped dropped hopping glowworm powwow sweet llama dull shell grass mess fizz waffle offer suggest
 """.split()
+# focused drills for one doubled letter (--focus in typing_ppo.py): the t5 zen test still stalled on "ss" (kindness, guess)
+FOCUS = {"s": """kindness guess miss class boss less glass pass lesson mission missing passage assist essay message possible session
+dessert address process success discuss business happiness sadness goodness darkness illness fussy messy bossy grassy classic
+passenger assume pressure dismiss mississippi assess possess blessing crossing kissing tossing lasso tassel vessel fossil""".split()}
 # standard QWERTY touch typing: the finger each key belongs to, (side, fingertip index in TS.FINGER_TIPS: 0 thumb .. 4 pinky)
 TOUCH = {**{c: ("l", 4) for c in "qaz"}, **{c: ("l", 3) for c in "wsx"}, **{c: ("l", 2) for c in "edc"}, **{c: ("l", 1) for c in "rfvtgb"},
          **{c: ("r", 1) for c in "yhnujm"}, **{c: ("r", 2) for c in "ik"}, **{c: ("r", 3) for c in "ol"}, **{c: ("r", 4) for c in "p"}}
@@ -126,6 +130,7 @@ class TypingEnv:
         self.n_tokens = 1                      # curriculum: tokens per prompt, raised by the trainer
         self.p_letters = 0.3                   # share of tokens that are random letter strings instead of words
         self.p_passage = 0.0                   # share of prompts that are a run of words from a typing-test passage
+        self.focus, self.p_focus = "", 0.0     # doubled-letter drill: share of tokens swapped for a FOCUS[focus] word or a random "xssx"
         self.sides = "lr"
         self.fing_a = {s: [m.actuator(f"{s}_{f}J{k}").id for f in ("TH", "FF", "MF", "RF", "LF") for k in range(4)] for s in "lr"}
         self.wrist_a = {s: [m.actuator(f"a_{s}_{j}").id for j in ("wx", "wy", "wz", "wr1", "wr2", "wr3")] for s in "lr"}
@@ -162,6 +167,18 @@ class TypingEnv:
 
     # ---------- prompts ----------
     def make_prompt(self):
+        p = self._make_prompt()
+        if not (self.focus and self.p_focus): return p
+        R, c = self.rng, self.focus
+        def drill(t):
+            if R.random() >= self.p_focus: return t
+            w = str(R.choice(FOCUS[c])) if R.random() < 0.7 else f"{R.choice(list(LETTERS))}{c}{c}{R.choice(list(LETTERS))}"
+            if not t: return t
+            if t[:1].isupper(): w = w.capitalize()
+            return w + (t[-1] if t[-1] in ",.;:!?" else "")
+        return " ".join(drill(t) for t in p.split(" "))
+
+    def _make_prompt(self):
         if self.full: return self.make_prompt_full()
         if self.p_passage and self.rng.random() < self.p_passage:       # consecutive words from a passage, wrapping into the next
             P = PASSAGES[self.rng.integers(len(PASSAGES))]; w = [x for q in PASSAGES for x in q]

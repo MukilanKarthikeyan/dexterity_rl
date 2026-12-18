@@ -33,10 +33,29 @@ class Stream:
             clean = lambda b: "".join(c if c.isalpha() and c.isascii() else " " for c in b.lower()).split()
             self.passages = [clean(b) for b in raw]; first = seed % len(self.passages)
             self.buf = list(self.passages[first])
+        if kind == "storyfull":                 # the same stories as written: capitals, digits, punctuation (full-keyboard t5 only)
+            raw = [b for b in open(os.path.join(TE._D, "typing_stories.txt")).read().split("\n\n") if b.strip() and not b.startswith("#")]
+            self.passages = [b.split() for b in raw]; self.buf = list(self.passages[seed % len(self.passages)])
+        if kind == "prosefull":                 # held-out prose given sentence case, commas, full stops and the odd ; : ? !
+            R = self.rng; out = []
+            for P in self.passages:
+                cap = True
+                for j, w in enumerate(P):
+                    w = w.capitalize() if cap else w; cap = False
+                    if j == len(P) - 1 or R.random() < 0.08: w += str(R.choice(list(".....?!"))); cap = True
+                    elif R.random() < 0.07: w += str(R.choice(list(",,,,;:")))
+                    out.append(w)
+                out[-1] = out[-1].rstrip(",;:"); out[-1] += "" if out[-1][-1] in ".?!" else "."
+                self.passages[self.passages.index(P)] = out; out = []
+        if kind == "mixed":                     # generated like t5 training prompts: words, capitals, numbers, prices, symbols, doubled letters
+            from types import SimpleNamespace
+            self.gen = SimpleNamespace(rng=self.rng, n_tokens=500, p_passage=0.0)
 
     def take(self, n):
         while len(self.buf) < n:
-            if self.kind in ("prose", "story"):
+            if self.kind == "mixed":
+                self.buf += TE.TypingEnv.make_prompt_full(self.gen).split()
+            elif self.kind in ("prose", "story", "storyfull", "prosefull"):
                 for i in self.rng.permutation(len(self.passages)): self.buf += self.passages[i]
             else:
                 self.buf += [str(w) for w in self.rng.choice(TE.WORDS, 500)]
@@ -50,7 +69,7 @@ def run_seq(job):
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     pol = ActorCritic(ck["obs_dim"], ck["act_dim"]); pol.load_state_dict(ck["model"]); pol.eval()
     env = TE.TypingEnv(seed=seed_base + idx, reward_v=ck.get("reward_v", "t2"))
-    st = Stream(kind, seed_base + 1000 * (kind == "words") + 2000 * (kind == "story") + idx); L = cap if zen else start; rows = []
+    st = Stream(kind, seed_base + 1000 * (kind == "words") + 2000 * (kind in ("story", "storyfull")) + 3000 * (kind == "mixed") + idx); L = cap if zen else start; rows = []
     used = 0
     for k in range(10 ** 6 if zen else trials):
         if zen and used >= budget: break
@@ -79,7 +98,8 @@ if __name__ == "__main__":
     ap.add_argument("--zen", action="store_true", help="zen mode: every trial types until it stalls (or reaches --cap words), "
                     "fresh text each time, until the sequence has typed --budget words")
     ap.add_argument("--cap", type=int, default=5000); ap.add_argument("--budget", type=int, default=20000)
-    ap.add_argument("--kinds", default="prose,words", help="any of prose (held-out corpus), words (random common words), story (data/typing_stories.txt)")
+    ap.add_argument("--kinds", default="prose,words", help="any of prose (held-out corpus), words (random common words), story (data/typing_stories.txt); full keyboard (t5): "
+                    "storyfull (stories as written), prosefull (held-out prose with sentence case and punctuation), mixed (generated like t5 prompts)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     jobs = [(a.ckpt, kind, i, a.trials, a.start, a.step, a.shrink, a.seed, a.zen, a.cap, a.budget) for kind in a.kinds.split(",") for i in range(a.seqs)]
     with Pool(min(a.jobs, len(jobs))) as p: rows = [r for rs in p.map(run_seq, jobs) for r in rs]

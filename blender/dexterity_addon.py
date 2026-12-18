@@ -133,6 +133,19 @@ def warm_light(name, kind, energy, loc, rot, coll, size=0.5, kelvin=3000):
 
 
 # ------------------------------------------------------------------ rig
+def legend(name, text, verts, cap, coll):
+    """a keycap's printed legend: flat text just above the cap top, parented to the cap so it moves with the key"""
+    v = np.asarray(verts); top = float(v[:, 2].max()); w = float(np.ptp(v[:, 0]))
+    cu = bpy.data.curves.new(name + "_legend", "FONT"); cu.body = text; cu.align_x = "CENTER"; cu.align_y = "CENTER"
+    two = "\n" in text; cu.size = min(0.0065 if not two else 0.0046, 0.9 * w / max(1, max(len(t) for t in text.split("\n"))) * 1.6)
+    if two: cu.space_line = 0.9
+    mat = bpy.data.materials.get("dex_legend") or principled("dex_legend", (0.05, 0.05, 0.06), 0.0, 0.6)
+    cu.materials.append(mat)
+    o = bpy.data.objects.new(name + "_legend", cu); coll.objects.link(o); o.parent = cap; o.matrix_parent_inverse = Matrix.Identity(4)
+    o.location = (float(v[:, 0].mean()), float(v[:, 1].mean()), top + 0.0002)
+    return o
+
+
 def build_rig(path, context):
     z = np.load(path, allow_pickle=False); meta = json.loads(str(z["meta"])); task = meta["task"]
     coll = collection(f"Dexterity {task}"); anc = anchor(task); mats = materials(); made = 0
@@ -142,6 +155,8 @@ def build_rig(path, context):
         cls = str(z[n + "|cls"]); o = add_object(name, new_mesh(name, z[n + "|v"], z[n + "|f"], smooth=cls in ("hand", "housing", "stick")), mats[cls], coll,
                                                  split=30 if cls in ("hand", "housing", "stick") else 0, parent=anc)
         if cls in ("keycap", "key_white", "key_black"): o.color = (0, 0, 0, 0)
+        lab = meta.get("legends", {}).get(n)
+        if lab: legend(name, lab, z[n + "|v"], o, coll)
         if n + "|pose" in z.files:
             p = z[n + "|pose"]; o.location = p[:3]; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Quaternion(p[3:7])
         made += 1

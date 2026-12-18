@@ -24,7 +24,7 @@ lamp over the piano, plus a dim daylight fill from the side wall. There is an oa
 | Task | Where it sits | Moving parts | Extra channels from the export |
 |---|---|---|---|
 | chopsticks | on the desk, right of the keyboard | 22 hand links, 2 chopsticks, the target object (shape and size per episode), forearm | none |
-| typing | the keyboard on the desk, in front of the monitor; the typist faces the monitor | 2 × 22 hand links, 27 keycaps (they travel when pressed), 2 forearms | **monitor**: the prompt and every key exactly when it is pressed (correct green, wrong red), the key just pressed shown large; **keycaps glow amber** while held |
+| typing | the keyboard on the desk, in front of the monitor; the typist faces the monitor | 2 × 22 hand links, 27 keycaps (t1-t4) or 49 with digits, punctuation and both Shift keys (t5, full keyboard), each with its printed legend, 2 forearms | **monitor**: the prompt and every key exactly when it is pressed (correct green, wrong red), the key just pressed shown large; **keycaps glow amber** while held |
 | piano | across the room, on the upright piano | 2 × 22 hand links, 88 keys (they travel when pressed), 2 forearms | **keys light up**: blue = queued by the song now, green = pressed and queued, red = pressed but not in the song; **notes panel** above the keys: falling bars of what the song queues next, over a keyboard strip of what is pressed |
 
 Each task's parts are named `<task>:<part>` (e.g. `piano:key_39`, `typing:l_index_finger_distal`) and parented to an empty
@@ -55,6 +55,10 @@ MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task chopsticks --ckpt ch
 
 # typing: any text (lower-case letters and spaces)
 MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task typing --ckpt checkpoints/typing/typing-t3-corpus.pt --prompt "the quick brown fox" --name typing_fox
+# full keyboard (t5): the rig must come from a t5 checkpoint (49 keys); rename the file to rig_typing.npz in the kit folder
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task typing --rig --ckpt runs/typing_v5/typing_last.pt --name rig_typing_full.npz
+MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task typing --ckpt runs/typing_v5/typing_last.pt --prompt "$(cat runs/typing_excerpt_60s.txt)" --name typing_excerpt_t5
+# prompts over 200 characters: the monitor scrolls (typed text green, next character underlined, a wrong key flashes red)
 
 # piano: a named piece (c-major-scale-right, d-major-scale-both, twinkle-right, chord-progression, ... or a held-out corpus excerpt)
 MUJOCO_GL=egl .venv/bin/python src/export_blender.py --task piano --ckpt checkpoints/pianist/piano-p4-corpus.pt --piece twinkle-right --name piano_twinkle

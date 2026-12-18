@@ -162,14 +162,21 @@ def make_env(task, ck=None, obj_set=""):
 
 
 # ------------------------------------------------------------------ rig
-def export_rig(task, path):
-    e, _ = make_env(task); m, d = e.m, e.d; mujoco.mj_forward(m, d)
+def export_rig(task, path, ckpt=None):
+    """ckpt: build the scene that checkpoint was trained in (typing t5 -> full keyboard with Shift, digits and punctuation)"""
+    ck = torch.load(resolve(ckpt), map_location="cpu", weights_only=False) if ckpt else None
+    e, _ = make_env(task, ck); m, d = e.m, e.d; mujoco.mj_forward(m, d)
     arrays = {}; parts = parts_of(m, task)
     for name, (g, cls, static) in parts.items():
         v, f = mesh_of(m, g); arrays[name + "|v"] = v; arrays[name + "|f"] = f; arrays[name + "|cls"] = np.array(cls)
         if static: arrays[name + "|pose"] = np.r_[d.geom_xpos[g], quat(d.geom_xmat[g])].astype(np.float32)
-    p = PLACEMENT[task]
-    arrays["meta"] = np.array(json.dumps(dict(task=task, ref=p["ref"], at=p["at"], yaw=p["yaw"], forearms=sorted(forearm_frames(m, d)),
+    p = PLACEMENT[task]; legends = {}
+    if task == "typing":                                  # keycap legends (the simulator draws them as textures): Blender adds text
+        import typing_scene as TS
+        for c in e.KO:
+            n = f"key_{TS.kname(c)}"; sh = TS.UNSHIFT.get(c)
+            legends[n] = "shift" if c in ("LS", "RS") else "" if c == " " else c.upper() if c.isalpha() else f"{sh}\n{c}" if sh else c
+    arrays["meta"] = np.array(json.dumps(dict(task=task, legends=legends, ref=p["ref"], at=p["at"], yaw=p["yaw"], forearms=sorted(forearm_frames(m, d)),
                                               workspace=[float(scene.WS[0]), float(scene.WS[1]), float(scene.TABLE_Z)] if task == "chopsticks" else None)))
     np.savez_compressed(path, **arrays)
     print(f"rig {task}: {len(parts)} parts ({sum(s for _, _, s in parts.values())} fixed) -> {path}")
@@ -185,6 +192,7 @@ def font(size):
 
 def screen_frame(prompt, typed, last_key, t, W=1280, H=768):
     """the monitor during typing: the prompt, what has actually been pressed (correct green, wrong red), a cursor and the key just pressed"""
+    if len(prompt) > 200: return screen_frame_long(prompt, typed, last_key, t, W, H)
     im = Image.new("RGB", (W, H), (18, 20, 26)); dr = ImageDraw.Draw(im); f1, f2, f3 = font(34), font(30), font(120)
     dr.rectangle([0, 0, W, 56], fill=(34, 38, 48)); dr.text((24, 12), "typing test", font=f2, fill=(200, 205, 215))
     dr.text((W - 220, 12), f"t = {t:5.2f} s", font=f2, fill=(150, 155, 165))
@@ -203,6 +211,36 @@ def screen_frame(prompt, typed, last_key, t, W=1280, H=768):
         lab = "space" if last_key == " " else last_key.upper()
         bw = max(160, dr.textlength(lab, font=f3) + 60); bx, by = W - bw - 40, H - 200
         dr.rounded_rectangle([bx, by, bx + bw, by + 160], 18, fill=(255, 158, 72)); dr.text((bx + 30, by + 10), lab, font=f3, fill=(30, 20, 10))
+    return im
+
+
+def screen_frame_long(prompt, typed, last_key, t, W=1280, H=768, per=52, show=9):
+    """long passages: one scrolling text panel; typed text green, the next character underlined, the rest grey; a wrong key
+    flashes red over the cursor and the stray keys so far are counted"""
+    im = Image.new("RGB", (W, H), (18, 20, 26)); dr = ImageDraw.Draw(im); f1, f2, f3 = font(34), font(30), font(120)
+    pos, wrong, last_wrong = 0, 0, False
+    for c in typed:
+        ok = pos < len(prompt) and c == prompt[pos]; pos += ok; wrong += not ok; last_wrong = not ok
+    dr.rectangle([0, 0, W, 56], fill=(34, 38, 48)); dr.text((24, 12), "typing test", font=f2, fill=(200, 205, 215))
+    wpm = (pos / 5) / (t / 60) if t > 1 else 0
+    dr.text((W - 640, 12), f"{wpm:4.0f} wpm   stray keys {wrong:3d}   t = {t:5.1f} s", font=f2, fill=(150, 155, 165))
+    lines, starts, i = wrap(prompt, per), [], 0
+    for ln in lines: starts.append(prompt.index(ln, i)); i = starts[-1] + len(ln)
+    cur = max(j for j, s0 in enumerate(starts) if s0 <= min(pos, len(prompt) - 1)); top = max(0, min(cur - 2, len(lines) - show))
+    cw = dr.textlength("M", font=f1); y = 90
+    for j in range(top, min(len(lines), top + show)):
+        s0 = starts[j]
+        for k, c in enumerate(lines[j]):
+            g = s0 + k; x = 40 + k * cw
+            dr.text((x, y), c, font=f1, fill=(90, 220, 120) if g < pos else (235, 235, 240) if g == pos else (110, 115, 125))
+            if g == pos:
+                dr.rectangle([x, y + 40, x + cw, y + 44], fill=(235, 80, 70) if (last_wrong and last_key) else (230, 230, 235))
+        y += 62
+    if last_key is not None:
+        lab = "space" if last_key == " " else last_key
+        bw = max(160, dr.textlength(lab, font=f3) + 60); bx, by = W - bw - 40, H - 190
+        dr.rounded_rectangle([bx, by, bx + bw, by + 160], 18, fill=(235, 80, 70) if last_wrong else (255, 158, 72))
+        dr.text((bx + 30, by + 10), lab, font=f3, fill=(30, 20, 10))
     return im
 
 
@@ -259,7 +297,17 @@ def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, p
         if piece not in P: raise SystemExit(f"unknown piece {piece}; choose from {sorted(P)}")
         o = e.reset(piece=P[piece])
     parts = parts_of(m, task); moving = {n: g for n, (g, c, s) in parts.items() if not s}
-    tracks = {n: [] for n in moving}; colors, last_col = {}, {}; frames = 0; info = {}; lift = 0.0; seq = []
+    tracks = {n: [] for n in moving}; colors, last_col = {}, {}; frames = 0; info = {}; lift = 0.0
+    os.makedirs(seqdir, exist_ok=True)
+
+    class Seq(list):    # monitor images go straight to disk (a 60 s typing clip is 3000 images, ~9 GB in memory); keeps the last and the size
+        n, last = 0, None
+        def append(self, im):
+            self.n += 1; self.last = im; im.save(os.path.join(seqdir, f"{self.n:05d}.png"), optimize=True)
+        def __len__(self): return self.n
+        def __bool__(self): return self.n > 0
+        def __getitem__(self, i): return self.last
+    seq = Seq()
     key_parts = {int(n[4:]): n for n in moving if task == "piano" and n.startswith("key_")} if task == "piano" else {}
     tkeys = {n: n[4:] for n in moving if task == "typing" and n.startswith("key_")}
 
@@ -280,8 +328,8 @@ def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, p
             og = e.objs[e.obj][3]; put("target_object", d.geom_xpos[og], d.geom_xmat[og])
         elif task == "typing":
             import typing_scene as TS
-            for i, c in enumerate(TS.KEY_ORDER):
-                part = f"key_{'space' if c == ' ' else c}"
+            for i, c in enumerate(e.KO):
+                part = f"key_{TS.kname(c)}"
                 if part in moving: setcol(part, COL["pressed"] if e.down[i] else COL["off"], frames)
             seq.append(screen_frame(e.prompt, list(e.typed), e.typed[-1] if e.typed and np.any(e.down) else None, frames / fps))
         else:
@@ -298,7 +346,7 @@ def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, p
         if task == "chopsticks": lift = max(lift, float(d.xpos[e.objs[e.obj][0]][2] - e.obj_rest))
     hold = fps
     for k in tracks: tracks[k] += [tracks[k][-1]] * hold
-    if seq: seq += [seq[-1]] * hold
+    for _ in range(hold if seq else 0): seq.append(seq.last)
     frames += hold
     mot = dict(format=FORMAT, task=task, fps=fps, frames=frames, units="metres, Z up, task coordinates (the add-on places the task's anchor)",
                tracks=tracks, colors=colors, sequences=[], episode=dict(ckpt=os.path.basename(os.path.dirname(resolve(ckpt))) + "/" + os.path.basename(ckpt), env=kw))
@@ -312,9 +360,7 @@ def run_episode(task, ckpt, name, obj="cube", seed=7, obj_set="", prompt=None, p
     else:
         mot["episode"].update(piece=piece, f1=round(float(info.get("f1", 0)), 3), precision=round(float(info.get("precision", 0)), 3), recall=round(float(info.get("recall", 0)), 3))
         mot["sequences"].append(dict(target="piano:notes_panel", fallback="piano:notes_panel", dir=os.path.basename(seqdir), frames=len(seq), size=list(seq[0].size)))
-    if seq:
-        os.makedirs(seqdir, exist_ok=True)
-        for i, im in enumerate(seq): im.save(os.path.join(seqdir, f"{i + 1:05d}.png"), optimize=True)
+    if not seq: shutil.rmtree(seqdir, ignore_errors=True)
     os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, name + ".motion.json")
     json.dump(mot, open(path, "w"), separators=(",", ":"))
     ep = mot["episode"]; summary = {k: v for k, v in ep.items() if k not in ("ckpt", "env", "typed", "prompt")}
@@ -343,5 +389,5 @@ if __name__ == "__main__":
     ap.add_argument("--prompt"); ap.add_argument("--piece"); ap.add_argument("--name"); ap.add_argument("--rig", action="store_true", help="write runs/blender/rig_<task>.npz")
     a = ap.parse_args()
     if a.kit: kit()
-    elif a.rig: export_rig(a.task, os.path.join(OUT, f"rig_{a.task}.npz"))
+    elif a.rig: export_rig(a.task, os.path.join(OUT, a.name or f"rig_{a.task}.npz"), a.ckpt)
     else: run_episode(a.task, a.ckpt, a.name or f"{a.task}_{os.path.splitext(os.path.basename(a.ckpt))[0]}", a.obj, a.seed, a.obj_set, a.prompt, a.piece)
