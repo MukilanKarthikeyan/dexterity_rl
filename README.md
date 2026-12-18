@@ -18,3 +18,10 @@ the add-on `blender/dexterity_addon.py`. Imports only rewrite the rig's keyframe
 changes never alter the motion. Full instructions, covering export, copying to Windows, one-time setup, importing demos and the
 file format, are in [`blender/README.md`](blender/README.md).
 <img width="1920" height="1080" alt="chopstick_hand" src="https://github.com/user-attachments/assets/efc0d3fb-54f3-4d9f-a9da-1a8d879aa031" />
+
+
+
+
+https://github.com/user-attachments/assets/b8d42b26-47c2-4ff7-a06e-f19722107a29
+
+
